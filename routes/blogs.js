@@ -1,11 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const supabase = require('../db');
-
-// Store files in memory so we can upload to Supabase Storage
-const upload = multer({ storage: multer.memoryStorage() });
+const requireAdmin = require('../middleware/requireAdmin');
+const upload = require('../middleware/imageUpload');
+const {
+    DuplicateSlugError,
+    isDuplicateSlugError,
+    insertWithSequenceRecovery,
+} = require('../utils/supabaseInsert');
 
 const BUCKET = 'blog-images';
 
@@ -108,7 +111,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // ─── POST create blog ─────────────────────────────────────────
-router.post('/', upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
+router.post('/', requireAdmin, upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
     try {
         const {
             title, slug, content, author,
@@ -138,35 +141,32 @@ router.post('/', upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'galler
 
         const finalSlug = slug?.trim() || null;
 
-        const { data, error } = await supabase
-            .from('blogs')
-            .insert({
-                title,
-                slug: finalSlug,
-                content,
-                image1,
-                image1_url: image1_url || null,
-                hero_image_link: hero_image_link || null,
-                gallery_images,
-                author: author || null,
-                meta_title: meta_title || null,
-                meta_description: meta_description || null,
-                meta_keywords: meta_keywords || null,
-            })
-            .select('id')
-            .single();
-
-        if (error) throw error;
+        const data = await insertWithSequenceRecovery(supabase, 'blogs', {
+            title,
+            slug: finalSlug,
+            content,
+            image1,
+            image1_url: image1_url || null,
+            hero_image_link: hero_image_link || null,
+            gallery_images,
+            author: author || null,
+            meta_title: meta_title || null,
+            meta_description: meta_description || null,
+            meta_keywords: meta_keywords || null,
+        });
 
         res.json({ success: true, id: data.id });
     } catch (err) {
+        if (err instanceof DuplicateSlugError) {
+            return res.status(409).json({ error: err.message });
+        }
         console.error('Error creating blog:', err);
         res.status(500).json({ error: err.message });
     }
 });
 
 // ─── PUT update blog ──────────────────────────────────────────
-router.put('/:id', upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
+router.put('/:id', requireAdmin, upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
     try {
         const {
             title, slug, content, author,
@@ -222,7 +222,12 @@ router.put('/:id', upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gall
             })
             .eq('id', req.params.id);
 
-        if (error) throw error;
+        if (error) {
+            if (isDuplicateSlugError(error, 'blogs')) {
+                return res.status(409).json({ error: 'A blog with this URL slug already exists. Please use a different title or edit the slug.' });
+            }
+            throw error;
+        }
 
         res.json({ success: true });
     } catch (err) {
@@ -232,7 +237,7 @@ router.put('/:id', upload.fields([{ name: 'image1', maxCount: 1 }, { name: 'gall
 });
 
 // ─── DELETE blog ──────────────────────────────────────────────
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         // Fetch first so we can clean up storage files
         const { data: blog } = await supabase

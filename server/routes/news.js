@@ -1,11 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const supabase = require('../db');
-
-// Store files in memory so we can upload to Supabase Storage
-const upload = multer({ storage: multer.memoryStorage() });
+const requireAdmin = require('../middleware/requireAdmin');
+const upload = require('../middleware/imageUpload');
+const { insertWithSequenceRecovery } = require('../utils/supabaseInsert');
 
 const BUCKET = 'blog-images';
 
@@ -94,7 +93,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // ─── POST create news ─────────────────────────────────────────
-router.post('/', upload.single('image'), async (req, res) => {
+router.post('/', requireAdmin, upload.single('image'), async (req, res) => {
     try {
         const { title, tag, link, image_url } = req.body;
 
@@ -108,18 +107,12 @@ router.post('/', upload.single('image'), async (req, res) => {
             image = await uploadToStorage(req.file, 'news');
         }
 
-        const { data, error } = await supabase
-            .from('news')
-            .insert({
-                title,
-                tag: tag || null,
-                link: link || null,
-                image: image || null
-            })
-            .select('id')
-            .single();
-
-        if (error) throw error;
+        const data = await insertWithSequenceRecovery(supabase, 'news', {
+            title,
+            tag: tag || null,
+            link: link || null,
+            image: image || null
+        });
 
         res.json({ success: true, id: data.id });
     } catch (err) {
@@ -129,7 +122,7 @@ router.post('/', upload.single('image'), async (req, res) => {
 });
 
 // ─── PUT update news ──────────────────────────────────────────
-router.put('/:id', upload.single('image'), async (req, res) => {
+router.put('/:id', requireAdmin, upload.single('image'), async (req, res) => {
     try {
         const { title, tag, link, image_url } = req.body;
 
@@ -176,7 +169,7 @@ router.put('/:id', upload.single('image'), async (req, res) => {
 });
 
 // ─── DELETE news ──────────────────────────────────────────────
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         // Fetch first so we can clean up storage files
         const { data: newsItem } = await supabase

@@ -1,10 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const supabase = require('../db');
-
-const upload = multer({ storage: multer.memoryStorage() });
+const requireAdmin = require('../middleware/requireAdmin');
+const upload = require('../middleware/imageUpload');
+const {
+    DuplicateSlugError,
+    isDuplicateSlugError,
+    insertWithSequenceRecovery,
+} = require('../utils/supabaseInsert');
 
 const BUCKET = 'event-images';
 
@@ -89,7 +93,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // ─── POST create event ────────────────────────────────────────
-router.post('/', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
+router.post('/', requireAdmin, upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
     try {
         const {
             title, slug, description,
@@ -117,36 +121,33 @@ router.post('/', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery
 
         const finalSlug = slug?.trim() || null;
 
-        const { data, error } = await supabase
-            .from('events')
-            .insert({
-                title,
-                slug: finalSlug,
-                description: description || '',
-                event_date: event_date || date || null,
-                location: location || null,
-                location_url: location_url || null,
-                image,
-                image_path: image_path || null,
-                gallery_images,
-                meta_title: meta_title || null,
-                meta_description: meta_description || null,
-                meta_keywords: meta_keywords || null,
-            })
-            .select('id')
-            .single();
-
-        if (error) throw error;
+        const data = await insertWithSequenceRecovery(supabase, 'events', {
+            title,
+            slug: finalSlug,
+            description: description || '',
+            event_date: event_date || date || null,
+            location: location || null,
+            location_url: location_url || null,
+            image,
+            image_path: image_path || null,
+            gallery_images,
+            meta_title: meta_title || null,
+            meta_description: meta_description || null,
+            meta_keywords: meta_keywords || null,
+        });
 
         res.json({ success: true, id: data.id });
     } catch (err) {
+        if (err instanceof DuplicateSlugError) {
+            return res.status(409).json({ error: err.message });
+        }
         console.error('Error creating event:', err);
         res.status(500).json({ error: err.message });
     }
 });
 
 // ─── PUT update event ─────────────────────────────────────────
-router.put('/:id', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
+router.put('/:id', requireAdmin, upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 6 }]), async (req, res) => {
     try {
         const {
             title, slug, description,
@@ -202,7 +203,12 @@ router.put('/:id', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'galle
             })
             .eq('id', req.params.id);
 
-        if (error) throw error;
+        if (error) {
+            if (isDuplicateSlugError(error, 'events')) {
+                return res.status(409).json({ error: 'An event with this URL slug already exists. Please use a different title or edit the slug.' });
+            }
+            throw error;
+        }
 
         res.json({ success: true });
     } catch (err) {
@@ -212,7 +218,7 @@ router.put('/:id', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'galle
 });
 
 // ─── DELETE event ─────────────────────────────────────────────
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         const { data: event } = await supabase
             .from('events')
