@@ -37,15 +37,15 @@ Click "Advanced" → Add these variables:
 
 ```
 PORT=5000
-DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-DB_PORT=14765
-DB_USER=avnadmin
+DB_HOST=<YOUR_DB_HOST>
+DB_PORT=<YOUR_DB_PORT>
+DB_USER=<YOUR_DB_USER>
 DB_PASSWORD=<YOUR_DB_PASSWORD>
 DB_NAME=defaultdb
 DB_SSL=true
-JWT_SECRET=supersecretjwtkey_replace_me
-EMAIL_USER=yamunaatoms@gmail.com
-EMAIL_PASS=cotd dkvd fsnw ypdh
+JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
+EMAIL_USER=<YOUR_EMAIL>
+EMAIL_PASS=<YOUR_APP_PASSWORD>
 ```
 
 ### Step 4: Deploy
@@ -73,15 +73,15 @@ railway init
 
 # Add environment variables
 railway variables set PORT=5000
-railway variables set DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-railway variables set DB_PORT=14765
-railway variables set DB_USER=avnadmin
+railway variables set DB_HOST=<YOUR_DB_HOST>
+railway variables set DB_PORT=<YOUR_DB_PORT>
+railway variables set DB_USER=<YOUR_DB_USER>
 railway variables set DB_PASSWORD=<YOUR_DB_PASSWORD>
 railway variables set DB_NAME=defaultdb
 railway variables set DB_SSL=true
-railway variables set JWT_SECRET=supersecretjwtkey_replace_me
-railway variables set EMAIL_USER=yamunaatoms@gmail.com
-railway variables set EMAIL_PASS="cotd dkvd fsnw ypdh"
+railway variables set JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
+railway variables set EMAIL_USER=<YOUR_EMAIL>
+railway variables set EMAIL_PASS="<YOUR_APP_PASSWORD>"
 
 # Deploy
 railway up
@@ -172,9 +172,7 @@ curl https://YOUR-BACKEND-URL.onrender.com/api/auth/me
 
 1. Open browser: https://tracenetwork.netlify.app/admin
 2. Open DevTools (F12) → Console
-3. Try logging in with:
-   - Username: `admin`
-   - Password: `admin@123`
+3. Try logging in with your seeded admin credentials.
 4. Check Network tab for API calls
 
 ---
@@ -230,7 +228,7 @@ netlify deploy --prod
 - **Netlify**: https://tracenetwork.netlify.app
 
 ### Database URL
-- **Aiven**: mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com:14765
+- **DB**: `<YOUR_DB_HOST>:<YOUR_DB_PORT>`
 
 ---
 
@@ -250,15 +248,15 @@ VITE_GA_TRACKING_ID=G-5QYGDDYL0Q
 ### Backend (Render/Railway)
 ```env
 PORT=5000
-DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-DB_PORT=14765
-DB_USER=avnadmin
+DB_HOST=<YOUR_DB_HOST>
+DB_PORT=<YOUR_DB_PORT>
+DB_USER=<YOUR_DB_USER>
 DB_PASSWORD=<YOUR_DB_PASSWORD>
 DB_NAME=defaultdb
 DB_SSL=true
-JWT_SECRET=supersecretjwtkey_replace_me
-EMAIL_USER=yamunaatoms@gmail.com
-EMAIL_PASS=cotd dkvd fsnw ypdh
+JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
+EMAIL_USER=<YOUR_EMAIL>
+EMAIL_PASS=<YOUR_APP_PASSWORD>
 ```
 
 ---
@@ -328,6 +326,4 @@ Once everything is working:
 - Backend: https://YOUR-BACKEND-URL.onrender.com
 - Admin: https://tracenetwork.netlify.app/admin
 
-Login with:
-- Username: `admin`
-- Password: `admin@123`
+Login with your seeded admin credentials.

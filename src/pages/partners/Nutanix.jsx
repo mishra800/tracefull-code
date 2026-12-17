@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Nutanix.css';
+import './partner-dark.css';
 
 const nutanixUseCases = [
   { id: 'manufacturing', category: 'MANUFACTURING', icon: 'fas fa-industry', title: 'Manufacturing Industry (Smart Factory with Nutanix HCI)', description: 'Problem: Manufacturing units need high availability, real-time processing, and centralized IT infrastructure for production systems and IoT.', image: '/assets/images/use-cases/usecase7.png', linkTo: '/case-studies#nutanix-manufacturing' },
@@ -19,7 +20,7 @@ export default function Nutanix() {
   useAwardsSlider();
   const seoData = getSEOData('partnerNutanix');
   return (
-    <div className="nutanix-page ntx-v2-page">
+    <div className="nutanix-page ntx-v2-page pt-dark pt-accent-azure">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Nutanix() {
 
           <div className="ntx2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="ntx2-headline">
-              Leading Nutanix Cloud<br />
-              &amp; Hyperconverged Solutions<br />
-              <span className="ntx2-headline-accent">Provider</span>
+              Leading Nutanix Cloud &amp; Hyperconverged Solutions <span className="ntx2-headline-accent">Provider</span>
             </h1>
             <div className="ntx2-headline-rule"></div>
             <p className="ntx2-desc">
               Modernize your IT with enterprise-grade Nutanix HCI - one-click management, 97% less downtime, and 43% TCO reduction - delivered by{' '}
-              <a href="/contact-us" className="ntx2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="ntx2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="ntx2-feature-row">
@@ -65,14 +64,11 @@ export default function Nutanix() {
             <div className="ntx2-stats-row">
               <div className="ntx2-stat-card"><i className="fas fa-chart-line"></i><div><span className="ntx2-stat-num">43%</span><span className="ntx2-stat-lbl">TCO<br />REDUCTION</span></div></div>
               <div className="ntx2-stat-card"><i className="fas fa-shield-alt"></i><div><span className="ntx2-stat-num">97%</span><span className="ntx2-stat-lbl">LESS<br />DOWNTIME</span></div></div>
-              <div className="ntx2-stat-card ntx2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/nutanix.png" alt="Nutanix" className="ntx2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="ntx2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="ntx2-stat-card ntx2-stat-brand"><i className="fas fa-award"></i><div><span className="ntx2-stat-num">Certified</span><span className="ntx2-stat-lbl">NUTANIX<br />PARTNER</span></div></div>
             </div>
 
             <div className="ntx2-cta-row">
-              <a href="/contact-us" className="ntx2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="ntx2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -200,14 +196,14 @@ export default function Nutanix() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={nutanixUseCases} partnerColor="#024DA1" title="Nutanix Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={nutanixUseCases} partnerColor="#0089D0" title="Nutanix Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

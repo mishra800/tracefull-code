@@ -1,0 +1,498 @@
+/* ============================================================
+   Partner dark theme
+   ------------------------------------------------------------
+   Gives a partner page the site's navy base (#0B192C) with ONE
+   partner accent colour, readable text and consistent cards.
+
+   Usage: add the class "pt-dark" plus an accent class
+   (pt-accent-teal / -orange / -red / -cyan / -violet) to the
+   page's root div, and import this file AFTER the page's CSS.
+
+   Selectors repeat .pt-dark so they outrank the older
+   per-page overrides (e.g. ".paloalto-page.pa2-page ...").
+   ============================================================ */
+
+.pt-accent-teal   { --pt-accent: #00AF9A; --pt-accent-2: #4FD8C4; --pt-accent-rgb: 0, 175, 154; }
+.pt-accent-orange { --pt-accent: #FA582D; --pt-accent-2: #FF8A65; --pt-accent-rgb: 250, 88, 45; }
+.pt-accent-red    { --pt-accent: #F03C31; --pt-accent-2: #FF7A70; --pt-accent-rgb: 240, 60, 49; }
+.pt-accent-cyan   { --pt-accent: #00AEEF; --pt-accent-2: #5CD0FF; --pt-accent-rgb: 0, 174, 239; }
+.pt-accent-violet { --pt-accent: #8B5CF6; --pt-accent-2: #B79CFF; --pt-accent-rgb: 139, 92, 246; }
+.pt-accent-blue   { --pt-accent: #3B82F6; --pt-accent-2: #7FB0FF; --pt-accent-rgb: 59, 130, 246; }
+.pt-accent-azure  { --pt-accent: #0089D0; --pt-accent-2: #4FC3F7; --pt-accent-rgb: 0, 137, 208; }
+.pt-accent-ms     { --pt-accent: #0078D4; --pt-accent-2: #5AA9F5; --pt-accent-rgb: 0, 120, 212; }
+.pt-accent-appleblue { --pt-accent: #0A84FF; --pt-accent-2: #64B5FF; --pt-accent-rgb: 10, 132, 255; }
+.pt-accent-emerald { --pt-accent: #10B981; --pt-accent-2: #34D399; --pt-accent-rgb: 16, 185, 129; }
+.pt-accent-sky     { --pt-accent: #0EA5E9; --pt-accent-2: #7DD3FC; --pt-accent-rgb: 14, 165, 233; }
+.pt-accent-green   { --pt-accent: #00B159; --pt-accent-2: #4ADE80; --pt-accent-rgb: 0, 177, 89; }
+.pt-accent-crimson{ --pt-accent: #E11D48; --pt-accent-2: #FB7185; --pt-accent-rgb: 225, 29, 72; }
+
+.pt-dark {
+  --pt-navy: #0B192C;
+  --pt-navy-2: #0f1d36;
+  --pt-card: #13223f;
+  --pt-text: #C5CFDF;
+  --pt-line: rgba(255, 255, 255, 0.10);
+
+  /* shared.css and the slider read these */
+  --accent-color: var(--pt-accent) !important;
+  --accent-glow: rgba(var(--pt-accent-rgb), 0.22) !important;
+
+  background: var(--pt-navy) !important;
+}
+
+/* Page wrapper: must outrank ".paloalto-page.pa2-page" / ".poly-page.poly2-page",
+   which paint a coral/pink gradient here. Sections fade in on scroll (AOS), and
+   while they are semi-transparent that wrapper colour flashed through. */
+.pt-dark.pt-dark.pt-dark {
+  background: var(--pt-navy) !important;
+  background-color: var(--pt-navy) !important;
+  color: var(--pt-text) !important;
+}
+
+/* ---------- Section backgrounds: all navy ---------- */
+.pt-dark.pt-dark.pt-dark section[class*="2-hero"],
+/* ---------- Section backgrounds: all navy ---------- */
+.pt-dark.pt-dark.pt-dark section[class*="m365-hero"],
+/* ---------- Section backgrounds: all navy ---------- */
+.pt-dark.pt-dark.pt-dark section[class*="lnv-hero"] {
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(var(--pt-accent-rgb), 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(var(--pt-accent-rgb), 0.07) 0%, transparent 55%),
+    var(--pt-navy) !important;
+}
+
+.pt-dark.pt-dark.pt-dark .career-cta-section,
+.pt-dark.pt-dark.pt-dark .career-cta-section.partner-cta-upgraded {
+  background:
+    linear-gradient(rgba(11, 25, 44, 0.90), rgba(11, 25, 44, 0.94)),
+    url('/assets/images/bggg.jpg') center / cover no-repeat !important;
+  border-top: 1px solid var(--pt-line) !important;
+  border-bottom: 1px solid var(--pt-line) !important;
+}
+.pt-dark.pt-dark.pt-dark .career-cta-section::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(var(--pt-accent-rgb), 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(var(--pt-accent-rgb), 0.05) 0%, transparent 60%) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-glow-l,
+.pt-dark.pt-dark.pt-dark .partner-cta-glow-r {
+  opacity: 0.35 !important;
+}
+
+.pt-dark.pt-dark.pt-dark .use-case-slider-section,
+.pt-dark.pt-dark.pt-dark .awards-section,
+.pt-dark.pt-dark.pt-dark .greythr-special-offer,
+.pt-dark.pt-dark.pt-dark .pa-certifications,
+.pt-dark.pt-dark.pt-dark .cym-certifications {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(var(--pt-accent-rgb), 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 88% 80%, rgba(var(--pt-accent-rgb), 0.04) 0%, transparent 50%),
+    var(--pt-navy) !important;
+  border-top: 1px solid var(--pt-line) !important;
+  border-bottom: 0 !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-section::after,
+.pt-dark.pt-dark.pt-dark .pa-certifications::before,
+.pt-dark.pt-dark.pt-dark .pa-certifications::after,
+.pt-dark.pt-dark.pt-dark .cym-certifications::before,
+.pt-dark.pt-dark.pt-dark .cym-certifications::after {
+  opacity: 0.25 !important;
+}
+
+/* ---------- Headings & text ---------- */
+.pt-dark.pt-dark.pt-dark .section-title__title,
+.pt-dark.pt-dark.pt-dark .use-case-slider-title,
+.pt-dark.pt-dark.pt-dark .career-cta-title,
+.pt-dark.pt-dark.pt-dark .aruba-section-header h2,
+.pt-dark.pt-dark.pt-dark .greythr-offer-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.pt-dark.pt-dark.pt-dark .section-title__title span,
+.pt-dark.pt-dark.pt-dark .greythr-offer-free {
+  background: none !important;
+  color: var(--pt-accent-2) !important;
+  -webkit-text-fill-color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-title {
+  color: var(--pt-accent-2) !important;
+  -webkit-text-fill-color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-subtitle,
+.pt-dark.pt-dark.pt-dark .career-cta-text,
+.pt-dark.pt-dark.pt-dark .aruba-section-header p,
+.pt-dark.pt-dark.pt-dark .greythr-offer-desc {
+  color: var(--pt-text) !important;
+  -webkit-text-fill-color: var(--pt-text) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-header::after,
+.pt-dark.pt-dark.pt-dark .use-case-slider-title::after {
+  background: var(--pt-accent) !important;
+}
+
+/* ---------- Use-case slider ---------- */
+.pt-dark.pt-dark.pt-dark .use-case-slider-container {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-wrapper {
+  background: linear-gradient(135deg, var(--pt-card) 0%, var(--pt-navy-2) 100%) !important;
+  border: 1px solid rgba(var(--pt-accent-rgb), 0.18) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-case-title {
+  color: #fff !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-description {
+  color: var(--pt-text) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-category-badge {
+  color: #fff !important;
+  background: rgba(var(--pt-accent-rgb), 0.14) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.45) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-category-badge i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-read-more {
+  color: var(--pt-accent-2) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.6) !important;
+  background: transparent !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-read-more:hover {
+  color: #fff !important;
+  background: var(--pt-accent) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-right {
+  background: radial-gradient(ellipse at center, rgba(var(--pt-accent-rgb), 0.08) 0%, transparent 70%) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-image::before {
+  background: linear-gradient(to left, rgba(15, 29, 54, 0) 0%, rgba(15, 29, 54, 0.3) 50%, rgba(15, 29, 54, 0.85) 100%) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-nav,
+.pt-dark.pt-dark.pt-dark .use-case-slider-btn {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.pt-dark.pt-dark.pt-dark .use-case-slider-dot.active,
+.pt-dark.pt-dark.pt-dark .use-case-dot.active {
+  background: var(--pt-accent) !important;
+}
+
+/* ---------- Cards ---------- */
+.pt-dark.pt-dark.pt-dark .award-card {
+  background: var(--pt-card) !important;
+  border: 1px solid var(--pt-line) !important;
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.7) !important;
+}
+.pt-dark.pt-dark.pt-dark .award-card span {
+  color: #E8EEF8 !important;
+}
+
+/* ---------- "Why Leading Brands Choose Trace" ----------
+   Same design as the home page (public/assets/css/style.css
+   .premium-cards-section / .premium-service-card): plain navy section,
+   glassy cards, orange gradient icon circle, orange title, gentle lift
+   on hover. Selectors repeat .pt-dark (and include :hover) so they beat
+   page overrides such as ".paloalto-page.pa2-page .premium-service-card:hover"
+   which turned the card solid black. */
+.pt-dark.pt-dark.pt-dark.pt-dark section.premium-cards-section {
+  background: #0B192C !important;
+  background-image: none !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark section.premium-cards-section::before,
+.pt-dark.pt-dark.pt-dark.pt-dark section.premium-cards-section::after {
+  display: none !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-cards-section .section-title__title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-cards-section .section-title__title span {
+  color: #d44a00 !important;
+  -webkit-text-fill-color: #d44a00 !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card,
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card:hover {
+  transform: translateY(-6px) !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-icon-wrapper,
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card:hover .premium-icon-wrapper {
+  background: linear-gradient(145deg, #da6d32, #ff5900) !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px rgba(232, 112, 48, 0.4) !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card strong {
+  color: #d44a00 !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark .premium-service-card p {
+  color: #94a3b8 !important;
+}
+
+/* ---------- CTA band ---------- */
+.pt-dark.pt-dark.pt-dark .partner-cta-eyebrow {
+  color: var(--pt-accent-2) !important;
+  background: rgba(var(--pt-accent-rgb), 0.12) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.45) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-point {
+  color: #E8EEF8 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--pt-line) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-point i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-primary {
+  color: #fff !important;
+  background: var(--pt-accent) !important;
+  border-color: var(--pt-accent) !important;
+  box-shadow: 0 12px 28px -12px rgba(var(--pt-accent-rgb), 0.8) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-secondary {
+  color: #fff !important;
+  background: rgba(var(--pt-accent-rgb), 0.10) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.55) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-secondary i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-secondary:hover {
+  background: var(--pt-accent) !important;
+  border-color: var(--pt-accent) !important;
+}
+.pt-dark.pt-dark.pt-dark .partner-cta-secondary:hover i {
+  color: #fff !important;
+}
+
+/* ---------- Special-offer card ---------- */
+.pt-dark.pt-dark.pt-dark .greythr-offer-card {
+  background: linear-gradient(160deg, var(--pt-card) 0%, var(--pt-navy-2) 55%, #0c172b 100%) !important;
+  border: 1px solid rgba(var(--pt-accent-rgb), 0.30) !important;
+  box-shadow: 0 0 60px rgba(var(--pt-accent-rgb), 0.08) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-badge,
+.pt-dark.pt-dark.pt-dark .greythr-offer-pill {
+  color: #E8EEF8 !important;
+  background: rgba(var(--pt-accent-rgb), 0.12) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.45) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-badge i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-feature {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.22) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-feature span {
+  color: #E8EEF8 !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-feat-icon {
+  color: var(--pt-accent-2) !important;
+  background: rgba(var(--pt-accent-rgb), 0.14) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.4) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-feat-bar {
+  background: var(--pt-accent) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-modules-label {
+  color: var(--pt-text) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-module {
+  color: #E8EEF8 !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-offer-module i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-contact-btn {
+  color: #fff !important;
+  background: var(--pt-accent) !important;
+  border: none !important;
+  box-shadow: 0 14px 30px -12px rgba(var(--pt-accent-rgb), 0.8) !important;
+}
+.pt-dark.pt-dark.pt-dark .greythr-contact-btn:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* ---------- Hero (fp2 / pa2 / poly2 / gfi2 / cym2 templates) ---------- */
+.pt-dark.pt-dark [class*="2-headline-accent"],
+/* ---------- Hero (fp2 / pa2 / poly2 / gfi2 / cym2 templates) ---------- */
+.pt-dark.pt-dark [class*="m365-headline-accent"],
+/* ---------- Hero (fp2 / pa2 / poly2 / gfi2 / cym2 templates) ---------- */
+.pt-dark.pt-dark [class*="lnv-headline-accent"] {
+  display: inline !important;
+  color: var(--pt-accent-2) !important;
+  -webkit-text-fill-color: var(--pt-accent-2) !important;
+  background: none !important;
+}
+.pt-dark.pt-dark [class*="2-headline-rule"],
+.pt-dark.pt-dark [class*="m365-headline-rule"],
+.pt-dark.pt-dark [class*="lnv-headline-rule"] {
+  background: var(--pt-accent) !important;
+}
+.pt-dark.pt-dark [class*="2-desc-link"],
+.pt-dark.pt-dark [class*="m365-desc-link"],
+.pt-dark.pt-dark [class*="lnv-desc-link"] {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark [class*="2-feat-icon"],
+.pt-dark.pt-dark [class*="2-stat-card"] > i,
+.pt-dark.pt-dark [class*="m365-feat-icon"],
+.pt-dark.pt-dark [class*="m365-stat-card"] > i,
+.pt-dark.pt-dark [class*="lnv-feat-icon"],
+.pt-dark.pt-dark [class*="lnv-stat-card"] > i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark [class*="2-feat-icon"],
+.pt-dark.pt-dark [class*="m365-feat-icon"],
+.pt-dark.pt-dark [class*="lnv-feat-icon"] {
+  background: rgba(var(--pt-accent-rgb), 0.14) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.38) !important;
+}
+.pt-dark.pt-dark [class*="2-feat"]:not([class*="2-feat-"]):not([class*="2-feature"]),
+.pt-dark.pt-dark [class*="2-stat-card"],
+.pt-dark.pt-dark [class*="m365-feat"]:not([class*="m365-feat-"]):not([class*="m365-feature"]),
+.pt-dark.pt-dark [class*="m365-stat-card"],
+.pt-dark.pt-dark [class*="lnv-feat"]:not([class*="lnv-feat-"]):not([class*="lnv-feature"]),
+.pt-dark.pt-dark [class*="lnv-stat-card"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.22) !important;
+}
+.pt-dark.pt-dark [class*="2-stat-num"],
+.pt-dark.pt-dark [class*="m365-stat-num"],
+.pt-dark.pt-dark [class*="lnv-stat-num"] {
+  color: #fff !important;
+}
+.pt-dark.pt-dark [class*="2-ind-item"],
+.pt-dark.pt-dark [class*="2-industry-strip"],
+.pt-dark.pt-dark [class*="m365-ind-item"],
+.pt-dark.pt-dark [class*="m365-industry-strip"],
+.pt-dark.pt-dark [class*="lnv-ind-item"],
+.pt-dark.pt-dark [class*="lnv-industry-strip"] {
+  color: #E8EEF8 !important;
+}
+.pt-dark.pt-dark [class*="2-ind-item"] i,
+.pt-dark.pt-dark [class*="m365-ind-item"] i,
+.pt-dark.pt-dark [class*="lnv-ind-item"] i {
+  color: var(--pt-accent-2) !important;
+}
+.pt-dark.pt-dark [class*="2-btn-ghost"],
+.pt-dark.pt-dark [class*="m365-btn-ghost"],
+.pt-dark.pt-dark [class*="lnv-btn-ghost"] {
+  color: #fff !important;
+  border-color: rgba(var(--pt-accent-rgb), 0.55) !important;
+}
+.pt-dark.pt-dark [class*="2-btn-ghost"]:hover,
+.pt-dark.pt-dark [class*="m365-btn-ghost"]:hover,
+.pt-dark.pt-dark [class*="lnv-btn-ghost"]:hover {
+  background: var(--pt-accent) !important;
+  border-color: var(--pt-accent) !important;
+}
+
+/* three equal stat cards,
+side by side even on phones */
+.pt-dark.pt-dark [class*="2-stats-row"],
+side by side even on phones */
+.pt-dark.pt-dark [class*="m365-stats-row"],
+side by side even on phones */
+.pt-dark.pt-dark [class*="lnv-stats-row"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.pt-dark.pt-dark [class*="2-stat-card"],
+.pt-dark.pt-dark [class*="m365-stat-card"],
+.pt-dark.pt-dark [class*="lnv-stat-card"] {
+  min-width: 0 !important;
+}
+.pt-dark.pt-dark [class*="2-stat-brand"] [class*="2-stat-num"],
+.pt-dark.pt-dark [class*="m365-stat-brand"] [class*="m365-stat-num"],
+.pt-dark.pt-dark [class*="lnv-stat-brand"] [class*="lnv-stat-num"] {
+  white-space: nowrap;
+}
+@media (max-width: 575px) {
+  .pt-dark.pt-dark [class*="2-stat-card"],
+.pt-dark.pt-dark [class*="m365-stat-card"],
+.pt-dark.pt-dark [class*="lnv-stat-card"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 10px 12px !important;
+  }
+}
+
+/* certification section copy: outrank ".paloalto-page.pa2-page section.pa-certifications ..." */
+.pt-dark.pt-dark.pt-dark.pt-dark section .aruba-section-header p {
+  color: var(--pt-text) !important;
+  -webkit-text-fill-color: var(--pt-text) !important;
+  opacity: 1 !important;
+}
+.pt-dark.pt-dark.pt-dark.pt-dark section .aruba-section-header h2 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* ---------- Responsive: hero never wider than the screen ---------- */
+.pt-dark.pt-dark [class*="2-hero-inner"] > *,
+/* ---------- Responsive: hero never wider than the screen ---------- */
+.pt-dark.pt-dark [class*="m365-hero-inner"] > *,
+/* ---------- Responsive: hero never wider than the screen ---------- */
+.pt-dark.pt-dark [class*="lnv-hero-inner"] > * {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .pt-dark.pt-dark [class*="2-hero-inner"],
+.pt-dark.pt-dark [class*="m365-hero-inner"],
+.pt-dark.pt-dark [class*="lnv-hero-inner"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+.pt-dark.pt-dark [class*="2-industry-strip"],
+.pt-dark.pt-dark [class*="m365-industry-strip"],
+.pt-dark.pt-dark [class*="lnv-industry-strip"] {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  max-width: 100%;
+}
+
+/* hero images and badges stay inside the screen */
+.pt-dark.pt-dark [class*="2-showcase"],
+/* hero images and badges stay inside the screen */
+.pt-dark.pt-dark [class*="m365-showcase"],
+/* hero images and badges stay inside the screen */
+.pt-dark.pt-dark [class*="lnv-showcase"] {
+  max-width: 100%;
+}
+.pt-dark.pt-dark [class*="2-hero-product-img"],
+.pt-dark.pt-dark [class*="m365-hero-product-img"],
+.pt-dark.pt-dark [class*="lnv-hero-product-img"] {
+  max-width: 100% !important;
+  height: auto;
+}
+@media (max-width: 575px) {
+  .pt-dark.pt-dark [class*="2-img-badge"],
+.pt-dark.pt-dark [class*="m365-img-badge"],
+.pt-dark.pt-dark [class*="lnv-img-badge"] {
+    font-size: .62rem !important;
+    padding: 5px 9px !important;
+  }
+}
+
+/* GFI hero sat higher than the other partner heroes */
+.pt-dark.pt-dark .gfi2-hero-inner {
+  padding-top: 120px !important;
+}
+@media (max-width: 768px) {
+  .pt-dark.pt-dark .gfi2-hero-inner {
+    padding-top: 90px !important;
+  }
+}

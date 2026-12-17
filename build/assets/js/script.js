@@ -1,6 +1,11 @@
 (function ($) {
   "use strict";
 
+  // These template plugins are no longer loaded globally (unused by the React app).
+  // No-op stubs keep any leftover template calls below from throwing.
+  $.each(["appear", "validate", "ajaxChimp", "magnificPopup", "countdown", "isotope", "slider", "circleType", "marquee"], function (_, fn) {
+    if (!$.fn[fn]) $.fn[fn] = function () { return this; };
+  });
 
 
 
@@ -21,7 +26,7 @@
 
 
   // AOS Animation
-  if ($("[data-aos]").length) {
+  if (typeof AOS !== "undefined" && $("[data-aos]").length) {
     AOS.init({
       duration: '1200',
       disable: 'false',
@@ -1090,7 +1095,7 @@
 
 
 
-  if ($(".wow").length) {
+  if (typeof WOW !== "undefined" && $(".wow").length) {
     var wow = new WOW({
       boxClass: "wow", // animated element css class (default is wow)
       animateClass: "animated", // animation css class (default is animated)

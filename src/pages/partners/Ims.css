@@ -786,3 +786,70 @@ section.ims2-hero {
 .ims-page .premium-service-card p {
   color: rgba(255, 255, 255, 0.75) !important;
 }
+
+/* ============================================================
+   LAYOUT FIXES — keep the hero inside the page width so it
+   doesn't run into the "Follow us" social bar on the left
+   ============================================================ */
+.ims2-hero-inner {
+  max-width: 1240px;
+  padding-left: 24px;
+  padding-right: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: 48px;
+}
+
+.ims2-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ims2-industry-strip {
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .ims2-hero-inner {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    padding: 80px 20px 40px;
+  }
+}
+
+@media (min-width: 992px) {
+  .ims2-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.ims2-headline-accent {
+  display: inline;
+}
+
+/* three equal stat cards */
+.ims2-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 480px;
+}
+
+@media (max-width: 991px) {
+  .ims2-showcase {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .ims2-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .ims2-stat-num { font-size: 1.05rem; }
+  .ims2-stat-lbl { font-size: .58rem; }
+}

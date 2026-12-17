@@ -94,7 +94,7 @@ export default function Footer() {
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6028.589507933379!2d78.38630706371838!3d17.44972100544268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91839cc5c417%3A0x6300c3b57aff6f19!2sTrace%20Network%20%26%20Engineering%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1749470788042!5m2!1sen!2sin"
                                     width="100%" height="240"  allowFullScreen="" loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade">
+                                    referrerPolicy="no-referrer-when-downgrade">
                                 </iframe>
                             </div>
                         </div>

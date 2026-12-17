@@ -1,6 +1,7 @@
 // src/utils/userAuth.js
 // Certification & Training User Authentication & Admin Management Utility
 
+import bcrypt from 'bcryptjs';
 import { API_ENDPOINTS } from '../config/api';
 
 const USERS_STORAGE_KEY = 'registered_cert_users';
@@ -24,20 +25,7 @@ export const clearLastRegistrationData = () => {
   }
 };
 
-const INITIAL_USERS = [
-  {
-    id: 'usr_demo_1',
-    fullName: 'Rajesh Kumar',
-    email: 'rajesh@enterprise.com',
-    phone: '+91 9876543210',
-    company: 'Enterprise Security Solutions',
-    passwordHash: '••••••••',
-    passwordPlain: 'Password123',
-    status: 'active',
-    accessAllowed: true,
-    createdAt: '2026-08-16T10:00:00.000Z'
-  }
-];
+const INITIAL_USERS = [];
 
 export const getRegisteredUsers = () => {
   try {
@@ -107,6 +95,13 @@ export const registerUser = ({ fullName, email, phone, company, password }) => {
     };
   }
 
+  if (String(password).length < 8) {
+    return {
+      success: false,
+      message: 'Password must be at least 8 characters long.'
+    };
+  }
+
   // Clear saved draft registration data on submission
   clearLastRegistrationData();
 
@@ -140,8 +135,7 @@ export const registerUser = ({ fullName, email, phone, company, password }) => {
     email: cleanEmail,
     phone: (phone || '').trim(),
     company: (company || '').trim(),
-    passwordHash: '••••••••',
-    passwordPlain: password,
+    passwordHash: bcrypt.hashSync(password, 10),
     status: 'pending',
     accessAllowed: false,
     createdAt: new Date().toISOString()
@@ -150,7 +144,7 @@ export const registerUser = ({ fullName, email, phone, company, password }) => {
   const updatedUsers = [newUser, ...users];
   saveRegisteredUsers(updatedUsers);
 
-  // Trigger backend email service to notify Vaibhav@tracenetwork.in, ranadeep@tracenetwork.in, ravi@tracenetwork.in
+  // Trigger backend email notification for new certification user registration
   try {
     fetch(API_ENDPOINTS.CONTACT_CERTIFICATE_REGISTER, {
       method: 'POST',
@@ -179,7 +173,10 @@ export const loginUser = ({ email, password }) => {
 
   const user = users.find((u) => u.email === cleanEmail);
 
-  if (!user || user.passwordPlain !== password) {
+  const passwordMatches = user &&
+    Boolean(user.passwordHash && user.passwordHash.startsWith('$2') && bcrypt.compareSync(password, user.passwordHash));
+
+  if (!passwordMatches) {
     return {
       success: false,
       message: 'Invalid email ID or password. Please check your credentials.'
@@ -203,10 +200,11 @@ export const loginUser = ({ email, password }) => {
     };
   }
 
-  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+  const { passwordPlain: _ignoredPlain, passwordHash: _ignoredHash, ...safeSessionUser } = user;
+  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(safeSessionUser));
   return {
     success: true,
-    user
+    user: safeSessionUser
   };
 };
 
@@ -280,9 +278,10 @@ export const resetUserPassword = (userId, newPassword) => {
   const users = getRegisteredUsers();
   const updated = users.map((u) => {
     if (u.id === userId) {
+      const { passwordPlain: _removed, ...rest } = u;
       return {
-        ...u,
-        passwordPlain: newPassword
+        ...rest,
+        passwordHash: bcrypt.hashSync(newPassword, 10)
       };
     }
     return u;

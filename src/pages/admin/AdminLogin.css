@@ -329,6 +329,53 @@
 }
 
 /* Login Footer */
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0;
+}
+
+.mfa-code-input {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  padding-right: 1rem !important;
+}
+
+.mfa-secondary-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.mfa-text-btn {
+  background: none;
+  border: none;
+  color: #5a67d8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mfa-text-btn:hover:not(:disabled) {
+  background: rgba(102, 126, 234, 0.1);
+  color: #434190;
+}
+
+.mfa-text-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .login-footer {
   margin-top: 2rem;
   padding-top: 1.5rem;

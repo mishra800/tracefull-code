@@ -1,49 +1,82 @@
 import axios from 'axios';
+import { getApiBaseUrl } from '../config/api';
 
-// Base URL for API - uses environment variable with fallback, ensuring absolute URL in production
-const getBaseUrl = () => {
-  return import.meta.env.PROD 
-    ? (import.meta.env.VITE_API_URL && import.meta.env.VITE_API_URL !== '/api' 
-        ? import.meta.env.VITE_API_URL 
-        : 'https://trace-backed-1.onrender.com/api')
-    : (import.meta.env.VITE_API_URL || '/api');
-};
-
-const API_BASE_URL = getBaseUrl();
 const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT, 10) || 60000;
 
-// Create axios instance with default config
+// Ensure any legacy token left in localStorage from older versions is cleared
+try {
+  localStorage.removeItem('adminToken');
+} catch {
+  // Ignore storage restrictions
+}
+
+// In-memory-only short-lived (5m) access token fallback for cross-origin browsers
+// that block third-party cookies; never persisted to localStorage or sessionStorage.
+let memoryAccessToken = null;
+
+// Create axios instance with HttpOnly cookie credentials + CSRF header
 const api = axios.create({
-  baseURL: API_BASE_URL,
   timeout: API_TIMEOUT,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest',
   },
 });
 
-// Add request interceptor for authentication
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('adminToken');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
+api.interceptors.request.use((config) => {
+  config.baseURL = getApiBaseUrl();
+  if (memoryAccessToken) {
+    config.headers.Authorization = `Bearer ${memoryAccessToken}`;
   }
-);
+  return config;
+});
 
-// Add response interceptor for error handling
+const AUTH_NO_RETRY_URLS = [
+  '/auth/login',
+  '/auth/verify-mfa',
+  '/auth/resend-email-otp',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+  '/auth/refresh',
+  '/auth/me',
+  '/auth/logout',
+  '/auth/config',
+];
+
+let refreshPromise = null;
+
+// Automatically refresh expired 15-minute access cookie using HttpOnly refresh cookie
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // Unauthorized - clear token and redirect to login
-      localStorage.removeItem('adminToken');
-      window.location.href = '/admin';
+  async (error) => {
+    const originalRequest = error.config;
+    const status = error.response?.status;
+    const url = String(originalRequest?.url || '');
+
+    const shouldSkipRetry =
+      !originalRequest ||
+      originalRequest._retry ||
+      AUTH_NO_RETRY_URLS.some((path) => url.includes(path));
+
+    if (status === 401 && !shouldSkipRetry) {
+      originalRequest._retry = true;
+      try {
+        if (!refreshPromise) {
+          refreshPromise = api.post('/auth/refresh').finally(() => {
+            refreshPromise = null;
+          });
+        }
+        await refreshPromise;
+        return api(originalRequest);
+      } catch {
+        memoryAccessToken = null;
+        if (window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin') {
+          window.location.href = '/admin?reason=timeout';
+        }
+      }
     }
+
     return Promise.reject(error);
   }
 );
@@ -53,7 +86,6 @@ api.interceptors.response.use(
 // ============================================
 
 export const blogAPI = {
-  // Get all blogs — cache-busting param prevents stale responses
   getAll: async () => {
     try {
       const response = await api.get('/blogs', {
@@ -66,7 +98,6 @@ export const blogAPI = {
     }
   },
 
-  // Get single blog by ID
   getById: async (id) => {
     try {
       const response = await api.get(`/blogs/${id}`);
@@ -77,7 +108,6 @@ export const blogAPI = {
     }
   },
 
-  // Create new blog
   create: async (blogData) => {
     try {
       const response = await api.post('/blogs', blogData, {
@@ -90,7 +120,6 @@ export const blogAPI = {
     }
   },
 
-  // Update blog
   update: async (id, blogData) => {
     try {
       const response = await api.put(`/blogs/${id}`, blogData, {
@@ -103,7 +132,6 @@ export const blogAPI = {
     }
   },
 
-  // Delete blog
   delete: async (id) => {
     try {
       const response = await api.delete(`/blogs/${id}`);
@@ -120,7 +148,6 @@ export const blogAPI = {
 // ============================================
 
 export const eventAPI = {
-  // Get all events
   getAll: async () => {
     try {
       const response = await api.get('/events');
@@ -131,7 +158,6 @@ export const eventAPI = {
     }
   },
 
-  // Get single event by ID
   getById: async (id) => {
     try {
       const response = await api.get(`/events/${id}`);
@@ -142,7 +168,6 @@ export const eventAPI = {
     }
   },
 
-  // Create new event
   create: async (eventData) => {
     try {
       const isFormData = eventData instanceof FormData;
@@ -156,7 +181,6 @@ export const eventAPI = {
     }
   },
 
-  // Update event
   update: async (id, eventData) => {
     try {
       const isFormData = eventData instanceof FormData;
@@ -170,7 +194,6 @@ export const eventAPI = {
     }
   },
 
-  // Delete event
   delete: async (id) => {
     try {
       const response = await api.delete(`/events/${id}`);
@@ -183,66 +206,175 @@ export const eventAPI = {
 };
 
 // ============================================
-// ADMIN AUTH API CALLS
+// ADMIN AUTH & SECURITY API CALLS
 // ============================================
 
 export const authAPI = {
-  // Admin login
+  getConfig: async () => {
+    const response = await api.get('/auth/config');
+    return response.data;
+  },
+
   login: async (credentials) => {
+    const response = await api.post('/auth/login', credentials);
+    if (response.data?.accessToken) {
+      memoryAccessToken = response.data.accessToken;
+    }
+    return response.data;
+  },
+
+  verifyMfa: async (payload) => {
+    const response = await api.post('/auth/verify-mfa', payload);
+    if (response.data?.accessToken) {
+      memoryAccessToken = response.data.accessToken;
+    }
+    return response.data;
+  },
+
+  resendEmailOtp: async (mfaToken) => {
+    const response = await api.post('/auth/resend-email-otp', { mfaToken });
+    return response.data;
+  },
+
+  refresh: async () => {
+    const response = await api.post('/auth/refresh');
+    if (response.data?.accessToken) {
+      memoryAccessToken = response.data.accessToken;
+    }
+    return response.data;
+  },
+
+  logout: async (reason = 'manual') => {
     try {
-      const response = await api.post('/auth/login', credentials);
-      if (response.data.token) {
-        localStorage.setItem('adminToken', response.data.token);
-      }
-      return response.data;
-    } catch (error) {
-      console.error('Error logging in:', error);
-      throw error;
+      await api.post('/auth/logout', { reason });
+    } catch {
+      // Ignore network errors during logout
+    }
+    memoryAccessToken = null;
+    try {
+      localStorage.removeItem('adminToken');
+    } catch {
+      // Ignore storage errors
     }
   },
 
-  // Admin logout
-  logout: () => {
-    localStorage.removeItem('adminToken');
-    window.location.href = '/admin';
+  logoutAll: async () => {
+    const response = await api.post('/auth/logout-all');
+    memoryAccessToken = null;
+    try {
+      localStorage.removeItem('adminToken');
+    } catch {
+      // Ignore storage errors
+    }
+    return response.data;
   },
 
-  // Check if user is authenticated
-  isAuthenticated: () => {
-    return !!localStorage.getItem('adminToken');
-  },
-
-  // Get current admin info
   getCurrentAdmin: async () => {
-    try {
-      const response = await api.get('/auth/me');
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching admin info:', error);
-      throw error;
-    }
+    const response = await api.get('/auth/me');
+    return response.data;
   },
 
-  // Change admin password
   changePassword: async (passwords) => {
-    try {
-      const response = await api.post('/auth/change-password', passwords);
-      return response.data;
-    } catch (error) {
-      console.error('Error changing password:', error);
-      throw error;
+    const response = await api.post('/auth/change-password', passwords);
+    if (response.data?.accessToken) {
+      memoryAccessToken = response.data.accessToken;
     }
+    return response.data;
   },
 
-  // Ping backend to wake it up or check health
+  sendChangePasswordOtp: async () => {
+    const response = await api.post('/auth/change-password/send-otp');
+    return response.data;
+  },
+
+  forgotPassword: async (payload) => {
+    const response = await api.post('/auth/forgot-password', payload);
+    return response.data;
+  },
+
+  resetPassword: async (payload) => {
+    const response = await api.post('/auth/reset-password', payload);
+    return response.data;
+  },
+
+  setupTotp: async () => {
+    const response = await api.post('/auth/mfa/totp/setup');
+    return response.data;
+  },
+
+  confirmTotp: async (payload) => {
+    const response = await api.post('/auth/mfa/totp/confirm', payload);
+    return response.data;
+  },
+
+  setupEmailMfa: async (payload) => {
+    const response = await api.post('/auth/mfa/email/setup', payload);
+    return response.data;
+  },
+
+  confirmEmailMfa: async (payload) => {
+    const response = await api.post('/auth/mfa/email/confirm', payload);
+    return response.data;
+  },
+
+  sendActionOtp: async () => {
+    const response = await api.post('/auth/mfa/send-action-otp');
+    return response.data;
+  },
+
+  disableMfa: async (payload) => {
+    const response = await api.post('/auth/mfa/disable', payload);
+    return response.data;
+  },
+
+  regenerateRecoveryCodes: async (payload) => {
+    const response = await api.post('/auth/mfa/regenerate-recovery-codes', payload);
+    return response.data;
+  },
+
+  updateSecurityEmail: async (payload) => {
+    const response = await api.put('/auth/security-email', payload);
+    return response.data;
+  },
+
+  getTeamAdmins: async () => {
+    const response = await api.get('/auth/team-admins');
+    return response.data;
+  },
+
+  provisionTeamAdmins: async () => {
+    const response = await api.post('/auth/team-admins/provision-defaults');
+    return response.data;
+  },
+
+  resetTeamAdminDefault: async (username) => {
+    const response = await api.post('/auth/team-admins/reset-default', { username });
+    return response.data;
+  },
+
+  updateTeamAdminRole: async ({ username, role }) => {
+    const response = await api.patch('/auth/team-admins/role', { username, role });
+    return response.data;
+  },
+
+  updateTeamAdminEmail: async ({ username, email }) => {
+    const response = await api.patch('/auth/team-admins/email', { username, email });
+    return response.data;
+  },
+
+  getWafEvents: async () => {
+    const response = await api.get('/auth/waf-events');
+    return response.data;
+  },
+
+  getAuditLogs: async () => {
+    const response = await api.get('/auth/audit-logs');
+    return response.data;
+  },
+
   ping: async () => {
-    try {
-      const response = await api.get('/health', { timeout: 60000 });
-      return response.data;
-    } catch (error) {
-      console.error('Ping error:', error);
-      throw error;
-    }
+    const response = await api.get('/health', { timeout: 60000 });
+    return response.data;
   },
 };
 
@@ -315,7 +447,6 @@ export const newsAPI = {
 // ============================================
 
 export const uploadAPI = {
-  // Upload image
   uploadImage: async (file) => {
     try {
       const formData = new FormData();

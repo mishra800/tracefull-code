@@ -109,9 +109,7 @@ After completing the fix:
 
 1. Visit: https://tracenetwork.netlify.app/admin
 2. Open browser console (F12)
-3. Try logging in:
-   - Username: `admin`
-   - Password: `admin@123`
+3. Try logging in with your seeded admin credentials.
 4. Check console - should see no errors!
 
 ---
@@ -206,8 +204,7 @@ Once everything is working:
 
 ### Admin Access
 - URL: https://tracenetwork.netlify.app/admin
-- Username: `admin`
-- Password: `admin@123`
+- Log in with the admin account seeded via `seed-admins.js`.
 
 ### API Endpoints
 - Auth: `/api/auth/login`

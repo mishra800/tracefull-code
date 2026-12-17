@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './FortyTwoGears.css';
+import './partner-dark.css';
 
 const fortyTwoGearsUseCases = [
   { id: 'logistics', category: 'LOGISTICS', icon: 'fas fa-truck', title: 'Logistics & Transportation (Mobile Device Management)', description: 'Problem: Logistics companies require centralized management of rugged handheld devices, delivery tablets, and warehouse mobility infrastructure.', image: '/assets/images/use-cases/usecase7.png', linkTo: '/case-studies#fortytwo-logistics' },
@@ -19,7 +20,7 @@ export default function FortyTwoGears() {
   useAwardsSlider();
   const seoData = getSEOData('partnerFortyTwoGears');
   return (
-    <div className="ftg-page ftg-v2-page">
+    <div className="ftg-page ftg-v2-page pt-dark pt-accent-blue">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -39,15 +40,13 @@ export default function FortyTwoGears() {
           {/* LEFT */}
           <div className="ftg2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="ftg2-headline">
-              Leading 42Gears Unified<br />
-              Endpoint Management<br />
-              <span className="ftg2-headline-accent">Partner</span>
+              Leading 42Gears Unified Endpoint Management <span className="ftg2-headline-accent">Partner</span>
             </h1>
             <div className="ftg2-headline-rule"></div>
             <p className="ftg2-desc">
               Securely manage, monitor, and control enterprise devices across Android, Windows,
               Linux, macOS, iOS, rugged devices, kiosks, and IoT - delivered by{' '}
-              <a href="/contact-us" className="ftg2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="ftg2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="ftg2-feature-row">
               <div className="ftg2-feat">
@@ -87,16 +86,12 @@ export default function FortyTwoGears() {
                   <span className="ftg2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="ftg2-stat-card ftg2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/42-Gears.jpg" alt="42Gears" className="ftg2-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }} />
-                <span className="ftg2-stat-lbl">UEM<br />CERTIFIED</span>
-              </div>
+              <div className="ftg2-stat-card ftg2-stat-brand"><i className="fas fa-award"></i><div><span className="ftg2-stat-num">Certified</span><span className="ftg2-stat-lbl">42GEARS<br />PARTNER</span></div></div>
             </div>
             <div className="ftg2-cta-row">
-              <a href="/contact-us" className="ftg2-btn-ghost">
+              <Link to="/contact-us" className="ftg2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -148,7 +143,7 @@ export default function FortyTwoGears() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -157,7 +152,7 @@ export default function FortyTwoGears() {
 
       <UseCaseSlider
         useCases={fortyTwoGearsUseCases}
-        partnerColor="#ff6b35"
+        partnerColor="#3B82F6"
         title="42Gears UEM Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

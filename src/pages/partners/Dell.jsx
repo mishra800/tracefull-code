@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Dell.css';
+import './partner-dark.css';
 
 const dellUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking Sector (Secure Enterprise Computing)', description: 'Problem: Banks require secure, high-performance devices and reliable backend infrastructure for financial applications and secure operations.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#dell-banking' },
@@ -19,7 +20,7 @@ export default function Dell() {
   useAwardsSlider();
   const seoData = getSEOData('partnerDell');
   return (
-    <div className="dell-page dell-v2-page">
+    <div className="dell-page dell-v2-page pt-dark pt-accent-ms">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -55,14 +56,12 @@ export default function Dell() {
           {/* LEFT */}
           <div className="dell2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="dell2-headline">
-              Premier Dell Infrastructure<br />
-              &amp; Enterprise Computing<br />
-              <span className="dell2-headline-accent">Partner</span>
+              Premier Dell Infrastructure &amp; Enterprise Computing <span className="dell2-headline-accent">Partner</span>
             </h1>
             <div className="dell2-headline-rule"></div>
             <p className="dell2-desc">
               Secure, high-performance, and scalable Dell IT infrastructure designed for enterprises, SMBs, healthcare, education, banking, and government - delivered by{' '}
-              <a href="/contact-us" className="dell2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="dell2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="dell2-feature-row">
@@ -104,16 +103,13 @@ export default function Dell() {
                   <span className="dell2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="dell2-stat-card dell2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/DELL-2.jpg" alt="Dell" className="dell2-brand-logo" />
-                <span className="dell2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="dell2-stat-card dell2-stat-brand"><i className="fas fa-award"></i><div><span className="dell2-stat-num">Certified</span><span className="dell2-stat-lbl">DELL<br />PARTNER</span></div></div>
             </div>
 
             <div className="dell2-cta-row">
-              <a href="/contact-us" className="dell2-btn-ghost">
+              <Link to="/contact-us" className="dell2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -168,7 +164,7 @@ export default function Dell() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -177,7 +173,7 @@ export default function Dell() {
 
       <UseCaseSlider
         useCases={dellUseCases}
-        partnerColor="#1a73e8"
+        partnerColor="#0078D4"
         title="Dell Laptop, Desktop & Server Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

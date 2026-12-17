@@ -102,7 +102,7 @@ export default function Industries() {
 </div>
 <div className="trace-partner-item">
 <div className="trace-partner-imgwrap">
-<img loading="lazy" alt="IT &amp; ITES" src="/assets/images/it.png"/>
+<img loading="lazy" alt="IT &amp; ITES" src="/assets/images/it.webp"/>
 </div>
 <div className="trace-partner-content">
 <h3>IT &amp; ITES</h3>

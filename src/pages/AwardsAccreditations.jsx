@@ -15,8 +15,8 @@ export default function AwardsAccreditations() {
     { src: "/assets/images/HPE-ACP-CA.png", alt: "HPE ACP Campus Access", title: "HPE ACP Campus Access" },
     { src: "/assets/images/HPE-Associate-Campus-access.png", alt: "HPE Associate Campus Access", title: "HPE Associate Campus Access" },
     { src: "/assets/images/HPE-Associate-Network-Security.png", alt: "HPE Associate Network Security", title: "HPE Associate Network Security" },
-    { src: "/assets/images/HPE-product-specialist-central.png", alt: "HPE Product Specialist Central", title: "HPE Product Specialist Central" },
-    { src: "/assets/images/product-1.png", alt: "HPE Product Specialist CX 10000 Switch", title: "HPE Product Specialist CX 10000 Switch" }
+    { src: "/assets/images/HPE-product-specialist-central.webp", alt: "HPE Product Specialist Central", title: "HPE Product Specialist Central" },
+    { src: "/assets/images/product-1.webp", alt: "HPE Product Specialist CX 10000 Switch", title: "HPE Product Specialist CX 10000 Switch" }
   ];
 
   const sophosCerts = [
@@ -247,7 +247,6 @@ export default function AwardsAccreditations() {
                       title={cert.title}
                       loading="lazy"
                     />
-                    <span className="cert-marquee-title">{cert.title}</span>
                   </div>
                 ))
               )}

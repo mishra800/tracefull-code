@@ -362,3 +362,9 @@ section.k7v2-hero {
 .k7security-page .premium-service-card p {
   color: rgba(255, 255, 255, 0.75) !important;
 }
+
+/* hero image has a cut-off card on its left edge and a panel strip at the
+   bottom (leftovers from cropping) — trim them */
+.k7-page .k7v2-hero-product-img {
+  clip-path: inset(0 0 6% 11% round 16px);
+}

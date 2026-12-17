@@ -1,11 +1,11 @@
 import React, { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import { AuthProvider } from './context/AuthContext'
-import ProtectedRoute from './components/ProtectedRoute'
 import Header from './components/Header'
+import AiSolutionsMenu from './components/AiSolutionsMenu'
+import StructuredData from './components/StructuredData'
 import Footer from './components/Footer'
-import VaptPopup from './components/VaptPopup'
+// import VaptPopup from './components/VaptPopup'
 import StickySocial from './components/StickySocial'
 import { useStickyHeader } from './hooks/useStickyHeader'
 import { useAOS } from './hooks/useAOS'
@@ -15,19 +15,11 @@ import { useSectionScrollUrl } from './hooks/useSectionScrollUrl'
 
 // Lazy load page components
 const Home = lazy(() => import('./pages/Home'))
-const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
-const AdminBlogs = lazy(() => import('./pages/admin/AdminBlogs'))
-const CreateBlog = lazy(() => import('./pages/admin/CreateBlog'))
-const EditBlog = lazy(() => import('./pages/admin/EditBlog'))
-const AdminEvents = lazy(() => import('./pages/admin/AdminEvents'))
-const CreateEvent = lazy(() => import('./pages/admin/CreateEvent'))
-const EditEvent = lazy(() => import('./pages/admin/EditEvent'))
-const ChangePassword = lazy(() => import('./pages/admin/ChangePassword'))
-const AdminNews = lazy(() => import('./pages/admin/AdminNews'))
-const CreateNews = lazy(() => import('./pages/admin/CreateNews'))
-const EditNews = lazy(() => import('./pages/admin/EditNews'))
-const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'))
+const AiLabs = lazy(() => import('./pages/AiLabs'))
+const AiInfrastructure = lazy(() => import('./pages/AiInfrastructure'))
+const AiCloud = lazy(() => import('./pages/AiCloud'))
+const AiSecurity = lazy(() => import('./pages/AiSecurity'))
+const AdminApp = lazy(() => import('./pages/admin/AdminApp'))
 const ViewBlog = lazy(() => import('./pages/ViewBlog'))
 const ViewEvent = lazy(() => import('./pages/ViewEvent'))
 const Blogs = lazy(() => import('./pages/Blogs'))
@@ -48,7 +40,6 @@ const Cybersecurityy = lazy(() => import('./pages/Cybersecurityy'))
 const Datasolutions = lazy(() => import('./pages/Datasolutions'))
 const Events = lazy(() => import('./pages/Events'))
 const Eventss = lazy(() => import('./pages/Eventss'))
-const Firewallsolutions = lazy(() => import('./pages/Firewallsolutions'))
 const Fms = lazy(() => import('./pages/Fms'))
 const Grc = lazy(() => import('./pages/Grc'))
 const IndustriesDetails = lazy(() => import('./pages/IndustriesDetails'))
@@ -114,12 +105,50 @@ function App() {
   return (
     <HelmetProvider>
       <Router>
-        <AuthProvider>
-          <AppContent />
-        </AuthProvider>
+        <AppContent />
       </Router>
     </HelmetProvider>
   );
+}
+
+// Old site URLs still indexed by Google -> current pages.
+// Mirrors public/_redirects and public/.htaccess (which send real 301s in production).
+const LEGACY_REDIRECTS = {
+  '/index': '/',
+  // Old blog/event IDs (?id=123) don't match the new IDs, so send them to the listings
+  '/view-blog': '/blogs',
+  '/view-event': '/events',
+  '/cloud': '/cloudsecurity',
+  '/waf': '/network-security/firewall',
+  '/nac': '/network-security/network-access-control',
+  '/wirelessswitching': '/networking/wireless-access-points',
+  '/switches': '/networking/network-switches',
+  '/structured-cabling': '/networking',
+  '/googleworkspace': '/email-solutions/microsoft-365-google-workspace',
+  '/managed-it-service': '/fms',
+  '/data-loss-prevenction': '/data-security/data-loss-prevention',
+  '/virtual-desktop-infrastructure': '/infrastructure',
+  '/it-infrastructure/index': '/infrastructure',
+  '/networksecurity': '/network-security',
+  '/bulksms': '/',
+};
+
+function getLegacyRedirect(pathname) {
+  const clean = pathname.toLowerCase().replace(/\/+$/, '');
+  const hadExtension = /\.(html|php)$/.test(clean);
+  // Drop old ".html" / ".php" extensions: /noc.html -> /noc
+  const path = clean.replace(/\.(html|php)$/, '') || '/';
+
+  if (LEGACY_REDIRECTS[path]) return LEGACY_REDIRECTS[path];
+  if (path.startsWith('/blog/')) {
+    // /blog/noc.html -> /noc ; old blog slugs without extension -> /blogs
+    const page = path.slice('/blog'.length);
+    return LEGACY_REDIRECTS[page] || (hadExtension ? page : '/blogs');
+  }
+  if (path.startsWith('/advisory_')) return '/blogs';
+  if (path.startsWith('/industries-details;')) return '/industries-details';
+  if (hadExtension) return path;
+  return null;
 }
 
 function ExternalRedirect({ to }) {
@@ -130,79 +159,29 @@ function ExternalRedirect({ to }) {
 }
 
 function AppContent() {
-  // Initialize global hooks inside Router and AuthProvider context
+  // Initialize global hooks inside Router context
   useStickyHeader();
   useAOS();
   useCustomCursor();
   useScrollToHash();
   useSectionScrollUrl();
+  const { pathname, search, hash } = useLocation();
+
+  // Collapse repeated slashes (e.g. "//blog/events.php") so they match normal routes/redirects
+  if (/\/{2,}/.test(pathname)) {
+    return <Navigate to={pathname.replace(/\/{2,}/g, '/') + search + hash} replace />;
+  }
+  const legacyTarget = getLegacyRedirect(pathname);
+  if (legacyTarget) {
+    return <Navigate to={legacyTarget} replace />;
+  }
 
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Admin routes — no Header/Footer */}
         <Route path="/login" element={<Navigate to="/admin" replace />} />
-        <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={
-          <ProtectedRoute>
-            <AdminDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/blogs" element={
-          <ProtectedRoute>
-            <AdminBlogs />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/blogs/create" element={
-          <ProtectedRoute>
-            <CreateBlog />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/blogs/edit/:id" element={
-          <ProtectedRoute>
-            <EditBlog />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/events" element={
-          <ProtectedRoute>
-            <AdminEvents />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/events/create" element={
-          <ProtectedRoute>
-            <CreateEvent />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/events/edit/:id" element={
-          <ProtectedRoute>
-            <EditEvent />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/change-password" element={
-          <ProtectedRoute>
-            <ChangePassword />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/news" element={
-          <ProtectedRoute>
-            <AdminNews />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/news/create" element={
-          <ProtectedRoute>
-            <CreateNews />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/news/edit/:id" element={
-          <ProtectedRoute>
-            <EditNews />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/users" element={
-          <ProtectedRoute>
-            <AdminUsers />
-          </ProtectedRoute>
-        } />
+        <Route path="/admin/*" element={<AdminApp />} />
 
         {/* Public routes — with Header/Footer */}
         <Route path="*" element={<PublicLayout />} />
@@ -219,10 +198,19 @@ function PublicLayout() {
 
   return (
     <div className="page-wrapper">
+      <StructuredData />
       <Header />
+      {/* AI Solutions button — same spot as the home hero, on every public page */}
+      <div className="ai-menu-anchor">
+        <AiSolutionsMenu />
+      </div>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/ai-solutions/ai-labs" element={<AiLabs />} />
+          <Route path="/ai-solutions/ai-infrastructure" element={<AiInfrastructure />} />
+          <Route path="/ai-solutions/ai-cloud" element={<AiCloud />} />
+          <Route path="/ai-solutions/ai-security" element={<AiSecurity />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/view-blog/:id" element={<ViewBlog />} />
           <Route path="/view-event/:id" element={<ViewEvent />} />
@@ -301,7 +289,7 @@ function PublicLayout() {
         </Routes>
       </Suspense>
       <Footer />
-      {!isAdminPage && <VaptPopup />}
+      {/* {!isAdminPage && <VaptPopup />} */}
       <StickySocial />
     </div>
   );

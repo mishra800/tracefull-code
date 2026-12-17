@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Arcon.css';
+import './partner-dark.css';
 
 const arconUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Privileged Access Control)', description: 'Problem: Banks require strict control over privileged accounts and admin access to protect critical financial systems and sensitive customer data from insider threats.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#arcon-banking' },
@@ -19,7 +20,7 @@ export default function Arcon() {
   useAwardsSlider();
   const seoData = getSEOData('partnerArcon');
   return (
-    <div className="arcon-page arcon-v2-page">
+    <div className="arcon-page arcon-v2-page pt-dark pt-accent-red">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -39,15 +40,13 @@ export default function Arcon() {
           {/* LEFT */}
           <div className="arcon2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="arcon2-headline">
-              ARCON Privileged<br />
-              Access Management<br />
-              <span className="arcon2-headline-accent">Solutions Provider</span>
+              ARCON Privileged Access Management <span className="arcon2-headline-accent">Solutions Provider</span>
             </h1>
             <div className="arcon2-headline-rule"></div>
             <p className="arcon2-desc">
               Enterprise PAM, identity security, privileged session management, and zero-trust access
               governance - delivered by{' '}
-              <a href="/contact-us" className="arcon2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="arcon2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="arcon2-feature-row">
               <div className="arcon2-feat">
@@ -87,16 +86,12 @@ export default function Arcon() {
                   <span className="arcon2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="arcon2-stat-card arcon2-stat-brand">
-                <img loading="lazy" src="/assets/arcon.png" alt="ARCON" className="arcon2-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }} />
-                <span className="arcon2-stat-lbl">PAM<br />CERTIFIED</span>
-              </div>
+              <div className="arcon2-stat-card arcon2-stat-brand"><i className="fas fa-award"></i><div><span className="arcon2-stat-num">Certified</span><span className="arcon2-stat-lbl">ARCON<br />PARTNER</span></div></div>
             </div>
             <div className="arcon2-cta-row">
-              <a href="/contact-us" className="arcon2-btn-ghost">
+              <Link to="/contact-us" className="arcon2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -148,7 +143,7 @@ export default function Arcon() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -157,7 +152,7 @@ export default function Arcon() {
 
       <UseCaseSlider
         useCases={arconUseCases}
-        partnerColor="#ef4444"
+        partnerColor="#F03C31"
         title="ARCON PAM Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

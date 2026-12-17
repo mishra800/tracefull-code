@@ -31,15 +31,15 @@ Click **"Advanced"** → **"Add Environment Variable"** and add these:
 
 ```
 PORT=5000
-DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-DB_PORT=14765
-DB_USER=avnadmin
+DB_HOST=<YOUR_DB_HOST>
+DB_PORT=<YOUR_DB_PORT>
+DB_USER=<YOUR_DB_USER>
 DB_PASSWORD=<YOUR_DB_PASSWORD>
 DB_NAME=defaultdb
 DB_SSL=true
-JWT_SECRET=supersecretjwtkey_replace_me
-EMAIL_USER=yamunaatoms@gmail.com
-EMAIL_PASS=cotd dkvd fsnw ypdh
+JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
+EMAIL_USER=<YOUR_EMAIL>
+EMAIL_PASS=<YOUR_APP_PASSWORD>
 ```
 
 #### 1.4 Deploy
@@ -79,9 +79,7 @@ EMAIL_PASS=cotd dkvd fsnw ypdh
 
 #### 3.2 Verify Deployment
 1. Visit `https://tracenetwork.netlify.app/admin`
-2. Try logging in with:
-   - Username: `admin`
-   - Password: `admin@123`
+2. Try logging in with your seeded admin username and password.
 3. Check browser console (F12) - errors should be gone!
 
 ---
@@ -161,7 +159,4 @@ Once everything is working:
 - Database is already configured and working
 
 **Login Credentials:**
-- Username: `admin`
-- Password: `admin@123`
-
-(You can add more admins in the database or through the hardcoded users in `server/routes/auth.js`)
+- Use the admin account seeded via `seed-admins.js` (never hardcode passwords in code).

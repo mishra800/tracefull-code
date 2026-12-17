@@ -368,8 +368,7 @@ export default function CompanyProfile() {
                   <div className="cert-grid-dark">
                     <img loading="lazy" alt="hpe aruba campus access associate certification" src="/assets/images/HPE-Associate-Campus-access.png" title="campus access associate certification" />
                     <img loading="lazy" alt="hpe aruba network security associate certification" src="/assets/images/HPE-Associate-Network-Security.png" title="network security associate certification" />
-                    <img loading="lazy" alt="hpe aruba central product specialist certification" src="/assets/images/HPE-product-specialist-central.png" title="aruba central product specialist" />
-                    <img loading="lazy" alt="aruba cx 10000 switch product specialist certification" src="/assets/images/HPE-product-specialist-cx-10000-switch.png" title="cx 10000 switch specialist certification" />
+                    <img loading="lazy" alt="hpe aruba central product specialist certification" src="/assets/images/HPE-product-specialist-central.webp" title="aruba central product specialist" />
                   </div>
                   <h3 className="cert-sub-title-dark">Aruba Awards</h3>
                   <ul className="award-list-dark">

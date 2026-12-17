@@ -329,7 +329,7 @@ export default function Header() {
                     <div className="partner-logo"><Link to="/partners?partner=motadata" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/MOTADATA.jpg" alt="Motadata" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=accops" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/ACCOPS.jpg" alt="Accops" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=apple" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/APPLE-2.jpg" alt="Apple" /></Link></div>
-                    <div className="partner-logo"><Link to="/partners?partner=jiocloud" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud" style={{backgroundColor:'#fff', padding:'4px', borderRadius:'6px'}} /></Link></div>
+                    <div className="partner-logo"><Link to="/partners?partner=jiocloud" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=safetica" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SafeticaONE.jpg" alt="Safetica" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=logrythm" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Logrythm.jpg" alt="Logrythm" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=manageengine" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Manage-Engine.jpg" alt="ManageEngine" /></Link></div>
@@ -345,7 +345,7 @@ export default function Header() {
                     <div className="partner-logo"><Link to="/partners?partner=vmware" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Vmware.jpg" alt="VMware" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=solarwinds" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SOLARWINDS.jpg" alt="Solarwinds" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=sify" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SIFY-2.jpg" alt="Sify" /></Link></div>
-                    <div className="partner-logo"><Link to="/partners?partner=ims" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/ims-logo.png" alt="Everest IMS" style={{backgroundColor:'#fff', padding:'6px', borderRadius:'6px'}} /></Link></div>
+                    <div className="partner-logo"><Link to="/partners?partner=ims" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/ims-logo.png" alt="Everest IMS" /></Link></div>
                     <div className="partner-logo"><Link to="/partners?partner=greythr" replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/hr/Screenshot 2026-05-26 001758.png" alt="greytHR" /></Link></div>
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export default function Header() {
                     <Link to="/partners?partner=motadata" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/MOTADATA.jpg" alt="Motadata" /></Link>
                     <Link to="/partners?partner=accops" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/ACCOPS.jpg" alt="Accops" /></Link>
                     <Link to="/partners?partner=apple" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/APPLE-2.jpg" alt="Apple" /></Link>
-                    <Link to="/partners?partner=jiocloud" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud" style={{backgroundColor:'#fff', padding:'4px', borderRadius:'6px'}} /></Link>
+                    <Link to="/partners?partner=jiocloud" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud" /></Link>
                     <Link to="/partners?partner=safetica" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SafeticaONE.jpg" alt="Safetica" /></Link>
                     <Link to="/partners?partner=logrythm" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Logrythm.jpg" alt="Logrythm" /></Link>
                     <Link to="/partners?partner=manageengine" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Manage-Engine.jpg" alt="ManageEngine" /></Link>
@@ -574,7 +574,7 @@ export default function Header() {
                     <Link to="/partners?partner=vmware" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/Vmware.jpg" alt="VMware" /></Link>
                     <Link to="/partners?partner=solarwinds" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SOLARWINDS.jpg" alt="Solarwinds" /></Link>
                     <Link to="/partners?partner=sify" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/partners/SIFY-2.jpg" alt="Sify" /></Link>
-                    <Link to="/partners?partner=ims" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/ims-logo.png" alt="Everest IMS" style={{backgroundColor:'#fff', padding:'6px', borderRadius:'6px'}} /></Link>
+                    <Link to="/partners?partner=ims" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/ims-logo.png" alt="Everest IMS" /></Link>
                     <Link to="/partners?partner=greythr" onClick={closeMenu} replace={location.pathname === '/partners'}><img loading="lazy" src="/assets/images/hr/Screenshot 2026-05-26 001758.png" alt="greytHR" /></Link>
                   </div>
                 )}

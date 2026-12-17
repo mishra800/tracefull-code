@@ -1,0 +1,60 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Disallow: /search/
+Disallow: /wp-login.php
+Disallow: /author/
+Disallow: /trackback/
+Disallow: /comments/
+Disallow: */feed/
+Disallow: */embed/
+
+Disallow: /*?replytocom=
+Disallow: /*?amp
+Disallow: /*?orderby=
+Disallow: /*?filter=
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://tracenetwork.in/sitemap.xml

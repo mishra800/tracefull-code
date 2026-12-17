@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { newsAPI } from '../../services/api';
 import SEO from '../../components/SEO';
@@ -25,31 +25,31 @@ export default function EditNews() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!localStorage.getItem('adminToken')) {
-            navigate('/admin');
-        }
-        fetchNewsDetail();
+        let cancelled = false;
+        newsAPI.getById(id)
+            .then((data) => {
+                if (cancelled) return;
+                setTitle(data.title || '');
+                setTag(data.tag || '');
+                setLink(data.link || '');
+                setExistingImage(data.image || '');
+                if (data.image) {
+                    setImagePreview(resolveImage(data.image));
+                }
+            })
+            .catch((error) => {
+                if (cancelled) return;
+                console.error('Error fetching news details:', error);
+                alert('Failed to load news article details');
+                navigate('/admin/news');
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+        return () => {
+            cancelled = true;
+        };
     }, [id, navigate]);
-
-    const fetchNewsDetail = async () => {
-        try {
-            setLoading(true);
-            const data = await newsAPI.getById(id);
-            setTitle(data.title || '');
-            setTag(data.tag || '');
-            setLink(data.link || '');
-            setExistingImage(data.image || '');
-            if (data.image) {
-                setImagePreview(resolveImage(data.image));
-            }
-        } catch (error) {
-            console.error('Error fetching news details:', error);
-            alert('Failed to load news article details');
-            navigate('/admin/news');
-        } finally {
-            setLoading(false);
-        }
-    };
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];

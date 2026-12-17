@@ -1,10 +1,9 @@
-import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Loader from './Loader';
 
-export default function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading } = useAuth();
+export default function ProtectedRoute({ children, allowPasswordChange = false }) {
+  const { isAuthenticated, admin, loading } = useAuth();
 
   if (loading) {
     return (
@@ -22,6 +21,10 @@ export default function ProtectedRoute({ children }) {
 
   if (!isAuthenticated) {
     return <Navigate to="/admin" replace />;
+  }
+
+  if (admin?.mustChangePassword && !allowPasswordChange) {
+    return <Navigate to="/admin/change-password" replace />;
   }
 
   return children;

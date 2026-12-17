@@ -1989,3 +1989,38 @@ section.ntx2-hero {
 .ntx-v2-page .premium-service-card strong {
   color: #ffffff !important;
 }
+
+/* ============================================================
+   Team certifications: continuous scrolling strip.
+   The 4 certificates are listed twice in the markup for a seamless
+   loop, but the old marquee targeted .ntx2-cert-images (not used),
+   so the row sat still and cards were cut off / unreachable on phones.
+   ============================================================ */
+.nutanix-page .ntx-certifications .aruba-cert-slider-wrapper {
+  overflow: hidden !important;
+  width: 100%;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+.nutanix-page .ntx-certifications .aruba-cert-images {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: max-content !important;
+  animation: ntxCertMarquee 30s linear infinite !important;
+}
+.nutanix-page .ntx-certifications .aruba-cert-images:hover {
+  animation-play-state: paused !important;
+}
+@keyframes ntxCertMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nutanix-page .ntx-certifications .aruba-cert-images {
+    animation: none !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+}

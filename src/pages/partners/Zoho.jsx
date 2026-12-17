@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Zoho.css';
+import './partner-dark.css';
 
 const zohoUseCases = [
   {
@@ -67,7 +68,7 @@ export default function Zoho() {
   useAwardsSlider();
   const seoData = getSEOData('partnerZoho');
   return (
-    <div className="zoho-page zh2-page">
+    <div className="zoho-page zh2-page pt-dark pt-accent-red">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -89,16 +90,14 @@ export default function Zoho() {
           <div className="zh2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="zh2-headline">
-              Leading Zoho Authorized Partner<br />
-              &amp; Business Solutions<br />
-              <span className="zh2-headline-accent">Provider</span>
+              Leading Zoho Authorized Partner &amp; Business Solutions <span className="zh2-headline-accent">Provider</span>
             </h1>
             <div className="zh2-headline-rule"></div>
 
             <p className="zh2-desc">
               All-in-one cloud-based business software for sales, finance, marketing,
               and operations - implemented by{' '}
-              <a href="/contact-us" className="zh2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="zh2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="zh2-feature-row">
@@ -140,21 +139,13 @@ export default function Zoho() {
                   <span className="zh2-stat-lbl">CLOUD-<br />BASED</span>
                 </div>
               </div>
-              <div className="zh2-stat-card zh2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/partners/Zoho.png"
-                  alt="Zoho"
-                  className="zh2-brand-logo"
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-                <span className="zh2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="zh2-stat-card zh2-stat-brand"><i className="fas fa-award"></i><div><span className="zh2-stat-num">Certified</span><span className="zh2-stat-lbl">ZOHO<br />PARTNER</span></div></div>
             </div>
 
             <div className="zh2-cta-row">
-              <a href="/contact-us" className="zh2-btn-ghost">
+              <Link to="/contact-us" className="zh2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -347,7 +338,7 @@ export default function Zoho() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -356,7 +347,7 @@ export default function Zoho() {
 
       <UseCaseSlider
         useCases={zohoUseCases}
-        partnerColor="#e8232a"
+        partnerColor="#F03C31"
         title="Zoho Use Cases"
         subtitle="Successfully Implemented by Trace Network across diverse business functions"
       />

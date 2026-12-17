@@ -8,6 +8,9 @@ export default function ContactUs() {
   const seoData = getSEOData('contactUs');
   const navigate = useNavigate();
 
+  const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -45,8 +48,10 @@ export default function ContactUs() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError('');
 
     // Get subject directly from DOM select element to bypass nice-select event binding issues
     const form = e.target;
@@ -60,17 +65,29 @@ export default function ContactUs() {
     // Validate required fields
     const requiredFields = ['name', 'email', 'Phone', 'message'];
     const isValid = requiredFields.every(field => finalFormData[field].trim());
-    if (!isValid) return;
+    if (!isValid) {
+      setSubmitError('Please fill in all required fields.');
+      return;
+    }
 
-    // Fire-and-forget: send to backend but don't block navigation on failure
-    fetch(API_ENDPOINTS.CONTACT_SEND, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(finalFormData)
-    }).catch((err) => console.warn('Contact API unavailable:', err));
-
-    // Always navigate to thank-you page after validation passes
-    navigate('/thank-you');
+    setSubmitting(true);
+    try {
+      const response = await fetch(API_ENDPOINTS.CONTACT_SEND, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(finalFormData)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.success) {
+        navigate('/thank-you');
+      } else {
+        setSubmitError(data.message || 'Unable to submit your inquiry. Please check your details and try again.');
+      }
+    } catch {
+      setSubmitError('Unable to reach the server right now. Please try again shortly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -199,9 +216,14 @@ export default function ContactUs() {
                                         Submit your project brief today—your next 99.999 % uptime starts with one
                                         conversation.
                                     </p>
+{submitError && (
+  <p style={{ color: '#ff6b6b', marginBottom: '12px', fontWeight: '600' }} role="alert">
+    {submitError}
+  </p>
+)}
 <div className="contact-one__btn-box">
-<button className="thm-btn" type="submit">
-  <span>Submit Now</span>
+<button className="thm-btn" type="submit" disabled={submitting}>
+  <span>{submitting ? 'Submitting...' : 'Submit Now'}</span>
   <i className="icon-right-arrow"></i>
 </button>
 </div>
@@ -282,7 +304,7 @@ export default function ContactUs() {
 </section>
 
 <section className="map-section">
-<iframe allowFullScreen="" className="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d100388.15268636234!2d78.391977!3d17.450815!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91839cc5c417%3A0x6300c3b57aff6f19!2sTrace%20Network%20%26%20Engineering%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1754045754661!5m2!1sen!2sin"></iframe>
+<iframe allowFullScreen="" className="map-frame" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d100388.15268636234!2d78.391977!3d17.450815!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91839cc5c417%3A0x6300c3b57aff6f19!2sTrace%20Network%20%26%20Engineering%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1754045754661!5m2!1sen!2sin"></iframe>
 </section>
 <div className="branch-grid pt-5 pb-5">
 

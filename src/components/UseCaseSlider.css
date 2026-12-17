@@ -455,6 +455,15 @@
   .use-case-slider-case-title {
     font-size: 1.75rem;
   }
+
+  /* below 1200px the container fills the screen, so -64px went off-screen */
+  .use-case-slider-nav-prev {
+    left: 16px;
+  }
+
+  .use-case-slider-nav-next {
+    right: 16px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -486,12 +495,14 @@
     font-size: 1rem;
   }
 
+  /* arrows are positioned against the container, so keep them inside its
+     side gutter — a negative offset pushed them past the screen edge */
   .use-case-slider-nav-prev {
-    left: -52px;
+    left: 6px;
   }
 
   .use-case-slider-nav-next {
-    right: -52px;
+    right: 6px;
   }
 
   .use-case-slider-title {

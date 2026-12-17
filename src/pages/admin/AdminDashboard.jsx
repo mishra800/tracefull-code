@@ -1,378 +1,180 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { blogAPI, eventAPI, newsAPI } from '../../services/api';
+import { getRegisteredUsers } from '../../utils/userAuth';
 import SEO from '../../components/SEO';
+import AdminTopbar from './AdminTopbar';
 import './AdminDashboard.css';
 
+const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
+
+const SECTIONS = [
+  { key: 'blogs', label: 'Blog Posts', icon: 'fa-pen-nib', manage: '/admin/blogs', create: '/admin/blogs/create', createLabel: 'New post', edit: '/admin/blogs/edit/' },
+  { key: 'events', label: 'Events', icon: 'fa-calendar-alt', manage: '/admin/events', create: '/admin/events/create', createLabel: 'New event', edit: '/admin/events/edit/' },
+  { key: 'news', label: 'News & Press', icon: 'fa-newspaper', manage: '/admin/news', create: '/admin/news/create', createLabel: 'New article', edit: '/admin/news/edit/' },
+];
+
+const toList = (data) => (Array.isArray(data) ? data : data?.data || data?.rows || []);
+
+const greeting = () => {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+};
+
+const formatDate = (value) =>
+  value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
 export default function AdminDashboard() {
-    const navigate = useNavigate();
-    const { admin, logout } = useAuth();
-    const [currentTime, setCurrentTime] = useState(new Date());
+  const { admin } = useAuth();
+  const [content, setContent] = useState({ blogs: null, events: null, news: null });
+  const [loadError, setLoadError] = useState(false);
+  const [users] = useState(() => getRegisteredUsers());
 
-    useEffect(() => {
-        if (!localStorage.getItem('adminToken')) {
-            navigate('/admin');
-        }
-    }, [navigate]);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.allSettled([blogAPI.getAll(), eventAPI.getAll(), newsAPI.getAll()]).then(([b, e, n]) => {
+      if (cancelled) return;
+      const pick = (r) => (r.status === 'fulfilled' ? toList(r.value) : []);
+      setContent({ blogs: pick(b), events: pick(e), news: pick(n) });
+      setLoadError([b, e, n].some((r) => r.status === 'rejected'));
+    });
+    return () => { cancelled = true; };
+  }, []);
 
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentTime(new Date());
-        }, 1000);
-        return () => clearInterval(timer);
-    }, []);
+  const loading = content.blogs === null;
+  const pendingUsers = users.filter((u) => u.status === 'pending' || !u.accessAllowed).length;
 
-    const handleLogout = () => {
-        logout();
-    };
+  const recent = loading
+    ? []
+    : SECTIONS.flatMap((s) => content[s.key].map((item) => ({ ...item, section: s })))
+        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+        .slice(0, 6);
 
-    const formatTime = (date) => {
-        return date.toLocaleTimeString('en-US', { 
-            hour: '2-digit', 
-            minute: '2-digit',
-            second: '2-digit'
-        });
-    };
+  const today = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-    const formatDate = (date) => {
-        return date.toLocaleDateString('en-US', { 
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-    };
+  return (
+    <div className="adb">
+      <SEO title="Admin Dashboard | Trace Network & Engineering" description="Admin dashboard for managing website content." />
+      <AdminTopbar />
 
-    return (
-        <div className="admin-dashboard">
-            <SEO
-                title="Admin Dashboard | Trace Network & Engineering"
-                description="Admin dashboard for managing content, blogs, events, and website administration."
-                keywords="admin dashboard, content management, website administration, trace network admin"
-            />
-            {/* Header */}
-            <header className="admin-header">
-                <div className="admin-header-content">
-                    <div className="admin-logo">
-                        <Link to="/" title="Go to website home">
-                            <img loading="lazy" src="/assets/images/logoo.png" alt="Trace Network" />
-                        </Link>
-                        <span className="admin-badge">Admin Panel</span>
-                    </div>
-                    <div className="admin-header-right">
-                        <div className="admin-time">
-                            <div className="time-display">{formatTime(currentTime)}</div>
-                            <div className="date-display">{formatDate(currentTime)}</div>
-                        </div>
-                        <div className="admin-user">
-                            <div className="user-avatar">
-                                <i className="fas fa-user-shield"></i>
-                            </div>
-                            <div className="user-info">
-                                <span className="user-name">{admin?.username || 'Admin'}</span>
-                                <span className="user-role">Administrator</span>
-                            </div>
-                        </div>
-                        <Link to="/admin/change-password" className="change-pwd-btn">
-                            <i className="fas fa-key"></i>
-                            <span>Change Password</span>
-                        </Link>
-                        <button className="logout-btn" onClick={handleLogout}>
-                            <i className="fas fa-sign-out-alt"></i>
-                            <span>Logout</span>
-                        </button>
-                    </div>
+      <main className="adb-main">
+        <section className="adb-head">
+          <div>
+            <p className="adb-date">{today}</p>
+            <h1 className="adb-title">{greeting()}, {admin?.username || 'Admin'}</h1>
+            <p className="adb-sub">Here's what's on the website right now.</p>
+          </div>
+          <div className="adb-head-actions">
+            <Link to="/admin/blogs/create" className="adb-btn adb-btn-primary">
+              <i className="fas fa-plus" aria-hidden="true"></i> New blog post
+            </Link>
+            <Link to="/admin/events/create" className="adb-btn">
+              <i className="fas fa-plus" aria-hidden="true"></i> Event
+            </Link>
+            <Link to="/admin/news/create" className="adb-btn">
+              <i className="fas fa-plus" aria-hidden="true"></i> News
+            </Link>
+          </div>
+        </section>
+
+        {loadError && (
+          <div className="adb-alert" role="status">
+            <i className="fas fa-exclamation-circle" aria-hidden="true"></i>
+            Some counts couldn't be loaded. The server may be waking up — refresh in a minute.
+          </div>
+        )}
+
+        <section className="adb-cards" aria-label="Content overview">
+          {SECTIONS.map((s) => {
+            const items = content[s.key] || [];
+            const recentCount = items.filter((i) => Date.now() - new Date(i.created_at) < THIRTY_DAYS).length;
+            return (
+              <article key={s.key} className={`adb-card adb-card-${s.key}`}>
+                <div className="adb-card-top">
+                  <span className="adb-card-icon" aria-hidden="true"><i className={`fas ${s.icon}`}></i></span>
+                  <span className="adb-card-label">{s.label}</span>
                 </div>
-            </header>
-
-            {/* Main Content */}
-            <main className="admin-main">
-                <div className="admin-container">
-                    {/* Welcome Section */}
-                    <div className="welcome-section">
-                        <div className="welcome-content">
-                            <h1 className="welcome-title">
-                                Welcome back, <span className="highlight">{admin?.username || 'Admin'}</span>
-                            </h1>
-                            <p className="welcome-subtitle">
-                                Manage your content and monitor your website from this dashboard
-                            </p>
-                        </div>
-                        <div className="welcome-illustration">
-                            <div className="floating-icon icon-1">
-                                <i className="fas fa-blog"></i>
-                            </div>
-                            <div className="floating-icon icon-2">
-                                <i className="fas fa-calendar-alt"></i>
-                            </div>
-                            <div className="floating-icon icon-3">
-                                <i className="fas fa-chart-line"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Quick Stats */}
-                    <div className="stats-grid">
-                        <div className="stat-card stat-primary">
-                            <div className="stat-icon">
-                                <i className="fas fa-blog"></i>
-                            </div>
-                            <div className="stat-content">
-                                <h3 className="stat-title">Blog Posts</h3>
-                                <p className="stat-value">Manage</p>
-                                <p className="stat-description">Create, edit, and publish blog posts</p>
-                            </div>
-                            <div className="stat-trend">
-                                <i className="fas fa-arrow-up"></i>
-                            </div>
-                        </div>
-
-                        <div className="stat-card stat-success">
-                            <div className="stat-icon">
-                                <i className="fas fa-calendar-alt"></i>
-                            </div>
-                            <div className="stat-content">
-                                <h3 className="stat-title">Events</h3>
-                                <p className="stat-value">Manage</p>
-                                <p className="stat-description">Schedule and manage events</p>
-                            </div>
-                            <div className="stat-trend">
-                                <i className="fas fa-arrow-up"></i>
-                            </div>
-                        </div>
-
-                        <div className="stat-card stat-info">
-                            <div className="stat-icon">
-                                <i className="fas fa-newspaper"></i>
-                            </div>
-                            <div className="stat-content">
-                                <h3 className="stat-title">News & Press</h3>
-                                <p className="stat-value">Manage</p>
-                                <p className="stat-description">Publish news and press releases</p>
-                            </div>
-                            <div className="stat-trend">
-                                <i className="fas fa-arrow-up"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Management Cards */}
-                    <div className="management-section">
-                        <h2 className="section-title">Content Management</h2>
-                        <div className="management-grid">
-                            {/* Blogs Card */}
-                            <div className="management-card blogs-card">
-                                <div className="card-header">
-                                    <div className="card-icon">
-                                        <i className="fas fa-blog"></i>
-                                    </div>
-                                    <div className="card-badge">Active</div>
-                                </div>
-                                <div className="card-body">
-                                    <h3 className="card-title">Manage Blogs</h3>
-                                    <p className="card-description">
-                                        Create, edit, and publish blog posts. Share insights and updates with your audience.
-                                    </p>
-                                    <ul className="card-features">
-                                        <li><i className="fas fa-check"></i> Create new posts</li>
-                                        <li><i className="fas fa-check"></i> Edit existing content</li>
-                                        <li><i className="fas fa-check"></i> Manage categories</li>
-                                        <li><i className="fas fa-check"></i> SEO optimization</li>
-                                    </ul>
-                                </div>
-                                <div className="card-footer">
-                                    <Link to="/admin/blogs" className="card-btn primary-btn">
-                                        <span>Go to Blogs</span>
-                                        <i className="fas fa-arrow-right"></i>
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {/* Events Card */}
-                            <div className="management-card events-card">
-                                <div className="card-header">
-                                    <div className="card-icon">
-                                        <i className="fas fa-calendar-alt"></i>
-                                    </div>
-                                    <div className="card-badge">Active</div>
-                                </div>
-                                <div className="card-body">
-                                    <h3 className="card-title">Manage Events</h3>
-                                    <p className="card-description">
-                                        Schedule and manage events, webinars, and workshops. Keep your audience engaged.
-                                    </p>
-                                    <ul className="card-features">
-                                        <li><i className="fas fa-check"></i> Schedule events</li>
-                                        <li><i className="fas fa-check"></i> Manage registrations</li>
-                                        <li><i className="fas fa-check"></i> Send notifications</li>
-                                        <li><i className="fas fa-check"></i> Track attendance</li>
-                                    </ul>
-                                </div>
-                                <div className="card-footer">
-                                    <Link to="/admin/events" className="card-btn success-btn">
-                                        <span>Go to Events</span>
-                                        <i className="fas fa-arrow-right"></i>
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {/* News Card */}
-                            <div className="management-card news-card">
-                                <div className="card-header" style={{ background: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' }}>
-                                    <div className="card-icon">
-                                        <i className="fas fa-newspaper"></i>
-                                    </div>
-                                    <div className="card-badge">Active</div>
-                                </div>
-                                <div className="card-body">
-                                    <h3 className="card-title">Manage News</h3>
-                                    <p className="card-description">
-                                        Publish press releases, news mentions, and media articles to keep stakeholders informed.
-                                    </p>
-                                    <ul className="card-features">
-                                        <li><i className="fas fa-check"></i> Post media coverage</li>
-                                        <li><i className="fas fa-check"></i> Share achievements & milestones</li>
-                                        <li><i className="fas fa-check"></i> Redirect to external publishers</li>
-                                        <li><i className="fas fa-check"></i> Upload feature banners</li>
-                                    </ul>
-                                </div>
-                                <div className="card-footer">
-                                    <Link to="/admin/news" className="card-btn info-btn" style={{ background: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', color: 'white' }}>
-                                        <span>Go to News</span>
-                                        <i className="fas fa-arrow-right"></i>
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {/* Certification Users Card */}
-                            <div className="management-card users-card">
-                                <div className="card-header" style={{ background: 'linear-gradient(135deg, #FF512F 0%, #DD2476 100%)' }}>
-                                    <div className="card-icon">
-                                        <i className="fas fa-users-cog"></i>
-                                    </div>
-                                    <div className="card-badge">Active</div>
-                                </div>
-                                <div className="card-body">
-                                    <h3 className="card-title">Manage Certification Users</h3>
-                                    <p className="card-description">
-                                        View registered users, control certification details access, activate/deactivate accounts, and reset user passwords.
-                                    </p>
-                                    <ul className="card-features">
-                                        <li><i className="fas fa-check"></i> View full user registrations</li>
-                                        <li><i className="fas fa-check"></i> Toggle access &amp; deactivations</li>
-                                        <li><i className="fas fa-check"></i> Delete unauthorized users</li>
-                                        <li><i className="fas fa-check"></i> Secure password resets</li>
-                                    </ul>
-                                </div>
-                                <div className="card-footer">
-                                    <Link to="/admin/users" className="card-btn primary-btn" style={{ background: 'linear-gradient(135deg, #FF512F 0%, #DD2476 100%)', color: 'white' }}>
-                                        <span>Go to User Portal</span>
-                                        <i className="fas fa-arrow-right"></i>
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Quick Actions */}
-                    <div className="quick-actions-section">
-                        <h2 className="section-title">Quick Actions</h2>
-                        <div className="quick-actions-grid">
-                            <Link to="/admin/users" className="quick-action-card">
-                                <div className="quick-action-icon" style={{ color: '#FF512F' }}>
-                                    <i className="fas fa-users-cog"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>Manage Certification Users</h4>
-                                    <p>Control user access &amp; reset passwords</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/blogs/create" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-plus-circle"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>New Blog Post</h4>
-                                    <p>Create a new blog post</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/events/create" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-calendar-plus"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>New Event</h4>
-                                    <p>Schedule a new event</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/news/create" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-newspaper"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>New News Article</h4>
-                                    <p>Publish a news milestone</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/blogs" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-list"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>View All Blogs</h4>
-                                    <p>Manage existing posts</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/events" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-calendar-check"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>View All Events</h4>
-                                    <p>Manage scheduled events</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/news" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-list-alt"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>View All News</h4>
-                                    <p>Manage press releases</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/admin/change-password" className="quick-action-card">
-                                <div className="quick-action-icon">
-                                    <i className="fas fa-key"></i>
-                                </div>
-                                <div className="quick-action-content">
-                                    <h4>Change Password</h4>
-                                    <p>Update security credentials</p>
-                                </div>
-                            </Link>
-                        </div>
-                    </div>
+                <div className="adb-card-count">
+                  {loading ? <span className="adb-skeleton" aria-label="Loading"></span> : items.length}
                 </div>
-            </main>
-
-            {/* Footer */}
-            <footer className="admin-footer">
-                <div className="admin-footer-content">
-                    <p>&copy; 2006-{new Date().getFullYear()} Trace Network & Engineering Pvt Ltd. All rights reserved.</p>
-                    <div className="footer-links">
-                        <a href="/" target="_blank" rel="noopener noreferrer">Visit Website</a>
-                        <span>•</span>
-                        <a href="/contact-us" target="_blank" rel="noopener noreferrer">Support</a>
-                    </div>
+                <p className="adb-card-meta">
+                  {loading ? ' ' : recentCount ? `${recentCount} added in the last 30 days` : 'Nothing new in the last 30 days'}
+                </p>
+                <div className="adb-card-actions">
+                  <Link to={s.manage} className="adb-link">Manage <i className="fas fa-arrow-right" aria-hidden="true"></i></Link>
+                  <Link to={s.create} className="adb-link adb-link-muted"><i className="fas fa-plus" aria-hidden="true"></i> {s.createLabel}</Link>
                 </div>
-            </footer>
-        </div>
-    );
+              </article>
+            );
+          })}
+
+          <article className="adb-card adb-card-users">
+            <div className="adb-card-top">
+              <span className="adb-card-icon" aria-hidden="true"><i className="fas fa-user-graduate"></i></span>
+              <span className="adb-card-label">Certification Users</span>
+            </div>
+            <div className="adb-card-count">{users.length}</div>
+            <p className="adb-card-meta">
+              {pendingUsers ? <span className="adb-pending">{pendingUsers} waiting for approval</span> : 'No pending approvals'}
+            </p>
+            <div className="adb-card-actions">
+              <Link to="/admin/users" className="adb-link">{pendingUsers ? 'Review requests' : 'Manage'} <i className="fas fa-arrow-right" aria-hidden="true"></i></Link>
+            </div>
+          </article>
+        </section>
+
+        <section className="adb-grid">
+          <div className="adb-panel">
+            <div className="adb-panel-head">
+              <h2>Recently added</h2>
+            </div>
+            {loading ? (
+              <ul className="adb-recent">
+                {[0, 1, 2, 3].map((i) => (
+                  <li key={i} className="adb-recent-item"><span className="adb-skeleton adb-skeleton-line"></span></li>
+                ))}
+              </ul>
+            ) : recent.length ? (
+              <ul className="adb-recent">
+                {recent.map((item) => (
+                  <li key={`${item.section.key}-${item.id}`} className="adb-recent-item">
+                    <span className={`adb-type adb-type-${item.section.key}`}>
+                      <i className={`fas ${item.section.icon}`} aria-hidden="true"></i>
+                    </span>
+                    <div className="adb-recent-text">
+                      <span className="adb-recent-title">{item.title}</span>
+                      <span className="adb-recent-meta">{item.section.label} · {formatDate(item.created_at)}</span>
+                    </div>
+                    <Link to={`${item.section.edit}${item.id}`} className="adb-recent-edit">Edit</Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="adb-empty">No content yet. Create your first blog post to get started.</p>
+            )}
+          </div>
+
+          <div className="adb-panel">
+            <div className="adb-panel-head">
+              <h2>Shortcuts</h2>
+            </div>
+            <ul className="adb-shortcuts">
+              <li><a href="/" target="_blank" rel="noopener noreferrer"><i className="fas fa-globe" aria-hidden="true"></i> View live website <i className="fas fa-external-link-alt adb-ext" aria-hidden="true"></i></a></li>
+              <li><a href="/blogs" target="_blank" rel="noopener noreferrer"><i className="fas fa-pen-nib" aria-hidden="true"></i> Public blogs page <i className="fas fa-external-link-alt adb-ext" aria-hidden="true"></i></a></li>
+              <li><a href="/events" target="_blank" rel="noopener noreferrer"><i className="fas fa-calendar-alt" aria-hidden="true"></i> Public events page <i className="fas fa-external-link-alt adb-ext" aria-hidden="true"></i></a></li>
+              <li><a href="/news" target="_blank" rel="noopener noreferrer"><i className="fas fa-newspaper" aria-hidden="true"></i> Public news page <i className="fas fa-external-link-alt adb-ext" aria-hidden="true"></i></a></li>
+              <li><Link to="/admin/change-password"><i className="fas fa-key" aria-hidden="true"></i> Change password</Link></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer className="adb-footer">
+        © 2006–{new Date().getFullYear()} Trace Network &amp; Engineering Pvt Ltd
+      </footer>
+    </div>
+  );
 }

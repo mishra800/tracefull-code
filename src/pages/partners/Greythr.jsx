@@ -170,7 +170,7 @@ export default function Greythr() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -179,7 +179,7 @@ export default function Greythr() {
 
       <UseCaseSlider
         useCases={greythrUseCases}
-        partnerColor="#AA00EA"
+        partnerColor="#8B5CF6"
         title="greytHR Use Cases"
         subtitle="Successfully implemented by Trace Network across diverse industry sectors"
       />
@@ -259,7 +259,7 @@ export default function Greythr() {
             <div className="greythr-offer-content gt-offer-content-full">
 
               <div className="greythr-offer-badge">
-                <i className="fas fa-sparkles"></i>&nbsp; SPECIAL OFFER
+                <i className="fas fa-star"></i>&nbsp; SPECIAL OFFER
               </div>
 
               <h2 className="greythr-offer-title">
@@ -283,7 +283,7 @@ export default function Greythr() {
                 {[
                   { icon: 'fas fa-file-alt',      label: 'FREE HR Process Assessment'      },
                   { icon: 'fas fa-desktop',        label: 'Guided Software Demo'            },
-                  { icon: 'fas fa-people-arrows',  label: 'Seamless Migration Consultation' },
+                  { icon: 'fas fa-exchange-alt',  label: 'Seamless Migration Consultation' },
                   { icon: 'fas fa-headset',        label: 'Priority Implementation Support' },
                 ].map((pt) => (
                   <div className="greythr-offer-feature" key={pt.label}>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { newsAPI } from '../../services/api';
 import SEO from '../../components/SEO';
@@ -12,12 +12,6 @@ export default function CreateNews() {
     const [imagePreview, setImagePreview] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
-
-    useEffect(() => {
-        if (!localStorage.getItem('adminToken')) {
-            navigate('/admin');
-        }
-    }, [navigate]);
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];

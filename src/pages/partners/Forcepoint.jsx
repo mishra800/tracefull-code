@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Forcepoint.css';
+import './partner-dark.css';
 
 const forcepointUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Data Protection & Compliance)', description: 'Problem: Banks require strong protection for financial data and customer information against insider threats and data leaks.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#forcepoint-banking' },
@@ -19,7 +20,7 @@ export default function Forcepoint() {
   useAwardsSlider();
   const seoData = getSEOData('partnerForcepoint');
   return (
-    <div className="forcepoint-page fp2-page">
+    <div className="forcepoint-page fp2-page pt-dark pt-accent-teal">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -38,14 +39,12 @@ export default function Forcepoint() {
 
           <div className="fp2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="fp2-headline">
-              Premier Forcepoint Data<br />
-              Security &amp; Zero Trust<br />
-              <span className="fp2-headline-accent">Solutions Partner</span>
+              Premier Forcepoint Data Security &amp; Zero Trust <span className="fp2-headline-accent">Solutions Partner</span>
             </h1>
             <div className="fp2-headline-rule"></div>
             <p className="fp2-desc">
               Comprehensive data loss prevention, Zero Trust security, and cloud protection - delivered by{' '}
-              <a href="/contact-us" className="fp2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="fp2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="fp2-feature-row">
@@ -66,14 +65,11 @@ export default function Forcepoint() {
             <div className="fp2-stats-row">
               <div className="fp2-stat-card"><i className="fas fa-building"></i><div><span className="fp2-stat-num">1000+</span><span className="fp2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="fp2-stat-card"><i className="fas fa-headset"></i><div><span className="fp2-stat-num">12hr</span><span className="fp2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="fp2-stat-card fp2-stat-brand">
-                <img loading="lazy" src="/assets/forceprint.png" alt="Forcepoint" className="fp2-brand-logo" onError={e => { e.target.style.opacity = '0.3'; }} />
-                <span className="fp2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="fp2-stat-card fp2-stat-brand"><i className="fas fa-award"></i><div><span className="fp2-stat-num">Certified</span><span className="fp2-stat-lbl">FORCEPOINT<br />PARTNER</span></div></div>
             </div>
 
             <div className="fp2-cta-row">
-              <a href="/contact-us" className="fp2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="fp2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -130,14 +126,14 @@ export default function Forcepoint() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={forcepointUseCases} partnerColor="#00aeef" title="Forcepoint Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={forcepointUseCases} partnerColor="#00AF9A" title="Forcepoint Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

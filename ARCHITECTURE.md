@@ -70,7 +70,7 @@
 
 ### 3. Database (MySQL)
 - **Hosted on**: Aiven Cloud
-- **URL**: mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
+- **URL**: `<YOUR_DB_HOST>`
 - **Status**: ✅ Already working
 - **Issue**: None
 
@@ -128,13 +128,13 @@ VITE_API_URL=https://trace-backend.onrender.com/api
 ### Backend (server/.env)
 ```env
 PORT=5000
-DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-DB_PORT=14765
-DB_USER=avnadmin
+DB_HOST=<YOUR_DB_HOST>
+DB_PORT=<YOUR_DB_PORT>
+DB_USER=<YOUR_DB_USER>
 DB_PASSWORD=<YOUR_DB_PASSWORD>
 DB_NAME=defaultdb
 DB_SSL=true
-JWT_SECRET=supersecretjwtkey_replace_me
+JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
 ```
 **Note**: These must be set in Render dashboard!
 
@@ -174,7 +174,7 @@ app.use(cors(corsOptions));
 |-----------|------------------|------------|
 | Frontend | http://localhost:5173 | https://tracenetwork.netlify.app |
 | Backend | http://localhost:5000 | https://trace-backend.onrender.com |
-| Database | mysql://localhost:3306 | mysql-2486df3a...aivencloud.com:14765 |
+| Database | mysql://localhost:3306 | <YOUR_DB_HOST>:<YOUR_DB_PORT> |
 
 ## Common Errors & Solutions
 

@@ -1,21 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { eventAPI } from '../services/api';
+import { getApiOrigin } from '../config/api';
+import { stripHtml, safeHref } from '../utils/sanitizeHtml';
+import SafeRichText from '../components/SafeRichText';
 import SEO from '../components/SEO';
 import './ViewEvent.css';
 
-const _apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const API_BASE_URL = _apiUrl.startsWith('http') ? _apiUrl.replace(/\/api$/, '') : '';
-
 function resolveImage(url) {
     if (!url) return null;
-    return url.startsWith('http') || url.startsWith('data:') ? url : `${API_BASE_URL}${url}`;
-}
-
-function stripHtml(html) {
-    if (!html) return '';
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
+    const apiOrigin = getApiOrigin();
+    return url.startsWith('http') || url.startsWith('data:') ? url : `${apiOrigin}${url}`;
 }
 
 function formatDate(dateStr) {
@@ -23,76 +18,6 @@ function formatDate(dateStr) {
     const d = new Date(dateStr);
     if (isNaN(d)) return null;
     return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
-function parseColorToRgb(colorStr) {
-    if (!colorStr) return null;
-    const trimmed = colorStr.trim().toLowerCase();
-    if (trimmed.startsWith('rgb')) {
-        const match = trimmed.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-        if (match) return [parseInt(match[1]), parseInt(match[2]), parseInt(match[3])];
-    }
-    if (trimmed.startsWith('#')) {
-        const hex = trimmed.substring(1);
-        if (hex.length === 3) {
-            const r = parseInt(hex[0] + hex[0], 16);
-            const g = parseInt(hex[1] + hex[1], 16);
-            const b = parseInt(hex[2] + hex[2], 16);
-            return [r, g, b];
-        }
-        if (hex.length === 6) {
-            const r = parseInt(hex.substring(0, 2), 16);
-            const g = parseInt(hex.substring(2, 4), 16);
-            const b = parseInt(hex.substring(4, 6), 16);
-            return [r, g, b];
-        }
-    }
-    const names = {
-        black: [0, 0, 0],
-        darkgray: [169, 169, 169],
-        darkgrey: [169, 169, 169],
-        dimgray: [105, 105, 105],
-        dimgrey: [105, 105, 105],
-        gray: [128, 128, 128],
-        grey: [128, 128, 128],
-    };
-    if (names[trimmed]) return names[trimmed];
-    return null;
-}
-
-function sanitizeEventContent(html) {
-    if (!html) return '';
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    
-    const styledElements = div.querySelectorAll('[style]');
-    styledElements.forEach(el => {
-        const color = el.style.color;
-        if (color) {
-            const rgb = parseColorToRgb(color);
-            if (rgb) {
-                const [r, g, b] = rgb;
-                const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-                if (brightness < 120) {
-                    el.style.color = 'inherit';
-                }
-            }
-        }
-        
-        const bgColor = el.style.backgroundColor;
-        if (bgColor) {
-            const rgb = parseColorToRgb(bgColor);
-            if (rgb) {
-                const [r, g, b] = rgb;
-                const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-                if (brightness > 200) {
-                    el.style.backgroundColor = 'transparent';
-                }
-            }
-        }
-    });
-    
-    return div.innerHTML;
 }
 
 
@@ -118,8 +43,9 @@ function SidebarSkeleton() {
 function SidebarEventCard({ event }) {
     const imgUrl      = resolveImage(event.image);
     const formattedDate = formatDate(event.event_date);
-    const desc        = stripHtml(event.description);
     const [thumbWidth, setThumbWidth] = useState(72);
+    const [failedUrl, setFailedUrl] = useState(null);
+    const imgFailed = Boolean(imgUrl && failedUrl === imgUrl);
 
     useEffect(() => {
         if (imgUrl) {
@@ -140,14 +66,11 @@ function SidebarEventCard({ event }) {
     return (
         <Link to={`/view-event/${event.slug || event.id}`} className="sidebar-event-card">
             <div className="sidebar-event-card__thumb" style={{ width: `${thumbWidth}px`, minWidth: `${thumbWidth}px` }}>
-                {imgUrl ? (
+                {imgUrl && !imgFailed ? (
                     <img loading="lazy"
                         src={imgUrl}
                         alt={event.title}
-                        onError={(e) => {
-                            e.target.closest('.sidebar-event-card__thumb').innerHTML =
-                                '<div class="sidebar-event-card__no-img"><i class="fas fa-calendar-alt"></i></div>';
-                        }}
+                        onError={() => setFailedUrl(imgUrl)}
                     />
                 ) : (
                     <div className="sidebar-event-card__no-img">
@@ -183,8 +106,7 @@ export default function ViewEvent() {
     // Fetch current event
     useEffect(() => {
         setLoading(true);
-        fetch(`${API_BASE_URL}/api/events/${id}`)
-            .then(res => res.json())
+        eventAPI.getById(id)
             .then(data => { setEvent(data); setLoading(false); })
             .catch(err => { console.error(err); setLoading(false); });
     }, [id]);
@@ -192,8 +114,7 @@ export default function ViewEvent() {
     // Fetch other events for sidebar
     useEffect(() => {
         setPrevLoading(true);
-        fetch(`${API_BASE_URL}/api/events`)
-            .then(res => res.json())
+        eventAPI.getAll()
             .then(data => {
                 const all = Array.isArray(data) ? data : [];
                 const others = all
@@ -296,7 +217,7 @@ export default function ViewEvent() {
                             )}
                             {event.location && (
                                 <a
-                                    href={event.location_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`}
+                                    href={safeHref(event.location_url) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="view-event-meta-item view-event-meta-item--link"
@@ -312,10 +233,7 @@ export default function ViewEvent() {
                         <div className="view-event-divider" />
 
                         {event.description && (
-                            <div
-                                className="view-event-body"
-                                dangerouslySetInnerHTML={{ __html: sanitizeEventContent(event.description) }}
-                            />
+                            <SafeRichText className="view-event-body" html={event.description} />
                         )}
 
                         {/* Gallery */}
@@ -327,12 +245,13 @@ export default function ViewEvent() {
                                 </h3>
                                 <div className="view-event-gallery-grid">
                                     {event.gallery_images.map((imgUrl, index) => {
-                                        const url = resolveImage(imgUrl);
+                                        const url = safeHref(resolveImage(imgUrl));
+                                        if (!url) return null;
                                         return (
                                             <div
                                                 key={index}
                                                 className="view-event-gallery-item"
-                                                onClick={() => window.open(url, '_blank')}
+                                                onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
                                                 title="Click to view full size"
                                             >
                                                 <img loading="lazy" src={url} alt={`Gallery photo ${index + 1}`} />

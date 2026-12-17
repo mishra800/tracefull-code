@@ -3,7 +3,7 @@
   publish = "dist"
 
 [build.environment]
-  VITE_API_URL = "https://trace-backed-1.onrender.com/api"
+  VITE_API_URL = "https://trace-backened-code.onrender.com/api"
   VITE_API_TIMEOUT = "10000"
   VITE_APP_NAME = "Trace Network & Engineering"
   VITE_APP_URL = "https://tracenetwork.in"
@@ -13,13 +13,13 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://trace-backed-1.onrender.com/api/:splat"
+  to = "https://trace-backened-code.onrender.com/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/uploads/*"
-  to = "https://trace-backed-1.onrender.com/uploads/:splat"
+  to = "https://trace-backened-code.onrender.com/uploads/:splat"
   status = 200
   force = true
 

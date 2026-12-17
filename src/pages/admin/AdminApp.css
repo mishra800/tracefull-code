@@ -1,0 +1,7 @@
+/* Zoho SalesIQ visitor chat is for the public site only */
+body.is-admin [id^="zsiq"],
+body.is-admin [class*="zsiq"],
+body.is-admin .siqembed,
+body.is-admin #siqiframe {
+  display: none !important;
+}

@@ -5,22 +5,22 @@
 /* SolarWinds brand: vibrant orange + dark charcoal/gray */
 .solarwinds-page,
 .solarwinds-page.sw2-page {
-  background: #111111 !important;
+  background: #0B192C !important;
   overflow-x: hidden;
 }
 
 /* Override global dark-navy backgrounds for all shared sections */
 .solarwinds-page .awards-section,
 .solarwinds-page .premium-cards-section {
-  background: #1a1a1a !important;
+  background: #0f1d33 !important;
 }
 
 .solarwinds-page .greythr-special-offer {
-  background: #111111 !important;
+  background: #0B192C !important;
 }
 
 .solarwinds-page .sw2-hero, section.sw2-hero {
-  background: linear-gradient(135deg, #111111 0%, #1c0e00 50%, #111111 100%) !important;
+  background: linear-gradient(135deg, #0B192C 0%, #0B192C 50%, #0B192C 100%) !important;
   padding: 0 !important; overflow: hidden !important; min-height: unset !important;
 }
 .sw2-hero { position: relative; display: flex; align-items: center; overflow: hidden; }
@@ -73,7 +73,7 @@
 .sw2-showcase { position: relative; width: 100%; z-index: 2; display: flex; align-items: center; justify-content: center; }
 .sw2-hero-product-img { width: 100%; max-width: 580px; height: auto; object-fit: contain; display: block; position: relative; z-index: 2; border-radius: 16px; filter: drop-shadow(0 24px 60px rgba(0,0,0,0.65)) drop-shadow(0 0 60px rgba(247,138,29,0.45)) drop-shadow(0 0 20px rgba(247,138,29,0.3)); animation: sw2-float 6s ease-in-out infinite; }
 @keyframes sw2-float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-16px) scale(1.015)} }
-.sw2-img-badge { position: absolute; display: flex; align-items: center; gap: 6px; background: rgba(14,7,1,0.88); border: 1px solid rgba(247,138,29,0.35); border-radius: 8px; padding: 6px 12px; font-size: .7rem; font-weight: 700; color: #ffaa44; backdrop-filter: blur(8px); z-index: 4; white-space: nowrap; pointer-events: none; }
+.sw2-img-badge { position: absolute; display: flex; align-items: center; gap: 6px; background: rgba(7,15,28,0.88); border: 1px solid rgba(247,138,29,0.35); border-radius: 8px; padding: 6px 12px; font-size: .7rem; font-weight: 700; color: #ffaa44; backdrop-filter: blur(8px); z-index: 4; white-space: nowrap; pointer-events: none; }
 .sw2-img-badge i { font-size: .8rem; color: #f78a1d; }
 .sw2-img-badge-tl { top: 12px; left: 0; animation: sw2-badge-pulse 3s ease-in-out infinite; }
 .sw2-img-badge-br { bottom: 28px; right: -8px; animation: sw2-badge-pulse 3s ease-in-out infinite 0.8s; }
@@ -91,7 +91,7 @@
 @media (max-width:480px) { .sw2-hero-inner { padding: 72px 14px 24px; } }
 
 /* WHY SECTION */
-.sw2-why-section { background: #111111; padding: 90px 0 0; position: relative; overflow: hidden; }
+.sw2-why-section { background: #0B192C; padding: 90px 0 0; position: relative; overflow: hidden; }
 .sw2-why-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 900px; height: 500px; background: radial-gradient(ellipse at 50% 0%, rgba(247,138,29,0.10) 0%, transparent 70%); pointer-events: none; }
 .sw2-why-container { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
 .sw2-why-header { text-align: center; margin-bottom: 48px; }
@@ -107,7 +107,7 @@
 .sw2-why-img-wrap { position: relative; flex-shrink: 0; }
 .sw2-why-img-right { width: 180px; overflow: hidden; }
 .sw2-why-img-gradient-right { position: absolute; inset: 0; background: linear-gradient(to left, transparent 0%, rgba(8,20,50,0.7) 100%); pointer-events: none; z-index: 2; }
-.sw2-why-server-bg { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(28,14,0,0.95), rgba(17,17,17,0.98)), repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(247,138,29,0.04) 18px, rgba(247,138,29,0.04) 20px); z-index: 1; }
+.sw2-why-server-bg { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(11,25,44,0.95), rgba(15,29,51,0.98)), repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(247,138,29,0.04) 18px, rgba(247,138,29,0.04) 20px); z-index: 1; }
 .sw2-why-content { flex: 1; padding: 40px 36px 40px 32px; position: relative; z-index: 3; }
 .sw2-why-panel-right .sw2-why-content { padding: 40px 32px 40px 36px; }
 .sw2-why-icon-row { margin-bottom: 16px; }
@@ -140,7 +140,7 @@
 @media (max-width:768px) { .sw2-why-section { padding: 60px 0 0; } .sw2-why-container { padding: 0 16px 60px; } .sw2-why-content { padding: 24px 20px; } .sw2-why-stat-sep { display: none; } .sw2-why-stat { min-width: 130px; flex: 0 0 calc(50% - 12px); } }
 
 /* PORTFOLIO */
-.sw2-port-section { background: #1a1a1a; padding: 80px 0 90px; position: relative; overflow: hidden; }
+.sw2-port-section { background: #0f1d33; padding: 80px 0 90px; position: relative; overflow: hidden; }
 .sw2-port-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 800px; height: 400px; background: radial-gradient(ellipse at 50% 0%, rgba(247,138,29,0.09) 0%, transparent 70%); pointer-events: none; }
 .sw2-port-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .sw2-port-header { text-align: center; margin-bottom: 48px; }
@@ -157,9 +157,9 @@
 .sw2-port-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(247,138,29,0.12); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
 .sw2-port-card:hover { border-color: rgba(247,138,29,0.38); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
 .sw2-port-card-img { position: relative; height: 200px; overflow: hidden; }
-.sw2-port-img-1, .sw2-port-img-2, .sw2-port-img-3 { background: linear-gradient(160deg, rgba(28,14,0,0.95), rgba(17,17,17,0.98)), repeating-linear-gradient(135deg, transparent, transparent 20px, rgba(247,138,29,0.04) 20px, rgba(247,138,29,0.04) 22px); }
+.sw2-port-img-1, .sw2-port-img-2, .sw2-port-img-3 { background: linear-gradient(160deg, rgba(11,25,44,0.95), rgba(15,29,51,0.98)), repeating-linear-gradient(135deg, transparent, transparent 20px, rgba(247,138,29,0.04) 20px, rgba(247,138,29,0.04) 22px); }
 .sw2-port-img-1::after, .sw2-port-img-2::after, .sw2-port-img-3::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 80%, rgba(247,138,29,0.15) 0%, transparent 70%); pointer-events: none; }
-.sw2-port-card-img-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to bottom, transparent, rgba(26,26,26,0.9)); z-index: 3; pointer-events: none; }
+.sw2-port-card-img-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to bottom, transparent, rgba(19,34,63,0.9)); z-index: 3; pointer-events: none; }
 .sw2-port-card-body { padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column; }
 .sw2-port-card-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(247,138,29,0.15); border: 1px solid rgba(247,138,29,0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
 .sw2-port-card-icon i { font-size: 1rem; color: #ffaa44; }
@@ -173,9 +173,9 @@
 .sw2-port-bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .sw2-port-dc-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(247,138,29,0.12); border-radius: 16px; overflow: hidden; display: flex; flex-direction: row; transition: border-color 0.3s, box-shadow 0.3s; }
 .sw2-port-dc-card:hover { border-color: rgba(247,138,29,0.32); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
-.sw2-port-dc-img { position: relative; width: 200px; flex-shrink: 0; overflow: hidden; background: linear-gradient(160deg, rgba(28,14,0,0.95), rgba(17,17,17,0.99)), repeating-linear-gradient(90deg, transparent, transparent 16px, rgba(247,138,29,0.04) 16px, rgba(247,138,29,0.04) 18px); }
+.sw2-port-dc-img { position: relative; width: 200px; flex-shrink: 0; overflow: hidden; background: linear-gradient(160deg, rgba(11,25,44,0.95), rgba(15,29,51,0.99)), repeating-linear-gradient(90deg, transparent, transparent 16px, rgba(247,138,29,0.04) 16px, rgba(247,138,29,0.04) 18px); }
 .sw2-port-dc-img::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 30% 70%, rgba(247,138,29,0.14) 0%, transparent 70%); }
-.sw2-port-dc-img-overlay { position: absolute; right: 0; top: 0; bottom: 0; width: 60px; background: linear-gradient(to right, transparent, rgba(26,26,26,0.9)); z-index: 3; }
+.sw2-port-dc-img-overlay { position: absolute; right: 0; top: 0; bottom: 0; width: 60px; background: linear-gradient(to right, transparent, rgba(19,34,63,0.9)); z-index: 3; }
 .sw2-port-dc-body { padding: 28px 26px; flex: 1; display: flex; flex-direction: column; }
 .sw2-port-dc-icon { margin-bottom: 14px; }
 .sw2-port-why-panel { background: rgba(255,255,255,0.025); border: 1px solid rgba(247,138,29,0.12); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; }
@@ -198,7 +198,7 @@
 @media (max-width:768px) { .sw2-port-section { padding: 60px 0 70px; } .sw2-port-top-row { grid-template-columns: 1fr; } .sw2-port-dc-card { flex-direction: column; } .sw2-port-dc-img { width: 100%; height: 120px; } }
 
 /* CERTIFICATIONS */
-.sw2-cert-section { background: #111111; padding: 80px 0; }
+.sw2-cert-section { background: #0B192C; padding: 80px 0; }
 .sw2-cert-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .sw2-cert-header { text-align: center; margin-bottom: 40px; }
 .sw2-cert-images { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
@@ -207,7 +207,7 @@
 .sw2-cert-img-card img { width: 220px; height: auto; display: block; }
 
 /* INDUSTRIES */
-.sw2-ind-section { background: #1a1a1a; padding: 80px 0 90px; position: relative; overflow: hidden; }
+.sw2-ind-section { background: #0f1d33; padding: 80px 0 90px; position: relative; overflow: hidden; }
 .sw2-ind-bg-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; pointer-events: none; z-index: 0; }
 .sw2-ind-bg-glow-left { top: -100px; left: -200px; background: radial-gradient(ellipse at center, rgba(247,138,29,0.07) 0%, transparent 70%); }
 .sw2-ind-bg-glow-right { bottom: -100px; right: -200px; background: radial-gradient(ellipse at center, rgba(247,138,29,0.07) 0%, transparent 70%); }
@@ -239,7 +239,7 @@
 /* Career CTA */
 .solarwinds-page.sw2-page .career-cta-section {
   position: relative; overflow: hidden;
-  background: linear-gradient(rgba(20, 10, 0, 0.86), rgba(17, 17, 17, 0.92)), url('/assets/images/bggg.jpg') center center / cover no-repeat !important;
+  background: linear-gradient(rgba(9,20,36,0.86), rgba(15,29,51,0.92)), url('/assets/images/bggg.jpg') center center / cover no-repeat !important;
   background-attachment: fixed !important;
 }
 .solarwinds-page.sw2-page .career-cta-section::before {
@@ -253,7 +253,7 @@
   background:
     radial-gradient(circle at 10% 20%, rgba(247, 138, 29, 0.18) 0%, transparent 50%),
     radial-gradient(circle at 85% 75%, rgba(247, 138, 29, 0.12) 0%, transparent 50%),
-    linear-gradient(135deg, #1a1a1a 0%, #222014 45%, #111111 100%) !important;
+    linear-gradient(135deg, #0f1d33 0%, #13223f 45%, #0B192C 100%) !important;
   border-top-color: rgba(247, 138, 29, 0.25) !important;
   border-bottom-color: rgba(247, 138, 29, 0.25) !important;
 }
@@ -270,7 +270,7 @@
 
 /* Card background */
 .solarwinds-page .use-case-slider-wrapper {
-  background: linear-gradient(135deg, rgba(28, 14, 0, 0.92) 0%, rgba(34, 22, 8, 0.92) 100%) !important;
+  background: linear-gradient(135deg, rgba(11,25,44,0.92) 0%, rgba(19,34,63,0.92) 100%) !important;
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(247, 138, 29, 0.15),
@@ -286,15 +286,15 @@
 .solarwinds-page .use-case-slider-image::before {
   background: linear-gradient(
     to left,
-    rgba(28, 14, 0, 0) 0%,
-    rgba(28, 14, 0, 0.3) 50%,
-    rgba(28, 14, 0, 0.82) 100%
+    rgba(11,25,44,0) 0%,
+    rgba(11,25,44,0.3) 50%,
+    rgba(11,25,44,0.82) 100%
   ) !important;
 }
 
 /* ── Awards & Why Leading Brands — Black Background Override ── */
 .solarwinds-page .awards-section {
-  background: #000000 !important;
+  background: #0B192C !important;
 }
 .solarwinds-page .awards-section .section-title__title {
   color: #ffffff !important;
@@ -307,7 +307,7 @@
 }
 
 .solarwinds-page .premium-cards-section {
-  background: #000000 !important;
+  background: #0B192C !important;
 }
 .solarwinds-page .premium-cards-section .section-title__title {
   color: #ffffff !important;
@@ -321,4 +321,105 @@
 }
 .solarwinds-page .premium-service-card p {
   color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* ============================================================
+   FINAL THEME — site navy base, SolarWinds orange accent
+   (#F78A1D), softer glows. Kept last so it wins.
+   ============================================================ */
+.sw2-headline-accent {
+  display: inline;
+}
+
+.sw2-hero-glow-left {
+  background: radial-gradient(ellipse at center, rgba(247,138,29,0.12) 0%, rgba(247,138,29,0.04) 50%, transparent 80%);
+}
+.sw2-hero-glow-right {
+  background: radial-gradient(ellipse at center, rgba(247,138,29,0.09) 0%, rgba(247,138,29,0.03) 50%, transparent 80%);
+}
+
+/* three equal stat cards */
+.sw2-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sw2-stat-card {
+  min-width: 0;
+}
+.sw2-stat-brand .sw2-stat-num {
+  white-space: nowrap;
+}
+@media (max-width: 575px) {
+  .sw2-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+}
+
+/* offer card: navy instead of the shared charcoal */
+.solarwinds-page.sw2-page .greythr-special-offer {
+  background:
+    radial-gradient(circle at 15% 40%, rgba(247,138,29,0.07) 0%, transparent 55%),
+    radial-gradient(circle at 85% 60%, rgba(247,138,29,0.05) 0%, transparent 50%),
+    #0B192C !important;
+}
+.solarwinds-page.sw2-page .greythr-offer-card {
+  background: linear-gradient(160deg, #13223f 0%, #0f1d36 55%, #0c172b 100%) !important;
+  border-color: rgba(247,138,29,0.30) !important;
+  box-shadow: 0 0 60px rgba(247,138,29,0.08) !important;
+}
+.solarwinds-page.sw2-page .greythr-offer-feature {
+  background: rgba(255,255,255,0.04) !important;
+  border-color: rgba(247,138,29,0.22) !important;
+}
+.solarwinds-page.sw2-page .greythr-offer-feature span {
+  color: #E8F0FF !important;
+}
+.solarwinds-page.sw2-page .greythr-offer-modules-label {
+  color: #8FB8EE !important;
+}
+
+/* main contact button: solid orange so it stands out */
+.solarwinds-page.sw2-page .greythr-special-offer .greythr-contact-btn {
+  color: #fff !important;
+  background: linear-gradient(135deg, #F78A1D 0%, #E0700A 100%) !important;
+  border: none !important;
+  box-shadow: 0 14px 30px -12px rgba(247,138,29,0.8) !important;
+}
+.solarwinds-page.sw2-page .greythr-special-offer .greythr-contact-btn:hover {
+  color: #fff !important;
+}
+
+.solarwinds-page .partner-cta-primary {
+  color: #fff !important;
+}
+
+/* the hero image has a stray cropped letter on its left edge — trim it */
+.sw2-hero-product-img {
+  clip-path: inset(0 0 0 3% round 18px);
+}
+
+/* softer orange glows (they turned the navy brown) */
+.solarwinds-page .use-case-slider-section {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(247,138,29,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(247,138,29,0.05) 0%, transparent 50%),
+    #0B192C !important;
+}
+.solarwinds-page .use-case-slider-section::after {
+  background: radial-gradient(circle, rgba(247,138,29,0.10) 0%, rgba(247,138,29,0.03) 40%, transparent 75%) !important;
+}
+.solarwinds-page .use-case-slider-right {
+  background: radial-gradient(ellipse at center, rgba(247,138,29,0.08) 0%, transparent 70%) !important;
+}
+.solarwinds-page.sw2-page .career-cta-section::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(247,138,29,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(247,138,29,0.04) 0%, transparent 60%) !important;
+}
+.solarwinds-page .partner-cta-glow-l,
+.solarwinds-page .partner-cta-glow-r {
+  opacity: 0.35 !important;
 }

@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Hpe.css';
+import './partner-dark.css';
 
 const hpeUseCases = [
   {
@@ -67,7 +68,7 @@ export default function Hpe() {
   useAwardsSlider();
   const seoData = getSEOData('partnerHpe');
   return (
-    <div className="hpe-page hpe2-page">
+    <div className="hpe-page hpe2-page pt-dark pt-accent-teal">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -87,15 +88,13 @@ export default function Hpe() {
           {/* LEFT */}
           <div className="hpe2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="hpe2-headline">
-              Top HPE Server<br />
-              &amp; Infrastructure Solution<br />
-              <span className="hpe2-headline-accent">Provider</span>
+              Top HPE Server &amp; Infrastructure Solution <span className="hpe2-headline-accent">Provider</span>
             </h1>
             <div className="hpe2-headline-rule"></div>
             <p className="hpe2-desc">
               Enterprise-grade performance, reliability, and scalability for modern IT
               infrastructure — delivered by{' '}
-              <a href="/contact-us" className="hpe2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="hpe2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="hpe2-feature-row">
               <div className="hpe2-feat">
@@ -135,20 +134,12 @@ export default function Hpe() {
                   <span className="hpe2-stat-lbl">DEPLOYMENT<br />SUCCESS</span>
                 </div>
               </div>
-              <div className="hpe2-stat-card hpe2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/partners/HPE.jpg"
-                  alt="HPE"
-                  className="hpe2-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }}
-                />
-                <span className="hpe2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="hpe2-stat-card hpe2-stat-brand"><i className="fas fa-award"></i><div><span className="hpe2-stat-num">Certified</span><span className="hpe2-stat-lbl">HPE<br />PARTNER</span></div></div>
             </div>
             <div className="hpe2-cta-row">
-              <a href="/contact-us" className="hpe2-btn-ghost">
+              <Link to="/contact-us" className="hpe2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -252,7 +243,7 @@ export default function Hpe() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -261,7 +252,7 @@ export default function Hpe() {
 
       <UseCaseSlider
         useCases={hpeUseCases}
-        partnerColor="#00b08b"
+        partnerColor="#00AF9A"
         title="HPE Server Use Cases"
         subtitle="Successful Deployments by Trace Network across diverse industry sectors"
       />

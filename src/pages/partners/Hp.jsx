@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Hp.css';
+import './partner-dark.css';
 
 const hpUseCases = [
   {
@@ -67,7 +68,7 @@ export default function Hp() {
   useAwardsSlider();
   const seoData = getSEOData('partnerHp');
   return (
-    <div className="hp-page hp-v2-page">
+    <div className="hp-page hp-v2-page pt-dark pt-accent-cyan">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -89,9 +90,7 @@ export default function Hp() {
           <div className="hp2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="hp2-headline">
-              Leading HP Infrastructure<br />
-              &amp; Enterprise Solutions<br />
-              <span className="hp2-headline-accent">Partner</span>
+              Leading HP Infrastructure &amp; Enterprise Solutions <span className="hp2-headline-accent">Partner</span>
             </h1>
             <div className="hp2-headline-rule"></div>
 
@@ -99,7 +98,7 @@ export default function Hp() {
               Secure, high-performance, and scalable HP IT infrastructure
               designed for enterprises, SMBs, healthcare, education,
               banking, and government - delivered by{' '}
-              <a href="/contact-us" className="hp2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="hp2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="hp2-feature-row">
@@ -141,20 +140,13 @@ export default function Hp() {
                   <span className="hp2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="hp2-stat-card hp2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/partners/HP.jpg"
-                  alt="HP"
-                  className="hp2-brand-logo"
-                />
-                <span className="hp2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="hp2-stat-card hp2-stat-brand"><i className="fas fa-award"></i><div><span className="hp2-stat-num">Certified</span><span className="hp2-stat-lbl">HP<br />PARTNER</span></div></div>
             </div>
 
             <div className="hp2-cta-row">
-              <a href="/contact-us" className="hp2-btn-ghost">
+              <Link to="/contact-us" className="hp2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -216,7 +208,7 @@ export default function Hp() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -225,7 +217,7 @@ export default function Hp() {
 
       <UseCaseSlider
         useCases={hpUseCases}
-        partnerColor="#00bfff"
+        partnerColor="#00AEEF"
         title="HP Laptop &amp; Server Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

@@ -1,31 +1,20 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { blogAPI } from '../services/api';
+import { getApiOrigin } from '../config/api';
+import { stripHtml, safeHref } from '../utils/sanitizeHtml';
 import SEO from '../components/SEO';
 import { getSEOData } from '../config/seoConfig';
 
-// Derive base URL for /uploads image paths.
-// Production: VITE_API_URL is a full https URL — strip /api suffix.
-// Local dev:  VITE_API_URL is /api (Vite proxy) — use '' so /uploads stays relative.
-const _apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const API_BASE_URL = _apiUrl.startsWith('http') ? _apiUrl.replace(/\/api$/, '') : '';
-
 // Resolve the hero image URL from whichever field is populated
 function getBlogImage(blog) {
+    const apiOrigin = getApiOrigin();
     if (blog.image1) {
-        return blog.image1.startsWith('http') || blog.image1.startsWith('data:') ? blog.image1 : `${API_BASE_URL}${blog.image1}`;
+        return blog.image1.startsWith('http') || blog.image1.startsWith('data:') ? blog.image1 : `${apiOrigin}${blog.image1}`;
     }
-    if (blog.image1_url) return blog.image1_url;
-    if (blog.hero_image_link) return blog.hero_image_link;
+    if (blog.image1_url) return safeHref(blog.image1_url);
+    if (blog.hero_image_link) return safeHref(blog.hero_image_link);
     return null;
-}
-
-// Strip HTML tags so excerpts show plain text
-function stripHtml(html) {
-    if (!html) return '';
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
 }
 
 export default function Blogs() {
@@ -85,7 +74,6 @@ export default function Blogs() {
         keywords={seoData.keywords}
         ogImage={seoData.ogImage}
         canonical={seoData.canonical}
-        structuredData={seoData.structuredData}
       />
 
             <section className="page-header">

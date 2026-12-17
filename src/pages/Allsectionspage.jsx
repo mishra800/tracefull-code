@@ -78,10 +78,6 @@ export default function Allsectionspage() {
 <img loading="lazy" alt="Aruba Best Partner Technical Skills FY20-21" src="/assets/images/award/7.png"/>
 <span>HPE Aruba Accelerating Next (2022)</span>
 </div>
-<div className="award-card">
-<img loading="lazy" alt="SentinelOne Completion of INCIDENT RESPONSE 2023" src="/assets/images/award/8.png"/>
-<span>RDP Partnership Certificate (2022)</span>
-</div>
 
 <div className="award-card">
 <img loading="lazy" alt="Aruba Technology Champion FY 17" src="/assets/images/award/11.png"/>

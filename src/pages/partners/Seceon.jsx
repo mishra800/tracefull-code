@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Seceon.css';
+import './partner-dark.css';
 
 const seceonUseCases = [
   {
@@ -49,7 +50,7 @@ export default function Seceon() {
   useAwardsSlider();
   const seoData = getSEOData('partnerSeceon');
   return (
-    <div className="seceon-page sc2-page">
+    <div className="seceon-page sc2-page pt-dark pt-accent-emerald">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -71,16 +72,14 @@ export default function Seceon() {
           <div className="sc2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="sc2-headline">
-              Leading Seceon Cybersecurity<br />
-              &amp; Threat Detection Solutions<br />
-              <span className="sc2-headline-accent">Provider</span>
+              Leading Seceon Cybersecurity &amp; Threat Detection Solutions <span className="sc2-headline-accent">Provider</span>
             </h1>
             <div className="sc2-headline-rule"></div>
 
             <p className="sc2-desc">
               Comprehensive threat detection, incident response, and risk visibility
               across modern IT environments - powered by AI and delivered by{' '}
-              <a href="/contact-us" className="sc2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="sc2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="sc2-feature-row">
@@ -122,20 +121,13 @@ export default function Seceon() {
                   <span className="sc2-stat-lbl">UNIFIED<br />PLATFORM</span>
                 </div>
               </div>
-              <div className="sc2-stat-card sc2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/partners/SECEON.jpg"
-                  alt="Seceon"
-                  className="sc2-brand-logo"
-                />
-                <span className="sc2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="sc2-stat-card sc2-stat-brand"><i className="fas fa-award"></i><div><span className="sc2-stat-num">Certified</span><span className="sc2-stat-lbl">SECEON<br />PARTNER</span></div></div>
             </div>
 
             <div className="sc2-cta-row">
-              <a href="/contact-us" className="sc2-btn-ghost">
+              <Link to="/contact-us" className="sc2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -195,7 +187,7 @@ export default function Seceon() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -204,7 +196,7 @@ export default function Seceon() {
 
       <UseCaseSlider
         useCases={seceonUseCases}
-        partnerColor="#0099ff"
+        partnerColor="#10B981"
         title="Seceon Use Cases"
         subtitle="Successful Deployments by Trace Network across diverse industry sectors"
       />

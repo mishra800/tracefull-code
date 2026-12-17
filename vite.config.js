@@ -22,10 +22,8 @@ export default defineConfig({
           if (id.includes('node_modules/swiper') || id.includes('node_modules/aos') || id.includes('node_modules/odometer')) {
             return 'ui-vendor';
           }
-          // Admin pages in separate chunk
-          if (id.includes('/pages/admin/')) {
-            return 'admin';
-          }
+          // Admin pages are already split per-route via React.lazy. Forcing them into one
+          // manual chunk pulled shared deps into it and made every public page preload it.
         },
       },
     },

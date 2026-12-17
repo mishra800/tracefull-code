@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import { getSEOData } from "../config/seoConfig";
@@ -10,27 +10,45 @@ import { API_ENDPOINTS } from "../config/api";
 export default function Home() {
   const seoData = getSEOData('home');
   const navigate = useNavigate();
+  const [contactError, setContactError] = useState('');
+  const [contactSubmitting, setContactSubmitting] = useState(false);
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
+    if (contactSubmitting) return;
+    setContactError('');
+
     const form = e.target;
     const name = form.name?.value?.trim();
     const email = form.email?.value?.trim();
     const Phone = form.Phone?.value?.trim();
     const subject = form.subject?.value || 'General Inquiry';
     const message = form.message?.value?.trim();
-    if (!name || !email || !Phone || !message) return;
+    if (!name || !email || !Phone || !message) {
+      setContactError('Please fill in all required fields.');
+      return;
+    }
 
     const formData = { name, email, Phone, subject, message };
 
-    // Fire-and-forget: send to backend but don't block navigation on failure
-    fetch(API_ENDPOINTS.CONTACT_SEND, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    }).catch((err) => console.warn('Contact API unavailable:', err));
-
-    navigate('/thank-you');
+    setContactSubmitting(true);
+    try {
+      const response = await fetch(API_ENDPOINTS.CONTACT_SEND, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.success) {
+        navigate('/thank-you');
+      } else {
+        setContactError(data.message || 'Unable to submit your inquiry. Please check your details and try again.');
+      }
+    } catch {
+      setContactError('Unable to reach the server right now. Please try again shortly.');
+    } finally {
+      setContactSubmitting(false);
+    }
   };
 
   useEffect(() => {
@@ -1176,7 +1194,7 @@ export default function Home() {
             <h2 data-hover="Branding" className="contact-two__sliding-text-title">GET IN TOUCH *</h2>
           </li>
         </ul>
-        <div className="contact-two__bg" style={{backgroundImage: 'url(/assets/images/backgrounds/contact-two-bg.jpg)'}}></div>
+        <div className="contact-two__bg"></div>
         <div className="contact-two__shape-1 float-bob-y">
           <img loading="lazy" src="/assets/images/shapes/contact-two-shape-1.png" alt="trace" title="trace" />
         </div>
@@ -1278,8 +1296,16 @@ export default function Home() {
                       </div>
                       <textarea name="message" placeholder="Write your message" required></textarea>
                     </div>
+                    {contactError && (
+                      <p style={{ color: '#ff6b6b', marginBottom: '12px', fontWeight: '600' }} role="alert">
+                        {contactError}
+                      </p>
+                    )}
                     <div className="contact-one__btn-box">
-                      <button type="submit" className="thm-btn"><span>Submit Now</span><i className="icon-right-arrow"></i></button>
+                      <button type="submit" className="thm-btn" disabled={contactSubmitting}>
+                        <span>{contactSubmitting ? 'Submitting...' : 'Submit Now'}</span>
+                        <i className="icon-right-arrow"></i>
+                      </button>
                     </div>
                   </div>
                 </form>

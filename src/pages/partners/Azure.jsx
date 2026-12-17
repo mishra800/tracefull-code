@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Azure.css';
+import './partner-dark.css';
 
 const azureUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Secure Cloud Infrastructure)', description: 'Problem: Banks require highly secure, compliant, and scalable cloud infrastructure for financial applications, analytics, and disaster recovery.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#azure-banking' },
@@ -16,7 +17,7 @@ export default function Azure() {
   useAwardsSlider();
   const seoData = getSEOData('partnerAzure');
   return (
-    <div className="az-page az-v2-page">
+    <div className="az-page az-v2-page pt-dark pt-accent-azure">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -36,15 +37,13 @@ export default function Azure() {
           {/* LEFT */}
           <div className="az2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="az2-headline">
-              Premier Microsoft Azure<br />
-              Cloud Infrastructure<br />
-              <span className="az2-headline-accent">Partner</span>
+              Premier Microsoft Azure Cloud Infrastructure <span className="az2-headline-accent">Partner</span>
             </h1>
             <div className="az2-headline-rule"></div>
             <p className="az2-desc">
               Secure, scalable, and enterprise-grade cloud infrastructure for businesses,
               government, healthcare, banking, and manufacturing - delivered by{' '}
-              <a href="/contact-us" className="az2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="az2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="az2-feature-row">
               <div className="az2-feat">
@@ -84,16 +83,12 @@ export default function Azure() {
                   <span className="az2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="az2-stat-card az2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/MICROSOFT-AZURE.jpg" alt="Microsoft Azure" className="az2-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }} />
-                <span className="az2-stat-lbl">AZURE<br />CERTIFIED</span>
-              </div>
+              <div className="az2-stat-card az2-stat-brand"><i className="fas fa-award"></i><div><span className="az2-stat-num">Certified</span><span className="az2-stat-lbl">AZURE<br />PARTNER</span></div></div>
             </div>
             <div className="az2-cta-row">
-              <a href="/contact-us" className="az2-btn-ghost">
+              <Link to="/contact-us" className="az2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -164,7 +159,7 @@ export default function Azure() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -173,7 +168,7 @@ export default function Azure() {
 
       <UseCaseSlider
         useCases={azureUseCases}
-        partnerColor="#0072c6"
+        partnerColor="#0089D0"
         title="Microsoft Azure Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

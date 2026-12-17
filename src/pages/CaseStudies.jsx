@@ -846,7 +846,7 @@ const remainingBrands = [
     brandName: "Qualys",
     tagline: "Cloud-native asset visibility, automated compliance auditing, and vulnerability management.",
     color: "#ff4d4d",
-    icon: "fas fa-cloud-shield",
+    icon: "fas fa-shield-alt",
     cases: [
       {
         id: "defence",
@@ -3121,7 +3121,7 @@ const tabs = [
   { id: "sify", label: "Sify Technologies", icon: "fas fa-network-wired", color: "#059669", rgb: "5, 150, 105", logo: "/assets/images/partners/SIFY-2.jpg" },
   { id: "seceon", label: "Seceon Security", icon: "fas fa-robot", color: "#10b981", rgb: "16, 185, 129", logo: "/assets/images/partners/SECEON.jpg" },
   { id: "safetica", label: "Safetica DLP", icon: "fas fa-user-shield", color: "#00C9FF", rgb: "0, 201, 255", logo: "/assets/images/partners/SafeticaONE.jpg" },
-  { id: "qualys", label: "Qualys Security", icon: "fas fa-cloud-shield", color: "#ff4d4d", rgb: "255, 77, 77", logo: "/assets/images/partners/QUALYS.jpg" },
+  { id: "qualys", label: "Qualys Security", icon: "fas fa-shield-alt", color: "#ff4d4d", rgb: "255, 77, 77", logo: "/assets/images/partners/QUALYS.jpg" },
   { id: "fortytwo", label: "42Gears UEM", icon: "fas fa-tablet-alt", color: "#3b82f6", rgb: "59, 130, 246", logo: "/assets/images/partners/42-Gears.jpg" },
   { id: "accops", label: "Accops VDI", icon: "fas fa-user-lock", color: "#e81b23", rgb: "232, 27, 35", logo: "/assets/images/partners/ACCOPS.jpg" },
   { id: "vmware", label: "VMware Cloud", icon: "fas fa-layer-group", color: "#00C9FF", rgb: "0, 201, 255", logo: "/assets/images/partners/Vmware.jpg" },

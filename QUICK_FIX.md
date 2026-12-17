@@ -36,21 +36,20 @@ Copy these to Render's environment variables section:
 
 ```env
 PORT=5000
-DB_HOST=mysql-2486df3a-abhishekmishra-bd19.i.aivencloud.com
-DB_PORT=14765
-DB_USER=avnadmin
+DB_HOST=<YOUR_DB_HOST>
+DB_PORT=<YOUR_DB_PORT>
+DB_USER=<YOUR_DB_USER>
 DB_PASSWORD=<YOUR_DB_PASSWORD>
 DB_NAME=defaultdb
 DB_SSL=true
-JWT_SECRET=supersecretjwtkey_replace_me
-EMAIL_USER=yamunaatoms@gmail.com
-EMAIL_PASS=cotd dkvd fsnw ypdh
+JWT_SECRET=<YOUR_STRONG_JWT_SECRET>
+EMAIL_USER=<YOUR_EMAIL>
+EMAIL_PASS=<YOUR_APP_PASSWORD>
 ```
 
 ## Test Login
 - URL: https://tracenetwork.netlify.app/admin
-- Username: `admin`
-- Password: `admin@123`
+- Log in with your seeded admin credentials.
 
 ## Files Already Updated
 ✅ `server/server.js` - CORS configured for production

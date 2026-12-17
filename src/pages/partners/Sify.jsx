@@ -37,14 +37,13 @@ export default function Sify() {
 
           <div className="sify2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="sify2-headline">
-              One of the Leading Sify Cloud<br />
-              &amp; Data Center Solution<br />
+              One of the Leading Sify Cloud &amp; Data Center Solution{' '}
               <span className="sify2-headline-accent">Providers</span>
             </h1>
             <div className="sify2-headline-rule"></div>
             <p className="sify2-desc">
               End-to-end cloud, data center, and connectivity solutions for digital transformation - delivered by{' '}
-              <a href="/contact-us" className="sify2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="sify2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="sify2-feature-row">
@@ -65,14 +64,11 @@ export default function Sify() {
             <div className="sify2-stats-row">
               <div className="sify2-stat-card"><i className="fas fa-building"></i><div><span className="sify2-stat-num">50+</span><span className="sify2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="sify2-stat-card"><i className="fas fa-headset"></i><div><span className="sify2-stat-num">6hr</span><span className="sify2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="sify2-stat-card sify2-stat-brand">
-                <img loading="lazy" src="/assets/sify.png" alt="Sify" className="sify2-brand-logo" onError={e => { e.target.style.opacity = '0.3'; }} />
-                <span className="sify2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="sify2-stat-card sify2-stat-brand"><i className="fas fa-award"></i><div><span className="sify2-stat-num">Sify</span><span className="sify2-stat-lbl">CERTIFIED<br />PARTNER</span></div></div>
             </div>
 
             <div className="sify2-cta-row">
-              <a href="/contact-us" className="sify2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="sify2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -129,14 +125,14 @@ export default function Sify() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={sifyUseCases} partnerColor="#BDD70C" title="Sify Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={sifyUseCases} partnerColor="#3B8BEB" title="Sify Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

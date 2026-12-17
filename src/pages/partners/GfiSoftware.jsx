@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './GfiSoftware.css';
+import './partner-dark.css';
 
 const gfiUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Email Security & Compliance)', description: 'Problem: Banks require secure email communication, compliance monitoring, and protection against phishing and ransomware attacks.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#gfisoftware-banking' },
@@ -18,7 +19,7 @@ export default function GfiSoftware() {
   useAwardsSlider();
   const seoData = getSEOData('partnerGfiSoftware');
   return (
-    <div className="gfi-page gfi2-page">
+    <div className="gfi-page gfi2-page pt-dark pt-accent-cyan">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -38,14 +39,12 @@ export default function GfiSoftware() {
           {/* LEFT */}
           <div className="gfi2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="gfi2-headline">
-              Leading GFI Software<br />
-              Security Solutions<br />
-              <span className="gfi2-headline-accent">Partner</span>
+              Leading GFI Software Security Solutions <span className="gfi2-headline-accent">Partner</span>
             </h1>
             <div className="gfi2-headline-rule"></div>
             <p className="gfi2-desc">
               Email security, network monitoring, patch management, and business communication solutions - delivered by{' '}
-              <a href="/contact-us" className="gfi2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="gfi2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="gfi2-feature-row">
               <div className="gfi2-feat">
@@ -85,16 +84,12 @@ export default function GfiSoftware() {
                   <span className="gfi2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="gfi2-stat-card gfi2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/GFI.png" alt="GFI Software" className="gfi2-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }} />
-                <span className="gfi2-stat-lbl">GFI CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="gfi2-stat-card gfi2-stat-brand"><i className="fas fa-award"></i><div><span className="gfi2-stat-num">Certified</span><span className="gfi2-stat-lbl">GFI<br />PARTNER</span></div></div>
             </div>
             <div className="gfi2-cta-row">
-              <a href="/contact-us" className="gfi2-btn-ghost">
+              <Link to="/contact-us" className="gfi2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -146,7 +141,7 @@ export default function GfiSoftware() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>

@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Lenovo.css';
+import './partner-dark.css';
 
 const lenovoUseCases = [
   {
@@ -67,7 +68,7 @@ export default function Lenovo() {
   useAwardsSlider();
   const seoData = getSEOData('partnerLenovo');
   return (
-    <div className="hp-page lenovo-v2-page">
+    <div className="hp-page lenovo-v2-page pt-dark pt-accent-red">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -92,9 +93,7 @@ export default function Lenovo() {
 
                 {/* Headline */}
                 <h1 className="lnv-headline">
-                  Leading Lenovo Infrastructure<br />
-                  &amp; Enterprise Solutions<br />
-                  <span className="lnv-headline-accent">Partner</span>
+                  Leading Lenovo Infrastructure &amp; Enterprise Solutions <span className="lnv-headline-accent">Partner</span>
                 </h1>
                 <div className="lnv-headline-rule"></div>
 
@@ -103,7 +102,7 @@ export default function Lenovo() {
                   Secure, high-performance, and scalable Lenovo IT infrastructure
                   designed for enterprises, SMBs, healthcare, education,
                   banking, and government – delivered by{' '}
-                  <a href="/contact-us" className="lnv-desc-link">Trace Network &amp; Engineering.</a>
+                  <Link to="/contact-us" className="lnv-desc-link">Trace Network &amp; Engineering.</Link>
                 </p>
 
                 {/* Feature pills — horizontal row matching reference */}
@@ -147,21 +146,14 @@ export default function Lenovo() {
                       <span className="lnv-stat-lbl">ISSUE<br />RESOLUTION</span>
                     </div>
                   </div>
-                  <div className="lnv-stat-card lnv-stat-brand">
-                    <img loading="lazy"
-                      src="/assets/images/partners/LENOVO.jpg"
-                      alt="Lenovo"
-                      className="lnv-brand-logo"
-                    />
-                    <span className="lnv-stat-lbl">CERTIFIED<br />PARTNER</span>
-                  </div>
+                  <div className="lnv-stat-card lnv-stat-brand"><i className="fas fa-award"></i><div><span className="lnv-stat-num">Certified</span><span className="lnv-stat-lbl">LENOVO<br />PARTNER</span></div></div>
                 </div>
 
                 {/* CTA buttons */}
                 <div className="lnv-cta-row">
-                  <a href="/contact-us" className="lnv-btn-ghost">
+                  <Link to="/contact-us" className="lnv-btn-ghost">
                     Talk to Our Experts <i className="fas fa-chevron-right"></i>
-                  </a>
+                  </Link>
                 </div>
 
               </div>
@@ -229,7 +221,7 @@ export default function Lenovo() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -238,7 +230,7 @@ export default function Lenovo() {
 
           <UseCaseSlider
             useCases={lenovoUseCases}
-            partnerColor="#e2001a"
+            partnerColor="#F03C31"
             title="Lenovo Laptop, Desktop & Server Use Cases"
             subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
           />

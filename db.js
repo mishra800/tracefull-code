@@ -1,6 +1,14 @@
+const fs = require('fs');
+const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const dotenv = require('dotenv');
 dotenv.config({ quiet: true });
+if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    const serverEnvPath = path.join(__dirname, 'server', '.env');
+    if (fs.existsSync(serverEnvPath)) {
+        dotenv.config({ path: serverEnvPath, quiet: true });
+    }
+}
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY; // service_role bypasses RLS — backend only

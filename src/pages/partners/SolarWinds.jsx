@@ -37,14 +37,13 @@ export default function SolarWinds() {
 
           <div className="sw2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="sw2-headline">
-              Premier SolarWinds Network<br />
-              &amp; IT Infrastructure Monitoring<br />
+              Premier SolarWinds Network &amp; IT Infrastructure Monitoring{' '}
               <span className="sw2-headline-accent">Partner</span>
             </h1>
             <div className="sw2-headline-rule"></div>
             <p className="sw2-desc">
               Comprehensive IT infrastructure monitoring, network visibility, and performance management - delivered by{' '}
-              <a href="/contact-us" className="sw2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="sw2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="sw2-feature-row">
@@ -65,14 +64,11 @@ export default function SolarWinds() {
             <div className="sw2-stats-row">
               <div className="sw2-stat-card"><i className="fas fa-building"></i><div><span className="sw2-stat-num">1000+</span><span className="sw2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="sw2-stat-card"><i className="fas fa-headset"></i><div><span className="sw2-stat-num">6hr</span><span className="sw2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="sw2-stat-card sw2-stat-brand">
-                <img loading="lazy" src="/assets/solar.png" alt="SolarWinds" className="sw2-brand-logo" onError={e => { e.target.style.opacity = '0.3'; }} />
-                <span className="sw2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="sw2-stat-card sw2-stat-brand"><i className="fas fa-award"></i><div><span className="sw2-stat-num">Certified</span><span className="sw2-stat-lbl">SOLARWINDS<br />PARTNER</span></div></div>
             </div>
 
             <div className="sw2-cta-row">
-              <a href="/contact-us" className="sw2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="sw2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -129,7 +125,7 @@ export default function SolarWinds() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>

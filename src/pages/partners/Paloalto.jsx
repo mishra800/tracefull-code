@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Paloalto.css';
+import './partner-dark.css';
 
 const paloaltoUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Advanced Threat Protection)', description: 'Problem: Financial institutions require advanced protection against ransomware, phishing, and unauthorized access to banking systems.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#paloalto-banking' },
@@ -19,7 +20,7 @@ export default function Paloalto() {
   useAwardsSlider();
   const seoData = getSEOData('partnerPaloalto');
   return (
-    <div className="paloalto-page pa2-page">
+    <div className="paloalto-page pa2-page pt-dark pt-accent-orange">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -38,14 +39,12 @@ export default function Paloalto() {
 
           <div className="pa2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="pa2-headline">
-              One of the Leading<br />
-              Palo Alto Networks<br />
-              <span className="pa2-headline-accent">Partners</span>
+              One of the Leading Palo Alto Networks <span className="pa2-headline-accent">Partners</span>
             </h1>
             <div className="pa2-headline-rule"></div>
             <p className="pa2-desc">
               Next-generation firewall, Zero Trust, AI-powered threat prevention, and cloud security - delivered by{' '}
-              <a href="/contact-us" className="pa2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="pa2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="pa2-feature-row">
@@ -66,14 +65,11 @@ export default function Paloalto() {
             <div className="pa2-stats-row">
               <div className="pa2-stat-card"><i className="fas fa-building"></i><div><span className="pa2-stat-num">1000+</span><span className="pa2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="pa2-stat-card"><i className="fas fa-headset"></i><div><span className="pa2-stat-num">6hr</span><span className="pa2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="pa2-stat-card pa2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/Palo-Alto-Networks-2.jpg" alt="Palo Alto Networks" className="pa2-brand-logo" onError={e => { e.target.style.opacity = '0.3'; }} />
-                <span className="pa2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="pa2-stat-card pa2-stat-brand"><i className="fas fa-award"></i><div><span className="pa2-stat-num">Certified</span><span className="pa2-stat-lbl">PALO ALTO<br />PARTNER</span></div></div>
             </div>
 
             <div className="pa2-cta-row">
-              <a href="/contact-us" className="pa2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="pa2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -143,14 +139,14 @@ export default function Paloalto() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={paloaltoUseCases} partnerColor="#fa582d" title="Palo Alto Networks Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={paloaltoUseCases} partnerColor="#FA582D" title="Palo Alto Networks Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

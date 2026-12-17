@@ -38,14 +38,13 @@ export default function Ims() {
 
           <div className="ims2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="ims2-headline">
-              Premier EverestIMS Infrastructure<br />
-              Monitoring &amp; IT Operations<br />
+              Premier EverestIMS Infrastructure Monitoring &amp; IT Operations{' '}
               <span className="ims2-headline-accent">Partner</span>
             </h1>
             <div className="ims2-headline-rule"></div>
             <p className="ims2-desc">
               AI-driven IT infrastructure monitoring, network observability, and IT operations management - delivered end-to-end by{' '}
-              <a href="/contact-us" className="ims2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="ims2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="ims2-feature-row">
@@ -66,14 +65,11 @@ export default function Ims() {
             <div className="ims2-stats-row">
               <div className="ims2-stat-card"><i className="fas fa-server"></i><div><span className="ims2-stat-num">1000+</span><span className="ims2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="ims2-stat-card"><i className="fas fa-clock"></i><div><span className="ims2-stat-num">6hrs</span><span className="ims2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="ims2-stat-card ims2-stat-brand">
-                <div className="ims2-brand-placeholder"><i className="fas fa-chart-network"></i></div>
-                <span className="ims2-stat-lbl">INDIA<br />LEADING PARTNER</span>
-              </div>
+              <div className="ims2-stat-card ims2-stat-brand"><i className="fas fa-award"></i><div><span className="ims2-stat-num">India</span><span className="ims2-stat-lbl">LEADING<br />PARTNER</span></div></div>
             </div>
 
             <div className="ims2-cta-row">
-              <a href="/contact-us" className="ims2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="ims2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -116,7 +112,7 @@ export default function Ims() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>

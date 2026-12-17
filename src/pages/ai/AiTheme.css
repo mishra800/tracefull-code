@@ -1,0 +1,298 @@
+/*
+ * AI Solutions theme — brings AI Infrastructure, AI Cloud, AI Security and AI Labs
+ * in line with the home page (public/assets/css/style.css):
+ *   navy #0B192C background, white Rubik headings with orange Gabarito accent words,
+ *   grey #C5C8CD body text, blue tagline with lines, orange gradient buttons.
+ * Import this LAST on each AI page so it overrides the page stylesheet.
+ */
+
+.ail,
+.ent {
+  --ai-navy: #0B192C;
+  --ai-navy-2: #0f2138;
+  --ai-navy-deep: #08121f;
+  --ai-card: #10233b;
+  --ai-line: rgba(197, 200, 205, 0.14);
+  --ai-text: #C5C8CD;
+  --ai-orange: #D44A00;
+  --ai-orange-2: #ee6728;
+  --ai-orange-grad: linear-gradient(270deg, #e9895c 0%, #ee6728 100%);
+  --ai-font: 'Rubik', sans-serif;
+  --ai-font-accent: 'Gabarito', sans-serif;
+
+  /* re-point the page tokens at the home palette */
+  --ail-navy: var(--ai-navy);
+  --ail-navy-2: var(--ai-navy-2);
+  --ail-card: var(--ai-card);
+  --ail-line: var(--ai-line);
+  --ail-text: var(--ai-text);
+  --ail-orange: var(--ai-orange-2);
+  --ail-orange-2: #e9895c;
+
+  font-family: var(--ai-font);
+  color: var(--ai-text);
+  background: var(--ai-navy);
+}
+
+/* ---------- Headings ---------- */
+.ail h1,
+.ail h2,
+.ail h3,
+.ent h1,
+.ent h2,
+.ent h3,
+.ail-card__title,
+.ent-uses__title,
+.ent-pillars__title {
+  font-family: var(--ai-font);
+  color: #fff;
+  letter-spacing: 0;
+}
+
+.ail-title span,
+.ail-hero__title span,
+.ail-cta__title span,
+.ent-title span,
+.ent-hero__title span,
+.ent-cta__title span {
+  color: var(--ai-orange);
+  font-family: var(--ai-font-accent);
+  font-weight: 400;
+}
+
+.ail-hero__title span,
+.ent-hero__title span,
+.ail-cta__title span,
+.ent-cta__title span {
+  color: var(--ai-orange-2);
+}
+
+.ail p,
+.ent p,
+.ail-intro,
+.ent-lead,
+.ail-hero__content p,
+.ail-cta__content p,
+.ent-hero__content > p,
+.ent-cta__content p,
+.ail-card__text,
+.ent-card p,
+.ent-arch p,
+.ent-reasons p,
+.ent-uses__text {
+  color: var(--ai-text);
+}
+
+/* ---------- Section label (home "tagline": blue text between two lines) ---------- */
+.ail .ail-eyebrow,
+.ent .ent-eyebrow {
+  gap: 7px;
+  font-family: var(--ai-font);
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  color: #007EC8;
+  background: linear-gradient(270deg, #007EC8 100%, #0D4A80 0%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ail .ail-eyebrow::before,
+.ail .ail-eyebrow::after,
+.ent .ent-eyebrow::before,
+.ent .ent-eyebrow::after {
+  content: '';
+  display: inline-block;
+  height: 2px;
+  background: linear-gradient(270deg, #5CB0E9 0%, #3D72FC 100%);
+}
+
+.ail .ail-eyebrow::before,
+.ent .ent-eyebrow::before {
+  width: 14px;
+}
+
+.ail .ail-eyebrow::after,
+.ent .ent-eyebrow::after {
+  width: 40px;
+}
+
+/* ---------- Buttons (home .thm-btn) ---------- */
+.ail-btn,
+.ail-btn:visited,
+.ent-btn,
+.ent-btn:visited {
+  color: #fff;
+  border-radius: 12px;
+  background-image: var(--ai-orange-grad);
+  box-shadow: 0 14px 30px -14px rgba(238, 103, 40, 0.8);
+}
+
+.ail-btn:hover,
+.ent-btn:hover {
+  color: #fff;
+  background-image: none;
+  background-color: var(--ai-orange);
+  box-shadow: 0 18px 34px -14px rgba(212, 74, 0, 0.9);
+}
+
+.ent-btn__circle,
+.ent-btn:hover .ent-btn__circle {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ent-btn--outline,
+.ent-btn--outline:visited {
+  color: var(--ai-orange-2);
+  background: transparent;
+  border: 1.5px solid var(--ai-orange-2);
+  box-shadow: none;
+}
+
+.ent-btn--outline:hover {
+  color: #fff;
+  background-image: var(--ai-orange-grad);
+  border-color: transparent;
+}
+
+.ent-btn--outline .ent-btn__circle {
+  color: #fff;
+  background: var(--ai-orange-2);
+}
+
+/* ---------- Section backgrounds ---------- */
+.ail {
+  background: var(--ai-navy);
+}
+
+.ail-section,
+.ail-cta,
+.ent-section,
+.ent-cta {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ail-section--band,
+.ent-section--cream {
+  background: var(--ai-navy-2);
+}
+
+.ent-section--light,
+.ent-section--dark {
+  color: var(--ai-text);
+  background: var(--ai-navy);
+}
+
+.ent-hero {
+  color: var(--ai-text);
+  background: linear-gradient(90deg, var(--ai-navy-deep) 0%, var(--ai-navy) 50%, var(--ai-navy-2) 100%);
+}
+
+.ent-cta {
+  color: var(--ai-text);
+  background: var(--ai-navy-deep);
+}
+
+.ent-hero__partners span {
+  color: var(--ai-text);
+}
+
+/* ---------- Cards ---------- */
+.ent-card,
+.ent-use,
+.ent-use:visited {
+  color: var(--ai-text);
+  background: var(--ai-card);
+  border: 1px solid var(--ai-line);
+  box-shadow: none;
+}
+
+.ent-card:hover,
+.ent-use:hover,
+.ail-card:hover {
+  color: var(--ai-text);
+  border-color: rgba(238, 103, 40, 0.6);
+}
+
+/* partner cards stay white so OEM logos keep their colours */
+.ent-partner {
+  background: #fff;
+  border: 0;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+}
+
+.ent .ent-partner p {
+  color: #4a5468;
+}
+
+.ent-partner__btn,
+.ent-partner__btn:visited,
+.ent-partner__btn:hover {
+  color: #fff;
+  background: var(--ai-orange-grad);
+}
+
+.ent-partner__btn:hover {
+  box-shadow: 0 10px 20px -12px rgba(212, 74, 0, 0.8);
+}
+
+/* ---------- Icons ---------- */
+.ent-round,
+.ail-why__icon {
+  color: var(--ai-orange-2);
+  background: rgba(238, 103, 40, 0.1);
+  border: 1px solid rgba(238, 103, 40, 0.45);
+  box-shadow: none;
+}
+
+.ent-pillars li:hover .ent-round,
+.ent-reasons li:hover .ent-round,
+.ent-use:hover .ent-round,
+.ail-audience li:hover .ail-why__icon {
+  color: #fff;
+  background: var(--ai-orange-grad);
+}
+
+.ail-card__icon,
+.ail-audience__icon,
+.ail-card__iconbox,
+.ail-card--side .ail-card__title,
+.ail-card--side .ail-circle {
+  color: var(--ai-orange-2);
+}
+
+.ail-card__iconbox {
+  border-color: rgba(238, 103, 40, 0.7);
+  background: rgba(238, 103, 40, 0.08);
+}
+
+.ail-card:hover .ail-circle,
+.ail-partner:hover .ail-circle,
+.ail-card--plain:hover .ail-card__iconbox {
+  color: #fff;
+  border-color: var(--ai-orange-2);
+  background: var(--ai-orange-2);
+}
+
+/* dividers and arrows */
+.ent-pillars li {
+  border-left-color: var(--ai-line);
+}
+
+.ent-pillars li::after {
+  background: var(--ai-orange-2);
+}
+
+.ent-arch li:not(:last-child)::after {
+  color: var(--ai-orange-2);
+}
+
+.ail .ail-partner p,
+.ail .ail-partner__tags,
+.ail .ail-partner__tags * {
+  color: #4a5468;
+}

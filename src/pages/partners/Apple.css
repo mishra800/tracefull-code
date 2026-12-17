@@ -353,3 +353,8 @@ section.apl2-hero {
 .partner-apple .premium-service-card p {
   color: rgba(255,255,255,0.75) !important;
 }
+
+/* hero image has stray cropped text ("ses") on its left edge — trim it */
+.apple-page .apl2-hero-product-img {
+  clip-path: inset(0 0 0 7% round 16px);
+}

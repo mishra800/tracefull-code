@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Apple.css';
+import './partner-dark.css';
 
 const appleUseCases = [
   { id: 'it', category: 'IT & SOFTWARE', icon: 'fas fa-laptop', title: 'IT & Software Companies (Development Infrastructure)', description: 'Problem: Software companies require high-performance and reliable devices for coding, testing, DevOps, and hybrid workforce operations.', image: '/assets/images/use-cases/usecase6.png', linkTo: '/case-studies#apple-it' },
@@ -19,7 +20,7 @@ export default function Apple() {
   useAwardsSlider();
   const seoData = getSEOData('partnerApple');
   return (
-    <div className="apple-page apl-v2-page">
+    <div className="apple-page apl-v2-page pt-dark pt-accent-appleblue">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Apple() {
 
           <div className="apl2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="apl2-headline">
-              Enterprise Apple Device<br />
-              &amp; Productivity Solutions<br />
-              <span className="apl2-headline-accent">Provider</span>
+              Enterprise Apple Device &amp; Productivity Solutions <span className="apl2-headline-accent">Provider</span>
             </h1>
             <div className="apl2-headline-rule"></div>
             <p className="apl2-desc">
               Premium performance, seamless ecosystem integration, and advanced security for modern enterprises – delivered by{' '}
-              <a href="/contact-us" className="apl2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="apl2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="apl2-feature-row">
@@ -65,14 +64,11 @@ export default function Apple() {
             <div className="apl2-stats-row">
               <div className="apl2-stat-card"><i className="fas fa-laptop"></i><div><span className="apl2-stat-num">1000+</span><span className="apl2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="apl2-stat-card"><i className="fas fa-clock"></i><div><span className="apl2-stat-num">6hrs</span><span className="apl2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="apl2-stat-card apl2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/APPLE-2.jpg" alt="Apple" className="apl2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="apl2-stat-lbl">AUTHORIZED<br />PARTNER</span>
-              </div>
+              <div className="apl2-stat-card apl2-stat-brand"><i className="fas fa-award"></i><div><span className="apl2-stat-num">Certified</span><span className="apl2-stat-lbl">APPLE<br />PARTNER</span></div></div>
             </div>
 
             <div className="apl2-cta-row">
-              <a href="/contact-us" className="apl2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="apl2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -115,14 +111,14 @@ export default function Apple() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={appleUseCases} partnerColor="#c0c0c0" title="Apple Laptop & Desktop Use Cases" subtitle="Successfully Delivered by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={appleUseCases} partnerColor="#0A84FF" title="Apple Laptop & Desktop Use Cases" subtitle="Successfully Delivered by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

@@ -1,13 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { blogAPI } from '../../services/api';
+import { getApiOrigin } from '../../config/api';
+import { sanitizeRichHtml, safeHref } from '../../utils/sanitizeHtml';
 import SEO from '../../components/SEO';
-
-// Derive base URL for /uploads image paths.
-// Production: VITE_API_URL is a full https URL — strip /api suffix.
-// Local dev:  VITE_API_URL is /api (Vite proxy) — use '' so /uploads stays relative.
-const _apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const API_BASE_URL = _apiUrl.startsWith('http') ? _apiUrl.replace(/\/api$/, '') : '';
 
 /* ─── Reusable WYSIWYG Editor ─────────────────────────────────────────────── */
 const TEXT_COLORS = [
@@ -48,7 +44,7 @@ function RichEditor({ id, placeholder, minHeight = 140, onChange, initialValue =
     // Inject initial HTML once (handles edit mode where content already exists)
     useEffect(() => {
         if (editorRef.current && initialValue && !initialised.current) {
-            editorRef.current.innerHTML = initialValue;
+            editorRef.current.innerHTML = sanitizeRichHtml(initialValue);
             initialised.current = true;
         }
     }, [initialValue]);
@@ -73,13 +69,18 @@ function RichEditor({ id, placeholder, minHeight = 140, onChange, initialValue =
         const sel = window.getSelection();
         const selectedText = sel?.toString() || '';
         const url = window.prompt('Enter URL:', 'https://');
-        if (url) {
+        const safeUrl = safeHref(url);
+        if (safeUrl) {
             editorRef.current?.focus();
             if (selectedText) {
-                document.execCommand('createLink', false, url);
+                document.execCommand('createLink', false, safeUrl);
             } else {
-                document.execCommand('insertHTML', false,
-                    `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+                const anchor = document.createElement('a');
+                anchor.href = safeUrl;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = safeUrl;
+                document.execCommand('insertHTML', false, anchor.outerHTML);
             }
             onChange(editorRef.current?.innerHTML || '');
         }
@@ -330,7 +331,8 @@ export default function EditBlog() {
             navigate('/admin/blogs');
         } catch (error) {
             console.error('Error updating blog:', error);
-            alert('Failed to update blog. Please try again.');
+            const message = error.response?.data?.error || error.response?.data?.message;
+            alert(message || 'Failed to update blog. Please try again.');
         } finally {
             setSubmitting(false);
         }
@@ -429,7 +431,7 @@ export default function EditBlog() {
                                     <div className="gallery-previews">
                                         {existingGallery.map((imgUrl, index) => (
                                             <div key={`exist-${index}`} className="gallery-preview-item">
-                                                <img loading="lazy" src={imgUrl.startsWith('http') || imgUrl.startsWith('data:') ? imgUrl : `${API_BASE_URL}${imgUrl}`} alt={`Existing gallery ${index + 1}`} />
+                                                <img loading="lazy" src={imgUrl.startsWith('http') || imgUrl.startsWith('data:') ? imgUrl : `${getApiOrigin()}${imgUrl}`} alt={`Existing gallery ${index + 1}`} />
                                                 <button type="button" className="gallery-preview-item__remove" onClick={() => removeExistingGalleryImage(index)}>✕</button>
                                             </div>
                                         ))}

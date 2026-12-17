@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { blogAPI } from '../../services/api';
+import { sanitizeRichHtml, safeHref } from '../../utils/sanitizeHtml';
 import SEO from '../../components/SEO';
 
 /* ─── Slug Generation Utility ─────────────────────────────────────────────── */
@@ -51,7 +52,7 @@ function RichEditor({ id, placeholder, minHeight = 140, onChange, initialValue =
     // Set initial content once on mount
     useEffect(() => {
         if (editorRef.current && initialValue) {
-            editorRef.current.innerHTML = initialValue;
+            editorRef.current.innerHTML = sanitizeRichHtml(initialValue);
         }
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -75,13 +76,18 @@ function RichEditor({ id, placeholder, minHeight = 140, onChange, initialValue =
         const sel = window.getSelection();
         const selectedText = sel?.toString() || '';
         const url = window.prompt('Enter URL:', 'https://');
-        if (url) {
+        const safeUrl = safeHref(url);
+        if (safeUrl) {
             editorRef.current?.focus();
             if (selectedText) {
-                document.execCommand('createLink', false, url);
+                document.execCommand('createLink', false, safeUrl);
             } else {
-                document.execCommand('insertHTML', false,
-                    `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+                const anchor = document.createElement('a');
+                anchor.href = safeUrl;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = safeUrl;
+                document.execCommand('insertHTML', false, anchor.outerHTML);
             }
             onChange(editorRef.current?.innerHTML || '');
         }
@@ -294,7 +300,8 @@ export default function CreateBlog() {
             navigate('/admin/blogs');
         } catch (error) {
             console.error('Error creating blog:', error);
-            alert('Failed to create blog. Please try again.');
+            const message = error.response?.data?.error || error.response?.data?.message;
+            alert(message || 'Failed to create blog. Please try again.');
         } finally {
             setSubmitting(false);
         }

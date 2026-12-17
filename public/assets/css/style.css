@@ -5534,8 +5534,9 @@ section.portfolio-two .portfolio-two__title-2 a:hover,
 
 @media (max-width: 1199px) {
 
+  /* Admin panel (body.is-admin) styles its own buttons */
   .partners-menu>a,
-  button {
+  body:not(.is-admin) button {
     background-color: transparent !important;
   }
 }

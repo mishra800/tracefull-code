@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Microsoft365.css';
+import './partner-dark.css';
 
 const microsoft365UseCases = [
   { id: 'enterprise', category: 'ENTERPRISE', icon: 'fas fa-building', title: 'Corporate Enterprises & Hybrid Workforce (Cloud Collaboration)', description: 'Problem: Organizations require secure communication, collaboration, and productivity solutions for hybrid and remote workforce environments.', image: '/assets/images/use-cases/usecase6.png', linkTo: '/case-studies#microsoft365-enterprise' },
@@ -19,7 +20,7 @@ export default function Microsoft365() {
   useAwardsSlider();
   const seoData = getSEOData('partnerMicrosoft365');
   return (
-    <div className="m365-page m365-v2-page">
+    <div className="m365-page m365-v2-page pt-dark pt-accent-ms">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -39,15 +40,13 @@ export default function Microsoft365() {
           {/* LEFT */}
           <div className="m365-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="m365-headline">
-              Leading Microsoft 365<br />
-              Cloud Solutions<br />
-              <span className="m365-headline-accent">Partner</span>
+              Leading Microsoft 365 Cloud Solutions <span className="m365-headline-accent">Partner</span>
             </h1>
             <div className="m365-headline-rule"></div>
             <p className="m365-desc">
               Secure communication, cloud-based collaboration, endpoint management, and
               business productivity tools for hybrid work - delivered by{' '}
-              <a href="/contact-us" className="m365-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="m365-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             <div className="m365-feature-row">
               <div className="m365-feat">
@@ -87,16 +86,12 @@ export default function Microsoft365() {
                   <span className="m365-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="m365-stat-card m365-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/MICROSOFT-365.jpg" alt="Microsoft 365" className="m365-brand-logo"
-                  onError={(e) => { e.target.style.opacity = '0.3'; }} />
-                <span className="m365-stat-lbl">MICROSOFT<br />CERTIFIED</span>
-              </div>
+              <div className="m365-stat-card m365-stat-brand"><i className="fas fa-award"></i><div><span className="m365-stat-num">Certified</span><span className="m365-stat-lbl">MICROSOFT<br />PARTNER</span></div></div>
             </div>
             <div className="m365-cta-row">
-              <a href="/contact-us" className="m365-btn-ghost">
+              <Link to="/contact-us" className="m365-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -173,7 +168,7 @@ export default function Microsoft365() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -182,7 +177,7 @@ export default function Microsoft365() {
 
       <UseCaseSlider
         useCases={microsoft365UseCases}
-        partnerColor="#0078d4"
+        partnerColor="#0078D4"
         title="Microsoft 365 Use Cases"
         subtitle="Successfully Delivered by Trace Network across diverse industry sectors"
       />

@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Motadata.css';
+import './partner-dark.css';
 
 const motadataUseCases = [
   { id: 'datacenter', category: 'DATA CENTER', icon: 'fas fa-building', title: 'Data Center Infrastructure Monitoring (Servers, Storage & Virtualization)', description: 'Problem: Organizations require centralized visibility into servers, storage, virtualization, and critical infrastructure to prevent downtime.', image: '/assets/images/use-cases/usecase6.png', linkTo: '/case-studies#motadata-datacenter' },
@@ -19,7 +20,7 @@ export default function Motadata() {
   useAwardsSlider();
   const seoData = getSEOData('partnerMotadata');
   return (
-    <div className="motadata-page mdt-v2-page">
+    <div className="motadata-page mdt-v2-page pt-dark pt-accent-emerald">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Motadata() {
 
           <div className="mdt2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="mdt2-headline">
-              Comprehensive Monitoring<br />
-              &amp; Log Management<br />
-              <span className="mdt2-headline-accent">Solutions</span>
+              Comprehensive Monitoring &amp; Log Management <span className="mdt2-headline-accent">Solutions</span>
             </h1>
             <div className="mdt2-headline-rule"></div>
             <p className="mdt2-desc">
               Unified IT monitoring, AI-powered observability, and service management for enterprise infrastructure - delivered by{' '}
-              <a href="/contact-us" className="mdt2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="mdt2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="mdt2-feature-row">
@@ -65,14 +64,11 @@ export default function Motadata() {
             <div className="mdt2-stats-row">
               <div className="mdt2-stat-card"><i className="fas fa-server"></i><div><span className="mdt2-stat-num">1000+</span><span className="mdt2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="mdt2-stat-card"><i className="fas fa-clock"></i><div><span className="mdt2-stat-num">6hrs</span><span className="mdt2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="mdt2-stat-card mdt2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/MOTADATA.jpg" alt="Motadata" className="mdt2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="mdt2-stat-lbl">SAARC<br />PARTNER</span>
-              </div>
+              <div className="mdt2-stat-card mdt2-stat-brand"><i className="fas fa-award"></i><div><span className="mdt2-stat-num">Certified</span><span className="mdt2-stat-lbl">MOTADATA<br />PARTNER</span></div></div>
             </div>
 
             <div className="mdt2-cta-row">
-              <a href="/contact-us" className="mdt2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="mdt2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -115,14 +111,14 @@ export default function Motadata() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={motadataUseCases} partnerColor="#10b981" title="Motadata Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={motadataUseCases} partnerColor="#10B981" title="Motadata Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

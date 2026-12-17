@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Accops.css';
+import './partner-dark.css';
 
 const accopsUseCases = [
   { id: 'fmcg', category: 'FMCG', icon: 'fas fa-shopping-cart', title: 'Fast-Moving Consumer Goods (Distributed Workforce & Supply Chain Security)', description: 'Problem: FMCG organizations require secure remote access and centralized application access for distributed sales teams, warehouses, and branch offices.', image: '/assets/images/use-cases/usecase3.png', linkTo: '/case-studies#accops-fmcg' },
@@ -18,7 +19,7 @@ export default function Accops() {
   useAwardsSlider();
   const seoData = getSEOData('partnerAccops');
   return (
-    <div className="accops-page acp-v2-page">
+    <div className="accops-page acp-v2-page pt-dark pt-accent-violet">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -58,14 +59,12 @@ export default function Accops() {
 
           <div className="acp2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="acp2-headline">
-              Leading Accops Partner for<br />
-              Secure Digital<br />
-              <span className="acp2-headline-accent">Workspaces</span>
+              Leading Accops Partner for Secure Digital <span className="acp2-headline-accent">Workspaces</span>
             </h1>
             <div className="acp2-headline-rule"></div>
             <p className="acp2-desc">
               Secure remote access, ZTNA, virtual desktop infrastructure, and digital workspace solutions for modern hybrid enterprises delivered by{' '}
-              <a href="/contact-us" className="acp2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="acp2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="acp2-feature-row">
@@ -86,21 +85,18 @@ export default function Accops() {
             <div className="acp2-stats-row">
               <div className="acp2-stat-card"><i className="fas fa-shield-alt"></i><div><span className="acp2-stat-num">1000+</span><span className="acp2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="acp2-stat-card"><i className="fas fa-clock"></i><div><span className="acp2-stat-num">6hrs</span><span className="acp2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="acp2-stat-card acp2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/ACCOPS.jpg" alt="Accops" className="acp2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="acp2-stat-lbl">ASIA<br />PARTNER</span>
-              </div>
+              <div className="acp2-stat-card acp2-stat-brand"><i className="fas fa-award"></i><div><span className="acp2-stat-num">Certified</span><span className="acp2-stat-lbl">ACCOPS<br />PARTNER</span></div></div>
             </div>
 
             <div className="acp2-cta-row">
-              <a href="/contact-us" className="acp2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="acp2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
           <div className="acp2-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
             <div className="acp2-product-glow" aria-hidden="true"></div>
             <div className="acp2-showcase">
-              <img loading="lazy" src="/assets/accops.png" alt="Accops ZTNA Platform" className="acp2-hero-product-img" onError={e=>{e.target.style.opacity='0.3';}} />
+              <img loading="lazy" src="/assets/accops.webp" alt="Accops ZTNA Platform" className="acp2-hero-product-img" onError={e=>{e.target.style.opacity='0.3';}} />
             </div>
             <div className="acp2-industry-strip">
               <span className="acp2-ind-item"><i className="fas fa-building"></i> Enterprises</span>
@@ -136,14 +132,14 @@ export default function Accops() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={accopsUseCases} partnerColor="#8b5cf6" title="Accops Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={accopsUseCases} partnerColor="#8B5CF6" title="Accops Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

@@ -121,7 +121,7 @@ export default function Accesssecurity() {
                 <h4 className="mb-2">Secure admin credentials, prevent credential theft.</h4>
                 <p className="services-details__text-1">PAM provides comprehensive control, monitoring, and auditing of privileged access, ensuring admin accounts are vault-protected, session-recorded, and strictly regulated.</p>
                 <div className="vis-row vis-row--reverse">
-                  <div className="vis-img-col"><img loading="lazy" alt="PAM" src="/assets/images/solutions images/PAM.png" className="vis-solution-img" /></div>
+                  <div className="vis-img-col"><img loading="lazy" alt="PAM" src="/assets/images/solutions images/PAM.webp" className="vis-solution-img" /></div>
                   <div className="vis-benefits-col">
                     <h4 className="services-details__title-2">Benefits</h4>
                     <ul className="services-details__points-list list-unstyled">

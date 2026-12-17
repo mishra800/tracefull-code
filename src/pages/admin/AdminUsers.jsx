@@ -1,6 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useEffect, useRef, useState } from 'react';
 import SEO from '../../components/SEO';
 import {
   getRegisteredUsers,
@@ -9,304 +7,252 @@ import {
   deleteUser,
   resetUserPassword
 } from '../../utils/userAuth';
+import AdminTopbar from './AdminTopbar';
+import { formatDate } from './useAdminItems';
+import './AdminContentList.css';
 import './AdminUsers.css';
 
+const STATUS = {
+  pending: { label: 'Pending approval', icon: 'fa-hourglass-half' },
+  active: { label: 'Active', icon: 'fa-check-circle' },
+  deactivated: { label: 'Deactivated', icon: 'fa-ban' },
+};
+
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'pending', label: 'Pending' },
+  { key: 'active', label: 'Active' },
+  { key: 'deactivated', label: 'Deactivated' },
+];
+
 export default function AdminUsers() {
-  const navigate = useNavigate();
-  const { admin, logout } = useAuth();
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState(() => getRegisteredUsers());
   const [searchTerm, setSearchTerm] = useState('');
+  const [filter, setFilter] = useState('all');
   const [selectedUserForReset, setSelectedUserForReset] = useState(null);
   const [newPassword, setNewPassword] = useState('');
   const [actionMsg, setActionMsg] = useState('');
-  const [showPasswords, setShowPasswords] = useState({});
+  const msgTimer = useRef(null);
 
-  useEffect(() => {
-    if (!localStorage.getItem('adminToken')) {
-      navigate('/admin');
-    } else {
-      loadUsers();
-    }
-  }, [navigate]);
+  useEffect(() => () => clearTimeout(msgTimer.current), []);
 
-  const loadUsers = () => {
-    const data = getRegisteredUsers();
-    setUsers(data);
+  const flash = (msg) => {
+    setActionMsg(msg);
+    clearTimeout(msgTimer.current);
+    msgTimer.current = setTimeout(() => setActionMsg(''), 4000);
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleApprove = (user) => {
+    setUsers(approveUser(user.id));
+    flash(`Approved ${user.fullName}. They can now sign in.`);
   };
 
-  const togglePasswordVisibility = (userId) => {
-    setShowPasswords((prev) => ({
-      ...prev,
-      [userId]: !prev[userId]
-    }));
-  };
-
-  const handleApprove = (userId, currentName) => {
-    const updated = approveUser(userId);
+  const handleToggleStatus = (user) => {
+    const updated = toggleUserAccess(user.id);
     setUsers(updated);
-    setActionMsg(`Approved registration request for ${currentName}. User status is now Active / Allowed.`);
-    setTimeout(() => setActionMsg(''), 4000);
+    const nowActive = updated.find((u) => u.id === user.id)?.status === 'active';
+    flash(`${user.fullName} is now ${nowActive ? 'active' : 'deactivated'}.`);
   };
 
-  const handleToggleStatus = (userId, currentName) => {
-    const updated = toggleUserAccess(userId);
-    setUsers(updated);
-    const updatedUser = updated.find((u) => u.id === userId);
-    const statusText = updatedUser?.status === 'active' ? 'Active / Allowed' : 'Deactivated';
-    setActionMsg(`Updated access status for ${currentName} to "${statusText}".`);
-    setTimeout(() => setActionMsg(''), 4000);
-  };
-
-  const handleDelete = (userId, currentName) => {
-    if (window.confirm(`Are you sure you want to delete user account "${currentName}"?`)) {
-      const updated = deleteUser(userId);
-      setUsers(updated);
-      setActionMsg(`Deleted user account ${currentName}.`);
-      setTimeout(() => setActionMsg(''), 4000);
+  const handleDelete = (user) => {
+    if (window.confirm(`Delete the account for "${user.fullName}"? This can't be undone.`)) {
+      setUsers(deleteUser(user.id));
+      flash(`Deleted the account for ${user.fullName}.`);
     }
   };
 
   const handleResetPassword = (e) => {
     e.preventDefault();
     if (!selectedUserForReset || !newPassword) return;
-
-    resetUserPassword(selectedUserForReset.id, newPassword);
-    loadUsers();
-    setActionMsg(`Password successfully reset for ${selectedUserForReset.fullName}.`);
+    setUsers(resetUserPassword(selectedUserForReset.id, newPassword));
+    flash(`Password reset for ${selectedUserForReset.fullName}.`);
     setSelectedUserForReset(null);
     setNewPassword('');
-    setTimeout(() => setActionMsg(''), 4000);
   };
 
+  const counts = users.reduce((acc, u) => {
+    acc[u.status] = (acc[u.status] || 0) + 1;
+    return acc;
+  }, { all: users.length });
+
+  const term = searchTerm.trim().toLowerCase();
   const filteredUsers = users.filter((u) => {
-    const term = searchTerm.toLowerCase();
-    return (
-      (u.fullName || '').toLowerCase().includes(term) ||
-      (u.email || '').toLowerCase().includes(term) ||
-      (u.company || '').toLowerCase().includes(term) ||
-      (u.phone || '').includes(term)
-    );
+    if (filter !== 'all' && u.status !== filter) return false;
+    if (!term) return true;
+    return [u.fullName, u.email, u.company, u.phone].some((v) => (v || '').toLowerCase().includes(term));
   });
 
   return (
-    <div className="admin-users-page">
-      <SEO
-        title="Manage Certification Users | Admin Dashboard"
-        description="Admin panel to manage user accounts, accept registration requests, and view credentials."
-      />
+    <div className="acl acl-users">
+      <SEO title="Certification Users | Trace Admin" description="Manage certification portal user accounts." />
+      <AdminTopbar />
 
-      {/* Header */}
-      <header className="admin-header">
-        <div className="admin-header-content">
-          <div className="admin-logo">
-            <Link to="/" title="Go to website home">
-              <img loading="lazy" src="/assets/images/logoo.png" alt="Trace Network" />
-            </Link>
-            <span className="admin-badge">Admin Panel</span>
-          </div>
-
-          <div className="admin-header-right">
-            <div className="admin-user">
-              <div className="user-avatar">
-                <i className="fas fa-user-shield"></i>
-              </div>
-              <div className="user-info">
-                <span className="user-name">{admin?.username || 'Admin'}</span>
-                <span className="user-role">Administrator</span>
-              </div>
-            </div>
-            <Link to="/admin/dashboard" className="change-pwd-btn">
-              <i className="fas fa-arrow-left"></i>
-              <span>Dashboard</span>
-            </Link>
-            <button className="logout-btn" onClick={handleLogout}>
-              <i className="fas fa-sign-out-alt"></i>
-              <span>Logout</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Container */}
-      <main className="admin-main">
-        <div className="admin-container">
-          <div className="admin-users-top">
+      <main className="acl-main">
+        <header className="acl-head">
+          <div className="acl-head-text">
+            <span className="acl-head-icon" aria-hidden="true"><i className="fas fa-user-graduate"></i></span>
             <div>
-              <h1 className="admin-users-title">
-                <i className="fas fa-users-cog"></i> Certification Registered Users
-              </h1>
-              <p className="admin-users-sub">
-                Review new user registration requests, approve login access, view passwords, and manage permissions.
+              <h1 className="acl-title">Certification users</h1>
+              <p className="acl-sub">
+                {users.length} {users.length === 1 ? 'user' : 'users'}
+                {counts.pending ? <> · <span className="aus-pending-text">{counts.pending} waiting for approval</span></> : null}
               </p>
             </div>
+          </div>
+        </header>
 
-            <div className="admin-users-search">
-              <i className="fas fa-search"></i>
+        {actionMsg && (
+          <div className="aus-toast" role="status">
+            <i className="fas fa-check-circle" aria-hidden="true"></i> {actionMsg}
+          </div>
+        )}
+
+        <section className="acl-panel">
+          <div className="acl-toolbar">
+            <div className="aus-tabs" role="tablist" aria-label="Filter by status">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === f.key}
+                  className={`aus-tab${filter === f.key ? ' is-active' : ''}`}
+                  onClick={() => setFilter(f.key)}
+                >
+                  {f.label}
+                  <span className="aus-tab-count">{counts[f.key] || 0}</span>
+                </button>
+              ))}
+            </div>
+            <label className="acl-search aus-search">
+              <i className="fas fa-search" aria-hidden="true"></i>
               <input
-                type="text"
-                placeholder="Search user, email, company..."
+                type="search"
+                placeholder="Search name, email, company or phone"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search users"
               />
-            </div>
+              {searchTerm && (
+                <button type="button" className="acl-clear" onClick={() => setSearchTerm('')} aria-label="Clear search">
+                  <i className="fas fa-times"></i>
+                </button>
+              )}
+            </label>
           </div>
 
-          {actionMsg && (
-            <div className="admin-users-alert">
-              <i className="fas fa-check-circle"></i> {actionMsg}
+          {filteredUsers.length === 0 ? (
+            <div className="acl-empty">
+              <span className="acl-empty-icon" aria-hidden="true"><i className={`fas ${term ? 'fa-search' : 'fa-user-graduate'}`}></i></span>
+              <h2>{term ? 'No matches' : filter === 'all' ? 'No users yet' : `No ${FILTERS.find((f) => f.key === filter).label.toLowerCase()} users`}</h2>
+              <p>{term ? `Nothing matches "${searchTerm}".` : 'New registrations from the Certification page will appear here.'}</p>
             </div>
-          )}
-
-          {/* Users Table */}
-          <div className="admin-users-card">
-            <div className="table-responsive">
-              <table className="admin-users-table">
+          ) : (
+            <div className="aus-table-wrap">
+              <table className="aus-table">
                 <thead>
                   <tr>
-                    <th>User Details</th>
-                    <th>Official Email ID</th>
-                    <th>Contact &amp; Company</th>
+                    <th>User</th>
+                    <th>Company &amp; phone</th>
+                    <th>Status</th>
+                    <th>Registered</th>
                     <th>Password</th>
-                    <th>Access Status</th>
-                    <th>Registered Date</th>
-                    <th>Actions</th>
+                    <th className="aus-th-actions">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredUsers.length === 0 ? (
-                    <tr>
-                      <td colSpan="7" className="no-users">
-                        No registered users found.
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredUsers.map((user) => {
-                      const isRevealed = showPasswords[user.id];
-                      return (
-                        <tr key={user.id} className={user.status === 'deactivated' ? 'row-deactivated' : user.status === 'pending' ? 'row-pending' : ''}>
-                          <td>
-                            <div className="user-cell-name">{user.fullName}</div>
-                            <span className="user-cell-id">ID: {user.id}</span>
-                          </td>
-                          <td>
-                            <a href={`mailto:${user.email}`} className="user-cell-email">
-                              <i className="fas fa-envelope"></i> {user.email}
-                            </a>
-                          </td>
-                          <td>
-                            <div className="user-cell-company"><i className="fas fa-building"></i> {user.company || 'N/A'}</div>
-                            <div className="user-cell-phone"><i className="fas fa-phone"></i> {user.phone || 'N/A'}</div>
-                          </td>
-                          <td>
-                            <div className="password-cell-box">
-                              <span className={`password-display ${isRevealed ? 'revealed' : 'masked'}`}>
-                                <i className={`fas ${isRevealed ? 'fa-key' : 'fa-lock'}`}></i>{' '}
-                                {isRevealed ? (user.passwordPlain || 'Trace@2026') : '••••••••'}
-                              </span>
-                              <button
-                                type="button"
-                                className="pwd-toggle-btn"
-                                onClick={() => togglePasswordVisibility(user.id)}
-                                title={isRevealed ? 'Hide Password' : 'Show Password'}
-                              >
-                                <i className={`fas ${isRevealed ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                              </button>
+                  {filteredUsers.map((user) => {
+                    const status = STATUS[user.status] || STATUS.pending;
+                    return (
+                      <tr key={user.id} className={`aus-row is-${user.status}`}>
+                        <td data-label="User">
+                          <div className="aus-user">
+                            <span className="aus-avatar" aria-hidden="true">{(user.fullName || '?').charAt(0).toUpperCase()}</span>
+                            <div className="aus-user-text">
+                              <span className="aus-name">{user.fullName}</span>
+                              <a href={`mailto:${user.email}`} className="aus-email">{user.email}</a>
                             </div>
-                          </td>
-                          <td>
-                            <span className={`status-badge ${user.status}`}>
-                              <i className={`fas ${user.status === 'active' ? 'fa-check-circle' : user.status === 'pending' ? 'fa-hourglass-half' : 'fa-ban'}`}></i>
-                              {user.status === 'active' ? 'Active / Allowed' : user.status === 'pending' ? 'Pending Admin Approval' : 'Deactivated'}
-                            </span>
-                          </td>
-                          <td className="user-cell-date">
-                            {new Date(user.createdAt).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric'
-                            })}
-                          </td>
-                          <td>
-                            <div className="admin-user-actions">
-                              {user.status === 'pending' && (
-                                <button
-                                  className="action-btn-approve"
-                                  onClick={() => handleApprove(user.id, user.fullName)}
-                                  title="Approve User Registration"
-                                >
-                                  <i className="fas fa-check-double"></i> Accept &amp; Approve
-                                </button>
-                              )}
-
-                              <button
-                                className={`action-btn-toggle ${user.status}`}
-                                onClick={() => handleToggleStatus(user.id, user.fullName)}
-                                title={user.status === 'active' ? 'Deactivate Account' : 'Activate Account'}
-                              >
-                                <i className={`fas ${user.status === 'active' ? 'fa-toggle-on' : 'fa-toggle-off'}`}></i>
-                                {user.status === 'active' ? ' Deactivate' : ' Activate'}
+                          </div>
+                        </td>
+                        <td data-label="Company & phone">
+                          <div className="aus-company">{user.company || '—'}</div>
+                          <div className="aus-phone">{user.phone || '—'}</div>
+                        </td>
+                        <td data-label="Status">
+                          <span className={`aus-status is-${user.status}`}>
+                            <i className={`fas ${status.icon}`} aria-hidden="true"></i> {status.label}
+                          </span>
+                        </td>
+                        <td data-label="Registered" className="aus-date">{formatDate(user.createdAt) || '—'}</td>
+                        <td data-label="Password">
+                          <span className="aus-pwd">
+                            <code>••••••••</code>
+                          </span>
+                        </td>
+                        <td data-label="Actions">
+                          <div className="aus-actions">
+                            {user.status === 'pending' ? (
+                              <button type="button" className="acl-act aus-approve" onClick={() => handleApprove(user)}>
+                                <i className="fas fa-check" aria-hidden="true"></i><span>Approve</span>
                               </button>
-
-                              <button
-                                className="action-btn-reset"
-                                onClick={() => { setSelectedUserForReset(user); setNewPassword(''); }}
-                                title="Reset User Password"
-                              >
-                                <i className="fas fa-key"></i> Reset Pwd
+                            ) : (
+                              <button type="button" className="acl-act" onClick={() => handleToggleStatus(user)}>
+                                <i className={`fas ${user.status === 'active' ? 'fa-pause-circle' : 'fa-play-circle'}`} aria-hidden="true"></i>
+                                <span>{user.status === 'active' ? 'Deactivate' : 'Activate'}</span>
                               </button>
-
-                              <button
-                                className="action-btn-delete"
-                                onClick={() => handleDelete(user.id, user.fullName)}
-                                title="Delete Account"
-                              >
-                                <i className="fas fa-trash-alt"></i>
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
+                            )}
+                            <button
+                              type="button"
+                              className="acl-act"
+                              onClick={() => { setSelectedUserForReset(user); setNewPassword(''); }}
+                              title="Reset password"
+                              aria-label={`Reset password for ${user.fullName}`}
+                            >
+                              <i className="fas fa-key" aria-hidden="true"></i>
+                            </button>
+                            <button
+                              type="button"
+                              className="acl-act acl-act-delete"
+                              onClick={() => handleDelete(user)}
+                              title="Delete account"
+                              aria-label={`Delete ${user.fullName}`}
+                            >
+                              <i className="fas fa-trash-alt" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
+          )}
+        </section>
       </main>
 
-      {/* Password Reset Modal */}
       {selectedUserForReset && (
-        <div className="admin-reset-overlay" onClick={() => setSelectedUserForReset(null)}>
-          <div className="admin-reset-modal" onClick={(e) => e.stopPropagation()}>
-            <h3><i className="fas fa-key"></i> Reset User Password</h3>
+        <div className="aus-overlay" onClick={() => setSelectedUserForReset(null)}>
+          <div className="aus-modal" role="dialog" aria-modal="true" aria-labelledby="aus-modal-title" onClick={(e) => e.stopPropagation()}>
+            <h2 id="aus-modal-title">Reset password</h2>
             <p>
-              Set a new password for user <strong>{selectedUserForReset.fullName}</strong> ({selectedUserForReset.email}).
+              Set a new password for <strong>{selectedUserForReset.fullName}</strong> ({selectedUserForReset.email}).
             </p>
-
             <form onSubmit={handleResetPassword}>
-              <div className="form-group">
-                <label>New Password</label>
+              <label className="aus-field">
+                <span>New password</span>
                 <input
                   type="password"
-                  placeholder="Enter new password"
+                  placeholder="Enter a new password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
+                  autoFocus
                   required
                 />
-              </div>
-
-              <div className="reset-modal-actions">
-                <button type="button" className="btn-cancel" onClick={() => setSelectedUserForReset(null)}>
-                  Cancel
-                </button>
-                <button type="submit" className="btn-save">
-                  Save New Password
-                </button>
+              </label>
+              <div className="aus-modal-actions">
+                <button type="button" className="acl-btn" onClick={() => setSelectedUserForReset(null)}>Cancel</button>
+                <button type="submit" className="acl-btn acl-btn-primary">Save password</button>
               </div>
             </form>
           </div>

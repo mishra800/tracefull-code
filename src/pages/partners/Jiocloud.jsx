@@ -4,6 +4,7 @@ import SEO from '../../components/SEO';
 import { getSEOData } from '../../config/seoConfig';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Jiocloud.css';
+import './partner-dark.css';
 
 export default function Jiocloud() {
   useAwardsSlider();
@@ -14,7 +15,7 @@ export default function Jiocloud() {
   };
 
   return (
-    <div className="jio-page jio-v2-page">
+    <div className="jio-page jio-v2-page pt-dark pt-accent-cyan">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -35,13 +36,12 @@ export default function Jiocloud() {
               Leading JioCloud Partner in India for 2025
             </div>
             <h1 className="jio2-headline">
-              Helping Businesses Accelerate<br />
-              <span className="jio2-headline-accent">Digital Transformation</span>
+              Helping Businesses Accelerate <span className="jio2-headline-accent">Digital Transformation</span>
             </h1>
             <div className="jio2-headline-rule"></div>
             <p className="jio2-desc">
               with Secure, Scalable &amp; Reliable Cloud Solutions — delivered by{' '}
-              <a href="/contact-us" className="jio2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="jio2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
             
             <p className="jio2-subtitle-text">
@@ -87,10 +87,7 @@ export default function Jiocloud() {
                   <span className="jio2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="jio2-stat-card jio2-stat-brand">
-                <img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud Logo" className="jio2-brand-logo" />
-                <span className="jio2-stat-lbl">AUTHORIZED<br />PARTNER</span>
-              </div>
+              <div className="jio2-stat-card jio2-stat-brand"><i className="fas fa-award"></i><div><span className="jio2-stat-num">Certified</span><span className="jio2-stat-lbl">JIOCLOUD<br />PARTNER</span></div></div>
             </div>
 
             <div className="jio2-cta-row">
@@ -107,7 +104,7 @@ export default function Jiocloud() {
           <div className="jio2-right">
             <div className="jio2-product-glow" aria-hidden="true"></div>
             <div className="jio2-showcase">
-              <img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud Platform" className="jio2-hero-product-img" style={{ padding: '24px', backgroundColor: '#fff', borderRadius: '16px' }} />
+              <img loading="lazy" src="/assets/images/jio.png" alt="Jio Cloud Platform" className="jio2-hero-product-img" />
               <div className="jio2-platform" aria-hidden="true">
                 <div className="jio2-plat-ring jio2-plat-ring-1"></div>
                 <div className="jio2-plat-ring jio2-plat-ring-2"></div>
@@ -144,7 +141,7 @@ export default function Jiocloud() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>

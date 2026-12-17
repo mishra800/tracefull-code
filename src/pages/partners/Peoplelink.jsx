@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Peoplelink.css';
+import './partner-dark.css';
 
 const peoplelinkUseCases = [
   {
@@ -76,7 +77,7 @@ export default function Peoplelink() {
   useAwardsSlider();
   const seoData = getSEOData('partnerPeoplelink');
   return (
-    <div className="peoplelink-page pl2-page">
+    <div className="peoplelink-page pl2-page pt-dark pt-accent-cyan">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -98,16 +99,14 @@ export default function Peoplelink() {
           <div className="pl2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="pl2-headline">
-              Trusted PeopleLink Audio<br />
-              &amp; Video Conferencing<br />
-              <span className="pl2-headline-accent">Partner</span>
+              Trusted PeopleLink Audio &amp; Video Conferencing <span className="pl2-headline-accent">Partner</span>
             </h1>
             <div className="pl2-headline-rule"></div>
 
             <p className="pl2-desc">
               Enterprise video conferencing, smart meeting rooms, unified collaboration,
               and hybrid workplace solutions - delivered by{' '}
-              <a href="/contact-us" className="pl2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="pl2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="pl2-feature-row">
@@ -149,20 +148,13 @@ export default function Peoplelink() {
                   <span className="pl2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="pl2-stat-card pl2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/partners/PEOPLE-LINK.jpg"
-                  alt="PeopleLink"
-                  className="pl2-brand-logo"
-                />
-                <span className="pl2-stat-lbl">SAARC<br />LEADING PARTNER</span>
-              </div>
+              <div className="pl2-stat-card pl2-stat-brand"><i className="fas fa-award"></i><div><span className="pl2-stat-num">Certified</span><span className="pl2-stat-lbl">PEOPLELINK<br />PARTNER</span></div></div>
             </div>
 
             <div className="pl2-cta-row">
-              <a href="/contact-us" className="pl2-btn-ghost">
+              <Link to="/contact-us" className="pl2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -222,7 +214,7 @@ export default function Peoplelink() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -231,7 +223,7 @@ export default function Peoplelink() {
 
       <UseCaseSlider
         useCases={peoplelinkUseCases}
-        partnerColor="#06b6d4"
+        partnerColor="#00AEEF"
         title="PeopleLink Use Cases"
         subtitle="Successfully Deployed by Trace Network across diverse industry sectors"
       />

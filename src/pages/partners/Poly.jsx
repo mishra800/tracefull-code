@@ -10,6 +10,7 @@ import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 
 import './Poly.css';
+import './partner-dark.css';
 
 
 
@@ -40,7 +41,7 @@ export default function Poly() {
 
   return (
 
-    <div className="poly-page poly2-page">
+    <div className="poly-page poly2-page pt-dark pt-accent-red">
 
       <SEO
         title={seoData.title}
@@ -72,22 +73,16 @@ export default function Poly() {
           <div className="poly2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="poly2-headline">
-
-              Premier Poly Collaboration<br />
-
-              &amp; Communication Solutions<br />
-
-              <span className="poly2-headline-accent">Partner</span>
-
+              Premier Poly Collaboration &amp; Communication Solutions <span className="poly2-headline-accent">Partner</span>
             </h1>
 
             <div className="poly2-headline-rule"></div>
 
             <p className="poly2-desc">
 
-              Professional headsets, video conferencing, and id workplace communication solutions - delivered by{' '}
+              Professional headsets, video conferencing, and hybrid workplace communication solutions - delivered by{' '}
 
-              <a href="/contact-us" className="poly2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="poly2-desc-link">Trace Network &amp; Engineering.</Link>
 
             </p>
 
@@ -167,23 +162,17 @@ export default function Poly() {
 
               </div>
 
-              <div className="poly2-stat-card poly2-stat-brand">
-
-                <i className="fas fa-headphones" style={{ fontSize: '2rem', color: '#0f3d8c' }}></i>
-
-                <span className="poly2-stat-lbl">POLY CERTIFIED<br />PARTNER</span>
-
-              </div>
+              <div className="poly2-stat-card poly2-stat-brand"><i className="fas fa-award"></i><div><span className="poly2-stat-num">Certified</span><span className="poly2-stat-lbl">POLY<br />PARTNER</span></div></div>
 
             </div>
 
             <div className="poly2-cta-row">
 
-              <a href="/contact-us" className="poly2-btn-ghost">
+              <Link to="/contact-us" className="poly2-btn-ghost">
 
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
 
-              </a>
+              </Link>
 
             </div>
 
@@ -272,7 +261,7 @@ export default function Poly() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -283,7 +272,7 @@ export default function Poly() {
 
         useCases={polyUseCases}
 
-        partnerColor="#0f3d8c"
+        partnerColor="#F03C31"
 
         title="Poly Collaboration Use Cases"
 

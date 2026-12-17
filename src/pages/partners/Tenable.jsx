@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Tenable.css';
+import './partner-dark.css';
 
 const tenableUseCases = [
   { id: 'manufacturing', category: 'MANUFACTURING', icon: 'fas fa-industry', title: 'Manufacturing Sector (OT & IT Security Visibility)', description: 'Problem: Manufacturing environments lacked visibility into IT and OT assets, increasing risk of vulnerabilities and cyber threats.', image: '/assets/images/use-cases/usecase7.png', linkTo: '/case-studies#tenable-manufacturing' },
@@ -19,7 +20,7 @@ export default function Tenable() {
   useAwardsSlider();
   const seoData = getSEOData('partnerTenable');
   return (
-    <div className="tenable-page tnb-v2-page">
+    <div className="tenable-page tnb-v2-page pt-dark pt-accent-sky">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Tenable() {
 
           <div className="tnb2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="tnb2-headline">
-              Premier Tenable Cyber Exposure<br />
-              &amp; Vulnerability Management<br />
-              <span className="tnb2-headline-accent">Partner</span>
+              Premier Tenable Cyber Exposure &amp; Vulnerability Management <span className="tnb2-headline-accent">Partner</span>
             </h1>
             <div className="tnb2-headline-rule"></div>
             <p className="tnb2-desc">
               Continuously see, understand, and reduce cyber risk across hybrid and cloud environments - delivered by{' '}
-              <a href="/contact-us" className="tnb2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="tnb2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="tnb2-feature-row">
@@ -65,14 +64,11 @@ export default function Tenable() {
             <div className="tnb2-stats-row">
               <div className="tnb2-stat-card"><i className="fas fa-shield-alt"></i><div><span className="tnb2-stat-num">6hr</span><span className="tnb2-stat-lbl">SUPPORT<br />RESOLUTION</span></div></div>
               <div className="tnb2-stat-card"><i className="fas fa-rocket"></i><div><span className="tnb2-stat-num">100%</span><span className="tnb2-stat-lbl">DEPLOYMENT<br />SUCCESS</span></div></div>
-              <div className="tnb2-stat-card tnb2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/TENABLE-2.jpg" alt="Tenable" className="tnb2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="tnb2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="tnb2-stat-card tnb2-stat-brand"><i className="fas fa-award"></i><div><span className="tnb2-stat-num">Certified</span><span className="tnb2-stat-lbl">TENABLE<br />PARTNER</span></div></div>
             </div>
 
             <div className="tnb2-cta-row">
-              <a href="/contact-us" className="tnb2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="tnb2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -160,7 +156,7 @@ export default function Tenable() {
       </section>
 
       {/* Use Cases */}
-      <UseCaseSlider useCases={tenableUseCases} partnerColor="#38bdf8" title="Tenable Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={tenableUseCases} partnerColor="#0EA5E9" title="Tenable Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

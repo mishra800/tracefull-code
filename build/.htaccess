@@ -1,6 +1,69 @@
+# ---- Browser caching (speed) ----
+# Vite build files carry a content hash in the name (index-CgiV3W0W.js), so they
+# can be cached for a year: a changed file always gets a new name.
+# Un-hashed files (style.css, script.js, images) get shorter lifetimes so edits
+# still reach visitors. index.html is always revalidated so new deploys show up.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf|otf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+# Un-hashed template CSS/JS (assets/css, assets/js): 1 day, then revalidate.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?!.*-[A-Za-z0-9_-]{8}\.(js|css)$).*\.(js|css)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Internal SPA rewrite pass (/index.html) must not hit the redirects below
+  RewriteCond %{ENV:REDIRECT_STATUS} 200
+  RewriteRule ^ - [L]
+
+  # ---- Old site URLs (reported as 404 in Search Console) -> current pages ----
+  # "?" at the end of a target drops the old ?id=... query string
+
+  # Old blog/event IDs don't match the new IDs -> listings
+  RewriteRule ^view-blog(\.php)?$ /blogs? [R=301,L,NC]
+  RewriteRule ^view-event(\.php)?$ /events? [R=301,L,NC]
+  RewriteRule ^blogs\.php$ /blogs? [R=301,L,NC]
+
+  RewriteRule ^(blog/)?index(\.html|\.php)?$ /? [R=301,L,NC]
+  RewriteRule ^it-infrastructure/index\.html$ /infrastructure? [R=301,L,NC]
+  RewriteRule ^(blog/)?cloud(\.html)?$ /cloudsecurity? [R=301,L,NC]
+  RewriteRule ^waf$ /network-security/firewall? [R=301,L,NC]
+  RewriteRule ^nac$ /network-security/network-access-control? [R=301,L,NC]
+  RewriteRule ^wirelessswitching$ /networking/wireless-access-points? [R=301,L,NC]
+  RewriteRule ^switches\.php$ /networking/network-switches? [R=301,L,NC]
+  RewriteRule ^structured-cabling\.php$ /networking? [R=301,L,NC]
+  RewriteRule ^googleworkspace$ /email-solutions/microsoft-365-google-workspace? [R=301,L,NC]
+  RewriteRule ^managed-it-service\.php$ /fms? [R=301,L,NC]
+  RewriteRule ^data-loss-prevenction\.php$ /data-security/data-loss-prevention? [R=301,L,NC]
+  RewriteRule ^virtual-desktop-infrastructure\.php$ /infrastructure? [R=301,L,NC]
+  RewriteRule ^networksecurity(\.html)?$ /network-security? [R=301,L,NC]
+  RewriteRule ^bulksms$ /? [R=301,L,NC]
+  RewriteRule ^industries-details; /industries-details? [R=301,L,NC]
+  RewriteRule ^advisory_ /blogs? [R=301,L,NC]
+
+  # /blog/noc.html or /noc.html -> /noc (old pages with the same name)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?:blog/)?([a-z0-9-]+)\.(html|php)$ /$1? [R=301,L,NC]
+  # Any other old /blog/... URL -> /blogs
+  RewriteRule ^blog/ /blogs? [R=301,L,NC]
+
+  # ---- SPA fallback ----
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

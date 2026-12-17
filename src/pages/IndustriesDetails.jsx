@@ -32,7 +32,7 @@ function IndustrySection({ id, image, imageAlt, imageRight, tabs }) {
           >
             <ul>
               {tab.items.map((item, j) => (
-                <li key={j} dangerouslySetInnerHTML={{ __html: item }} />
+                <li key={j}>{item}</li>
               ))}
             </ul>
           </div>
@@ -105,7 +105,7 @@ export default function IndustriesDetails() {
             items: [
               "High-density Wi-Fi with identity-aware captive portals (20,000+ concurrent users proven)",
               "Next-Generation Firewalls and NOC/SOC monitoring",
-              "Unified classroom &amp; board-room solutions – interactive panels, lecture-capture, seamless VC",
+              "Unified classroom & board-room solutions – interactive panels, lecture-capture, seamless VC",
             ],
           },
           {
@@ -176,7 +176,7 @@ export default function IndustriesDetails() {
       </div>
       <IndustrySection
         id="it&ites"
-        image="/assets/images/it.png"
+        image="/assets/images/it.webp"
         imageAlt="IT &amp; ITES"
         imageRight={false}
         tabs={[

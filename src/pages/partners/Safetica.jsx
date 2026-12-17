@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Safetica.css';
+import './partner-dark.css';
 
 const safeticaUseCases = [
   { id: 'defence', category: 'DEFENCE', icon: 'fas fa-shield-alt', title: 'Defence Sector (Preventing Sensitive Data Leakage)', description: 'Problem: Defence organizations require strict monitoring and prevention of confidential data leakage across endpoints and removable devices.', image: '/assets/images/use-cases/usecase1.png', linkTo: '/case-studies#safetica-defence' },
@@ -19,7 +20,7 @@ export default function Safetica() {
   useAwardsSlider();
   const seoData = getSEOData('partnerSafetica');
   return (
-    <div className="safetica-page sft-v2-page">
+    <div className="safetica-page sft-v2-page pt-dark pt-accent-red">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Safetica() {
 
           <div className="sft2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="sft2-headline">
-              Leading Safetica Data<br />
-              Loss Prevention<br />
-              <span className="sft2-headline-accent">Partner</span>
+              Leading Safetica Data Loss Prevention <span className="sft2-headline-accent">Partner</span>
             </h1>
             <div className="sft2-headline-rule"></div>
             <p className="sft2-desc">
               Advanced Data Loss Prevention (DLP) and Insider Risk Management solutions protecting sensitive business data from leaks, threats, and unauthorized transfers – delivered by{' '}
-              <a href="/contact-us" className="sft2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="sft2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="sft2-feature-row">
@@ -65,14 +64,11 @@ export default function Safetica() {
             <div className="sft2-stats-row">
               <div className="sft2-stat-card"><i className="fas fa-shield-alt"></i><div><span className="sft2-stat-num">1000+</span><span className="sft2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="sft2-stat-card"><i className="fas fa-clock"></i><div><span className="sft2-stat-num">6hrs</span><span className="sft2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="sft2-stat-card sft2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/SafeticaONE.jpg" alt="Safetica" className="sft2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="sft2-stat-lbl">SAARC<br />PARTNER</span>
-              </div>
+              <div className="sft2-stat-card sft2-stat-brand"><i className="fas fa-award"></i><div><span className="sft2-stat-num">Certified</span><span className="sft2-stat-lbl">SAFETICA<br />PARTNER</span></div></div>
             </div>
 
             <div className="sft2-cta-row">
-              <a href="/contact-us" className="sft2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="sft2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -128,14 +124,14 @@ export default function Safetica() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={safeticaUseCases} partnerColor="#ef4444" title="Safetica DLP Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={safeticaUseCases} partnerColor="#F03C31" title="Safetica DLP Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

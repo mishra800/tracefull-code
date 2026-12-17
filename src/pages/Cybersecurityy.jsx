@@ -33,7 +33,7 @@ export default function Cybersecurityy() {
 <section className="ngfw-section">
 <div className="ngfw-container">
 <div className="ngfw-solution">
-<img loading="lazy" alt="NGFW Solution" src="https://ivaluegroup.com/en-kh/wp-content/uploads/sites/5/2023/01/Web-Application-Firewall.webp"/>
+<img loading="lazy" alt="NGFW Solution" src="/assets/images/solutions%20images/firewall.jpg"/>
 <div className="ngfw-solution-content">
 <h2>Next-Generation Firewalls [NGFWs]</h2>
 <p>
@@ -543,7 +543,7 @@ export default function Cybersecurityy() {
 <div className="trace-partner-grid">
 <div className="trace-partner-item">
 <div className="trace-partner-imgwrap">
-<img loading="lazy" alt="Education" src="https://www.skillstork.org/blog/wp-content/uploads/2022/11/modern-education-Skillstork.jpg"/>
+<img loading="lazy" alt="Education" src="/assets/images/use-cases/usecase2.png"/>
 </div>
 <div className="trace-partner-content">
 <h3>Education</h3>
@@ -640,7 +640,7 @@ export default function Cybersecurityy() {
 </div>
 <section className="imgtab-wrapper" id="education">
 <div className="imgtab-leftbox">
-<img loading="lazy" alt="Solution Image" src="https://www.skillstork.org/blog/wp-content/uploads/2022/11/modern-education-Skillstork.jpg"/>
+<img loading="lazy" alt="Solution Image" src="/assets/images/use-cases/usecase2.png"/>
 </div>
 <div className="imgtab-rightbox">
 <div className="imgtab-tablist">

@@ -1,1 +1,72 @@
-/* /index.html 200
+# Old blog/event IDs (?id=...) do not match the new IDs -> listings
+/view-blog                                       /blogs  301!
+/view-blog.php                                   /blogs  301!
+/view-event                                      /events  301!
+/view-event.php                                  /events  301!
+/blogs.php                                       /blogs  301!
+
+# Old pages -> current pages
+/index                                           /  301!
+/index.php                                       /  301!
+/blog/index.html                                 /  301!
+/it-infrastructure/index.html                    /infrastructure  301!
+/cloud                                           /cloudsecurity  301!
+/cloud.html                                      /cloudsecurity  301!
+/waf                                             /network-security/firewall  301!
+/nac                                             /network-security/network-access-control  301!
+/wirelessswitching                               /networking/wireless-access-points  301!
+/switches.php                                    /networking/network-switches  301!
+/structured-cabling.php                          /networking  301!
+/googleworkspace                                 /email-solutions/microsoft-365-google-workspace  301!
+/managed-it-service.php                          /fms  301!
+/data-loss-prevenction.php                       /data-security/data-loss-prevention  301!
+/virtual-desktop-infrastructure.php              /infrastructure  301!
+/networksecurity.html                            /network-security  301!
+/bulksms                                         /  301!
+/industries-details;lifesciences                 /industries-details  301!
+/industries-details;psu                          /industries-details  301!
+/industries-details;ites                         /industries-details  301!
+/advisory_*                                      /blogs  301!
+
+# Old .html pages (also under /blog/) -> same page without extension
+/infrastructure.html                             /infrastructure  301!
+/blog/infrastructure.html                        /infrastructure  301!
+/noc.html                                        /noc  301!
+/blog/noc.html                                   /noc  301!
+/collaboration.html                              /collaboration  301!
+/blog/collaboration.html                         /collaboration  301!
+/networking.html                                 /networking  301!
+/blog/networking.html                            /networking  301!
+/mobile-applications-security-testing.html       /mobile-applications-security-testing  301!
+/blog/mobile-applications-security-testing.html  /mobile-applications-security-testing  301!
+/network-penetration-testing.html                /network-penetration-testing  301!
+/blog/network-penetration-testing.html           /network-penetration-testing  301!
+/industries.html                                 /industries  301!
+/blog/industries.html                            /industries  301!
+/industries-details.html                         /industries-details  301!
+/blog/industries-details.html                    /industries-details  301!
+/company-profile.html                            /company-profile  301!
+/blog/company-profile.html                       /company-profile  301!
+/contact-us.html                                 /contact-us  301!
+/blog/contact-us.html                            /contact-us  301!
+/work-with-us.html                               /work-with-us  301!
+/blog/work-with-us.html                          /work-with-us  301!
+/cloud-penetration-testing.html                  /cloud-penetration-testing  301!
+/blog/cloud-penetration-testing.html             /cloud-penetration-testing  301!
+/cloudsecurity.html                              /cloudsecurity  301!
+/blog/cloudsecurity.html                         /cloudsecurity  301!
+/fms.html                                        /fms  301!
+/blog/fms.html                                   /fms  301!
+/advancedthreat.html                             /advancedthreat  301!
+/blog/advancedthreat.html                        /advancedthreat  301!
+/web-application-security-testing.html           /web-application-security-testing  301!
+/blog/web-application-security-testing.html      /web-application-security-testing  301!
+/news.html                                       /news  301!
+/blog/news.html                                  /news  301!
+/professional-services.html                      /professional-services  301!
+/blog/professional-services.html                 /professional-services  301!
+/blog/events.php                                 /events  301!
+/blog/*                                          /blogs  301!
+
+# SPA fallback
+/*                                               /index.html  200

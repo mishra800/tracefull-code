@@ -2,11 +2,10 @@ import React, { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import './News.css';
 import { newsAPI } from "../services/api";
+import { getApiOrigin } from "../config/api";
+import { safeHref } from "../utils/sanitizeHtml";
 import SEO from '../components/SEO';
 import { getSEOData } from '../config/seoConfig';
-
-const _apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const API_BASE_URL = _apiUrl.startsWith('http') ? _apiUrl.replace(/\/api$/, '') : '';
 
 const STATIC_NEWS = [
   {
@@ -148,13 +147,14 @@ export default function News() {
   }, []);
 
   const newsItems = useMemo(() => {
+    const apiOrigin = getApiOrigin();
     // Map database news items and resolve image paths
     const apiNews = dbNews.map(item => ({
       id: `db-${item.id}`,
       title: item.title,
       tag: item.tag || 'News',
-      link: item.link || '#',
-      image: item.image ? (item.image.startsWith('http') || item.image.startsWith('data:') ? item.image : `${API_BASE_URL}${item.image}`) : '/assets/images/event.jpg'
+      link: safeHref(item.link) || '#',
+      image: item.image ? (item.image.startsWith('http') || item.image.startsWith('data:') ? item.image : `${apiOrigin}${item.image}`) : '/assets/images/event.jpg'
     }));
 
     return [...apiNews, ...STATIC_NEWS];

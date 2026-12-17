@@ -307,3 +307,36 @@
     gap: 20px;
   }
 }
+
+/* ============================================================
+   Hero logo as a compact logo card (was a large plain white box)
+   and a visible contact button. Kept last so it wins.
+   ============================================================ */
+.jio-page.pt-dark.pt-dark .jio2-hero-product-img {
+  max-width: 300px !important;
+  padding: 28px !important;
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  filter: none !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 174, 239, 0.35),
+    0 24px 60px -18px rgba(0, 174, 239, 0.55),
+    0 30px 60px rgba(0, 0, 0, 0.45) !important;
+}
+@media (max-width: 768px) {
+  .jio-page.pt-dark.pt-dark .jio2-hero-product-img {
+    max-width: 220px !important;
+    padding: 20px !important;
+  }
+}
+
+.jio-page.pt-dark.pt-dark .jio-special-offer .jio-contact-btn {
+  color: #fff !important;
+  background: #00AEEF !important;
+  border: none !important;
+  box-shadow: 0 14px 30px -12px rgba(0, 174, 239, 0.8) !important;
+}
+.jio-page.pt-dark.pt-dark .jio-special-offer .jio-contact-btn:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+}

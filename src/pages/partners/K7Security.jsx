@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './K7Security.css';
+import './partner-dark.css';
 
 const k7UseCases = [
   {
@@ -76,7 +77,7 @@ export default function K7Security() {
   useAwardsSlider();
   const seoData = getSEOData('partnerK7Security');
   return (
-    <div className="k7-page k7v2-page">
+    <div className="k7-page k7v2-page pt-dark pt-accent-red">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -98,16 +99,14 @@ export default function K7Security() {
           <div className="k7v2-left" data-aos="fade-right" data-aos-duration="900">
 
             <h1 className="k7v2-headline">
-              Leading K7 Security<br />
-              Solutions<br />
-              <span className="k7v2-headline-accent">Partner</span>
+              Leading K7 Security Solutions <span className="k7v2-headline-accent">Partner</span>
             </h1>
             <div className="k7v2-headline-rule"></div>
 
             <p className="k7v2-desc">
               AI-driven threat detection, real-time endpoint protection, and centralized
               security management - delivered by{' '}
-              <a href="/contact-us" className="k7v2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="k7v2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="k7v2-feature-row">
@@ -149,20 +148,13 @@ export default function K7Security() {
                   <span className="k7v2-stat-lbl">ISSUE<br />RESOLUTION</span>
                 </div>
               </div>
-              <div className="k7v2-stat-card k7v2-stat-brand">
-                <img loading="lazy"
-                  src="/assets/images/k7.png"
-                  alt="K7 Security"
-                  className="k7v2-brand-logo"
-                />
-                <span className="k7v2-stat-lbl">INDIA<br />LEADING PARTNER</span>
-              </div>
+              <div className="k7v2-stat-card k7v2-stat-brand"><i className="fas fa-award"></i><div><span className="k7v2-stat-num">Certified</span><span className="k7v2-stat-lbl">K7 SECURITY<br />PARTNER</span></div></div>
             </div>
 
             <div className="k7v2-cta-row">
-              <a href="/contact-us" className="k7v2-btn-ghost">
+              <Link to="/contact-us" className="k7v2-btn-ghost">
                 Talk to Our Experts <i className="fas fa-chevron-right"></i>
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -222,7 +214,7 @@ export default function K7Security() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
@@ -231,7 +223,7 @@ export default function K7Security() {
 
       <UseCaseSlider
         useCases={k7UseCases}
-        partnerColor="#e63946"
+        partnerColor="#F03C31"
         title="K7 Security Use Cases"
         subtitle="Successfully Deployed by Trace Network across diverse industry sectors"
       />

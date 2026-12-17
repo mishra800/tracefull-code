@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Veeam.css';
+import './partner-dark.css';
 
 const veeamUseCases = [
   { id: 'education', category: 'EDUCATION', icon: 'fas fa-graduation-cap', title: 'Education Sector (Data Protection for Digital Learning)', description: 'Problem: Institutions needed reliable backup for student data, LMS platforms, and virtual labs.', image: '/assets/images/use-cases/usecase2.png', linkTo: '/case-studies#veeam-education' },
@@ -19,7 +20,7 @@ export default function Veeam() {
   useAwardsSlider();
   const seoData = getSEOData('partnerVeeam');
   return (
-    <div className="veeam-page veeam-v2-page">
+    <div className="veeam-page veeam-v2-page pt-dark pt-accent-green">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -37,14 +38,12 @@ export default function Veeam() {
 
           <div className="veeam2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="veeam2-headline">
-              Top Veeam Backup<br />
-              &amp; Data Protection<br />
-              <span className="veeam2-headline-accent">Solution Provider</span>
+              Top Veeam Backup &amp; Data Protection <span className="veeam2-headline-accent">Solution Provider</span>
             </h1>
             <div className="veeam2-headline-rule"></div>
             <p className="veeam2-desc">
               Secure, back up, and restore business-critical data across virtual, physical, and cloud environments - delivered by{' '}
-              <a href="/contact-us" className="veeam2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="veeam2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="veeam2-feature-row">
@@ -65,14 +64,11 @@ export default function Veeam() {
             <div className="veeam2-stats-row">
               <div className="veeam2-stat-card"><i className="fas fa-clock"></i><div><span className="veeam2-stat-num">6hr</span><span className="veeam2-stat-lbl">SUPPORT<br />RESOLUTION</span></div></div>
               <div className="veeam2-stat-card"><i className="fas fa-shield-alt"></i><div><span className="veeam2-stat-num">100%</span><span className="veeam2-stat-lbl">DEPLOYMENT<br />SUCCESS</span></div></div>
-              <div className="veeam2-stat-card veeam2-stat-brand">
-                <img loading="lazy" src="/assets/images/partners/VEEAM.jpg" alt="Veeam" className="veeam2-brand-logo" onError={e=>{e.target.style.opacity='0.3';}} />
-                <span className="veeam2-stat-lbl">AUTHORIZED<br />RESELLER</span>
-              </div>
+              <div className="veeam2-stat-card veeam2-stat-brand"><i className="fas fa-award"></i><div><span className="veeam2-stat-num">Certified</span><span className="veeam2-stat-lbl">VEEAM<br />PARTNER</span></div></div>
             </div>
 
             <div className="veeam2-cta-row">
-              <a href="/contact-us" className="veeam2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="veeam2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -155,14 +151,14 @@ export default function Veeam() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={veeamUseCases} partnerColor="#00b159" title="Veeam Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={veeamUseCases} partnerColor="#00B159" title="Veeam Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">

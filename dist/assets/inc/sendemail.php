@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message  = htmlspecialchars(strip_tags(trim($_POST["message"])));
 
     // Recipient email
-    $to = "yamunaatoms@gmail.com";  // <-- Replace with your email
+    $to = "connect@tracenetwork.in";  // <-- Replace with your email
 
     // Subject
     $subject = "New Contact Form Submission from $name";

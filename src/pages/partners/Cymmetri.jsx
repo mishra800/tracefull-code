@@ -5,6 +5,7 @@ import { getSEOData } from '../../config/seoConfig';
 import UseCaseSlider from '../../components/UseCaseSlider';
 import { useAwardsSlider } from '../../hooks/useAwardsSlider';
 import './Cymmetri.css';
+import './partner-dark.css';
 
 const cymmetriUseCases = [
   { id: 'banking', category: 'BANKING', icon: 'fas fa-university', title: 'Banking & Financial Services (Identity Governance)', description: 'Problem: Financial institutions require strict identity governance, secure user authentication, and controlled access to critical banking systems.', image: '/assets/images/use-cases/usecase4.png', linkTo: '/case-studies#cymmetri-banking' },
@@ -19,7 +20,7 @@ export default function Cymmetri() {
   useAwardsSlider();
   const seoData = getSEOData('partnerCymmetri');
   return (
-    <div className="cymmetri-page cym2-page">
+    <div className="cymmetri-page cym2-page pt-dark pt-accent-violet">
       <SEO
         title={seoData.title}
         description={seoData.description}
@@ -38,14 +39,12 @@ export default function Cymmetri() {
 
           <div className="cym2-left" data-aos="fade-right" data-aos-duration="900">
             <h1 className="cym2-headline">
-              One of the Leading<br />
-              Cymmetri<br />
-              <span className="cym2-headline-accent">Partners</span>
+              One of the Leading Cymmetri <span className="cym2-headline-accent">Partners</span>
             </h1>
             <div className="cym2-headline-rule"></div>
             <p className="cym2-desc">
               Complete IAM, IGA, Zero Trust, SSO, and MFA solutions for enterprise identity security - delivered by{' '}
-              <a href="/contact-us" className="cym2-desc-link">Trace Network &amp; Engineering.</a>
+              <Link to="/contact-us" className="cym2-desc-link">Trace Network &amp; Engineering.</Link>
             </p>
 
             <div className="cym2-feature-row">
@@ -66,14 +65,11 @@ export default function Cymmetri() {
             <div className="cym2-stats-row">
               <div className="cym2-stat-card"><i className="fas fa-building"></i><div><span className="cym2-stat-num">1000+</span><span className="cym2-stat-lbl">ENTERPRISE<br />DEPLOYMENTS</span></div></div>
               <div className="cym2-stat-card"><i className="fas fa-headset"></i><div><span className="cym2-stat-num">6hr</span><span className="cym2-stat-lbl">ISSUE<br />RESOLUTION</span></div></div>
-              <div className="cym2-stat-card cym2-stat-brand">
-                <img loading="lazy" src="/assets/cyn.png" alt="Cymmetri" className="cym2-brand-logo" onError={e => { e.target.style.opacity = '0.3'; }} />
-                <span className="cym2-stat-lbl">CERTIFIED<br />PARTNER</span>
-              </div>
+              <div className="cym2-stat-card cym2-stat-brand"><i className="fas fa-award"></i><div><span className="cym2-stat-num">Certified</span><span className="cym2-stat-lbl">CYMMETRI<br />PARTNER</span></div></div>
             </div>
 
             <div className="cym2-cta-row">
-              <a href="/contact-us" className="cym2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></a>
+              <Link to="/contact-us" className="cym2-btn-ghost">Talk to Our Experts <i className="fas fa-chevron-right"></i></Link>
             </div>
           </div>
 
@@ -143,14 +139,14 @@ export default function Cymmetri() {
           </div>
           <div className="partner-cta-actions">
             <a href="https://wa.me/919000314411" target="_blank" rel="noopener noreferrer" className="partner-cta-primary"><i className="fab fa-whatsapp"></i> Book Your Free Strategy Call</a>
-            <a href="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</a>
+            <Link to="/contact-us" className="partner-cta-secondary"><i className="fas fa-envelope"></i> Send Us a Message</Link>
           </div>
         </div>
         <div className="partner-cta-glow-l" aria-hidden="true"></div>
         <div className="partner-cta-glow-r" aria-hidden="true"></div>
       </section>
 
-      <UseCaseSlider useCases={cymmetriUseCases} partnerColor="#6c2bd9" title="Cymmetri Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
+      <UseCaseSlider useCases={cymmetriUseCases} partnerColor="#8B5CF6" title="Cymmetri Use Cases" subtitle="Successfully Deployed by Trace Network across diverse industry sectors" />
 
       {/* Awards */}
       <section className="awards-section">
